@@ -3,35 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KHIM Live Drop - បន្ទប់ឡាយ & ស្តុក</title>
+<title>VH Shop - បន្ទប់ឡាយ & ស្តុក</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="KHIM Live">
-<meta name="theme-color" content="#14532d">
+<meta name="apple-mobile-web-app-title" content="VH Shop">
+<meta name="theme-color" content="#3B2314">
+<meta property="og:title" content="VH Shop - បន្ទប់ឡាយ & ស្តុក">
+<meta property="og:description" content="ប្រព័ន្ធស្កែនទម្លាក់ទំនិញពីបន្ទប់ឡាយ & Confirm ស្តុក VH Shop">
+<link id="faviconLink" rel="icon" type="image/png">
+<link id="appleIconLink" rel="apple-touch-icon">
+<meta id="ogImageMeta" property="og:image">
 <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
-  --bg:#eef2f6;
+  --bg:#f4efe9;
   --card:#ffffff;
-  --tx:#111827;
-  --g:#14532d;
-  --g2:#166534;
+  --tx:#2c1810;
+  --br:#3b2314;
+  --br2:#5c3822;
+  --cream:#f8efe4;
+  --cream2:#efe2d1;
+  --br-rgb:59,35,20;
+  --g:#15803d;
   --gs:#dcfce7;
-  --g-rgb:20,83,45;
   --org:#d97706;
   --orgs:#fef3c7;
   --blue:#0369a1;
   --blues:#e0f2fe;
-  --bd:#e5e7eb;
-  --mut:#6b7280;
+  --bd:#e6dcd0;
+  --mut:#78685c;
   --red:#dc2626;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Kantumruy Pro','Plus Jakarta Sans',-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{
   width:100%;min-height:100vh;
-  background:radial-gradient(circle at 12% 8%, rgba(var(--g-rgb),0.10) 0%, transparent 45%),
-             radial-gradient(circle at 88% 88%, rgba(3,105,161,0.08) 0%, transparent 50%),
+  background:radial-gradient(circle at 12% 8%, rgba(var(--br-rgb),0.09) 0%, transparent 45%),
+             radial-gradient(circle at 88% 88%, rgba(180,130,90,0.10) 0%, transparent 50%),
              var(--bg);
   color:var(--tx);overflow-x:hidden;
 }
@@ -39,57 +47,57 @@ body{display:flex;flex-direction:column;align-items:center}
 button,input,select,textarea,label{touch-action:manipulation}
 .ico{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex-shrink:0}
 
-/* HEADER */
+/* HEADER WITH VH SHOP LOGO */
 .hdr{
   width:100%;max-width:560px;
-  background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(255,255,255,.90);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  border-bottom:1px solid rgba(255,255,255,.85);
-  box-shadow:0 4px 16px rgba(15,23,42,.04);position:sticky;top:0;z-index:60;
+  border-bottom:1px solid rgba(230,220,208,.9);
+  box-shadow:0 4px 16px rgba(59,35,20,.05);position:sticky;top:0;z-index:60;
 }
 .brand{display:flex;align-items:center;gap:10px}
-.brand-logo{
-  width:38px;height:38px;border-radius:12px;
-  background:linear-gradient(145deg,var(--g2),var(--g));
-  color:#ffffff;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 10px rgba(var(--g-rgb),.26);
+.vh-badge-logo{
+  width:42px;height:42px;border-radius:13px;background:var(--cream);
+  border:1.5px solid #decbb6;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(59,35,20,.10);overflow:hidden;flex-shrink:0;
 }
-.btitle{font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;font-size:18px;font-weight:800;color:var(--g);line-height:1.1}
+.btitle{font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;font-size:18px;font-weight:800;color:var(--br);line-height:1.1;letter-spacing:.3px}
 .bsub{display:flex;align-items:center;gap:6px;margin-top:2px}
 .sync-pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--gs);color:var(--g);display:inline-flex;align-items:center;gap:4px}
 .sync-pill.warn{background:var(--orgs);color:#b45309}
 .sync-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 .hdr-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{
-  width:40px;height:40px;border-radius:13px;border:1.5px solid rgba(255,255,255,.95);
-  background:linear-gradient(145deg,#ffffff,#f1f5f9);color:var(--g);
+  width:40px;height:40px;border-radius:13px;border:1.5px solid #e6dcd0;
+  background:linear-gradient(145deg,#ffffff,var(--cream));color:var(--br);
   display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 4px 10px rgba(15,23,42,.07);position:relative;
+  box-shadow:0 4px 10px rgba(59,35,20,.07);position:relative;
 }
 .icon-btn:active{transform:scale(.94)}
 .icon-btn .dot-alert{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;display:none}
 .icon-btn.need-file .dot-alert{display:block}
 
-/* 3 MAIN NAVIGATION TABS */
-.nav-wrap{width:100%;max-width:560px;padding:10px 14px 0;position:sticky;top:61px;z-index:50}
+/* 4 NAVIGATION TABS: បន្ទប់ឡាយ | តារាងស្តុក | Folder ចាស់ៗ | ឆាត */
+.nav-wrap{width:100%;max-width:560px;padding:10px 12px 0;position:sticky;top:63px;z-index:50}
 .nav-bar{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
-  background:rgba(255,255,255,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  padding:5px;border-radius:18px;border:1.5px solid rgba(255,255,255,.95);
-  box-shadow:0 6px 18px rgba(15,23,42,.06);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  padding:5px;border-radius:18px;border:1.5px solid rgba(230,220,208,.95);
+  box-shadow:0 6px 18px rgba(59,35,20,.06);
 }
 .nav-tab{
-  border:none;background:transparent;border-radius:13px;padding:9px 6px;
-  font-size:12.5px;font-weight:800;color:#4b5563;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:5px;transition:all .16s ease;position:relative;
+  border:none;background:transparent;border-radius:13px;padding:8px 4px;
+  font-size:11.5px;font-weight:800;color:var(--mut);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:all .16s ease;position:relative;
 }
-.nav-tab.active{background:linear-gradient(180deg,var(--g2),var(--g));color:#ffffff;box-shadow:0 4px 12px rgba(var(--g-rgb),.28)}
-.nav-badge{
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:800;
-  padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.08);color:inherit;
+.nav-tab.active{background:linear-gradient(180deg,var(--br2),var(--br));color:var(--cream);box-shadow:0 4px 12px rgba(59,35,20,.26)}
+.nav-pill-cnt{
+  position:absolute;top:4px;right:6px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:9.5px;font-weight:800;
+  padding:1px 5px;border-radius:999px;background:var(--cream2);color:var(--br);
 }
-.nav-tab.active .nav-badge{background:rgba(255,255,255,.22);color:#fef08a}
-.nav-badge.unread{background:#ef4444 !important;color:#ffffff !important}
+.nav-tab.active .nav-pill-cnt{background:rgba(255,255,255,.22);color:#fef08a}
+.nav-pill-cnt.unread{background:#ef4444 !important;color:#ffffff !important}
 
 main{width:100%;max-width:560px;padding:10px 14px 48px}
 
@@ -101,250 +109,203 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 }
 .empty-cat-banner.show{display:flex}
 
-/* SCAN IN / SCAN OUT SEGMENTED CONTROL */
-.scan-dir-bar{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;
-}
-.dir-btn{
-  border:1.5px solid #d1d5db;background:#ffffff;border-radius:14px;padding:10px 10px;
-  font-size:13px;font-weight:800;color:#374151;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s ease;
-}
-.dir-btn.in.active{background:linear-gradient(180deg,#16a34a,#14532d);border-color:#14532d;color:#ffffff;box-shadow:0 4px 12px rgba(20,83,45,.25)}
-.dir-btn.out.active{background:linear-gradient(180deg,#f59e0b,#d97706);border-color:#b45309;color:#ffffff;box-shadow:0 4px 12px rgba(217,119,6,.25)}
-
-/* GLASS SCANNER INPUT */
+/* CLEAN SINGLE SCANNER INPUT */
 .sw{position:relative;margin-bottom:10px}
 .glass-search{
-  display:flex;align-items:center;height:52px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.68));
-  backdrop-filter:blur(16px);border:1.8px solid rgba(255,255,255,.95);
-  box-shadow:0 8px 22px rgba(var(--g-rgb),.10),inset 0 2px 3px #fff;
-  padding:0 8px 0 18px;transition:border-color .15s ease;
+  display:flex;align-items:center;height:54px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(248,239,228,.85));
+  backdrop-filter:blur(16px);border:2px solid #decbb6;
+  box-shadow:0 8px 22px rgba(59,35,20,.10),inset 0 2px 3px #fff;
+  padding:0 8px 0 18px;
 }
-.glass-search.mode-out{border-color:#fbbf24;box-shadow:0 8px 22px rgba(217,119,6,.14)}
+.glass-search:focus-within{border-color:var(--br)}
 .glass-search input{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:15px;font-weight:800;color:var(--tx);outline:none;padding-right:8px}
-.glass-search input::placeholder{color:#64748b;font-weight:600;font-size:13px}
+.glass-search input::placeholder{color:#8c7a6b;font-weight:600;font-size:13px}
 .glass-btn{
-  width:38px;height:38px;border-radius:999px;border:none;
-  background:var(--g);color:#ffffff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+  width:40px;height:40px;border-radius:999px;border:none;
+  background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
 }
-.glass-search.mode-out .glass-btn{background:var(--org)}
 .glass-btn:active{transform:scale(.92)}
 
 .drop{
-  position:absolute;top:58px;left:0;right:0;background:rgba(255,255,255,.98);
-  backdrop-filter:blur(18px);border:1.5px solid #e5e7eb;border-radius:18px;
-  box-shadow:0 16px 36px rgba(15,23,42,.18);z-index:80;max-height:300px;overflow-y:auto;display:none;
+  position:absolute;top:60px;left:0;right:0;background:rgba(255,255,255,.99);
+  backdrop-filter:blur(18px);border:1.5px solid #decbb6;border-radius:18px;
+  box-shadow:0 16px 36px rgba(59,35,20,.18);z-index:80;max-height:300px;overflow-y:auto;display:none;
 }
 .drop.show{display:block}
-.it{padding:11px 14px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px}
-.it:hover{background:var(--gs)}
+.it{padding:11px 14px;border-bottom:1px solid #f3ece4;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px}
+.it:hover{background:var(--cream)}
 
-/* BATCH DATE & FILTER STRIP */
-.strip-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  background:rgba(255,255,255,.88);border:1.5px solid rgba(255,255,255,.95);
-  border-radius:15px;padding:8px 12px;margin-bottom:10px;box-shadow:0 4px 12px rgba(15,23,42,.04);
-}
-.date-sel{
-  border:1.5px solid #bbf7d0;background:var(--gs);color:var(--g);
-  font-size:13px;font-weight:800;padding:6px 10px;border-radius:10px;outline:none;cursor:pointer;
-}
-.mini-sel{
-  border:1px solid #d1d5db;background:#f8fafc;color:#374151;
-  font-size:11.5px;font-weight:700;padding:6px 8px;border-radius:10px;outline:none;cursor:pointer;
-}
-.del-batch-btn{
-  border:none;background:#fee2e2;color:var(--red);width:32px;height:32px;border-radius:10px;
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-}
+/* NOTEBOOK / RECEIPT CARD VIEW */
+.card{background:#fffdfb;border:1.8px solid #decbb6;border-radius:24px;padding:18px 16px;box-shadow:0 10px 28px rgba(59,35,20,.06)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1.5px dashed #e6dcd0;gap:8px}
+.ctitle{font-size:18px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:8px}
+.csub{font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px}
+.cdate{font-size:12px;font-weight:800;color:var(--br);background:var(--cream);border:1px solid #decbb6;padding:5px 10px;border-radius:10px;white-space:nowrap}
 
-/* LOOKUP HISTORY BANNER */
-.lookup-banner{
-  display:none;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);
-  border:1.5px solid #38bdf8;border-radius:15px;padding:10px 13px;margin-bottom:10px;
-}
-.lookup-banner.show{display:block}
-.lookup-hdr{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#0369a1;margin-bottom:6px}
-.lookup-chips{display:flex;flex-wrap:wrap;gap:6px}
-.day-chip{
-  border:1px solid #38bdf8;background:#ffffff;color:#0369a1;
-  font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;cursor:pointer;
-  display:inline-flex;align-items:center;gap:5px;
-}
-.day-chip.active{background:#0284c7;color:#ffffff;border-color:#0369a1}
-
-/* NOTEBOOK RECEIPT CARD VIEW */
-.card{background:#fdfdfb;border:1.8px solid #d6d9d2;border-radius:24px;padding:18px 16px;box-shadow:0 10px 28px rgba(17,24,39,.05)}
-.ch{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:12px;border-bottom:1.5px dashed #e2e5de;gap:8px}
-.ctitle{font-size:19px;font-weight:800;color:var(--g);display:flex;align-items:center;gap:6px}
-.csub{font-size:12px;font-weight:600;color:#6b7280;margin-top:2px}
-.cdate{font-size:12px;font-weight:800;color:#1f2937;background:#f3f4f6;padding:4px 9px;border-radius:8px;display:inline-flex;align-items:center;gap:4px}
-
-.item-row{display:flex;justify-content:space-between;align-items:center;padding:12px 6px;border-bottom:1px solid #eceee8;gap:8px;border-radius:10px}
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:12px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:10px}
 .item-row:last-child{border-bottom:none}
-.item-row.hl{background:var(--gs)}
-.icode{font-size:18px;font-weight:800;color:var(--g)}
-.ivar{font-size:13px;font-weight:700;color:#111827;margin-top:2px}
-.imeta{font-size:11.5px;color:#6b7280;margin-top:2px}
-.stat-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.sp{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px}
-.sp.in{background:#dcfce7;color:#15803d}
-.sp.out{background:#fef3c7;color:#b45309}
-.sp.net{background:#e0f2fe;color:#0369a1}
+.item-row.hl{background:var(--cream)}
+.icode{font-size:18px;font-weight:800;color:var(--br)}
+.ivar{font-size:13px;font-weight:700;color:var(--tx);margin-top:2px}
+.imeta{font-size:11.5px;color:var(--mut);margin-top:2px}
 
 .vr{display:flex;align-items:center;gap:8px}
-.qc{display:flex;align-items:center;gap:3px;background:#f3f4f6;padding:3px;border-radius:11px;border:1px solid var(--bd)}
-.qb{width:31px;height:31px;border:none;border-radius:8px;background:#ffffff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 1px 0 #cbd5e1}
+.qc{display:flex;align-items:center;gap:3px;background:var(--cream);padding:3px;border-radius:11px;border:1px solid #decbb6}
+.qb{width:31px;height:31px;border:none;border-radius:8px;background:#ffffff;color:var(--br);font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 1px 0 #d6c5b3}
 .qb:active{transform:translateY(1px)}
-.qb.p{background:var(--g);color:#ffffff}
-.qb.p.out-mode{background:var(--org)}
-.qi{width:40px;border:none;background:transparent;text-align:center;font-size:17px;font-weight:800;outline:none}
+.qb.p{background:var(--br);color:var(--cream)}
+.qi{width:40px;border:none;background:transparent;text-align:center;font-size:17px;font-weight:800;color:var(--tx);outline:none}
 
-.foot{margin-top:10px;padding-top:12px;border-top:1.5px solid var(--tx);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.foot-stats{font-size:12.5px;font-weight:700;color:#4b5563;line-height:1.45}
-.foot-big{font-size:26px;font-weight:800;color:var(--g)}
+.foot{margin-top:10px;padding-top:12px;border-top:1.5px solid var(--br);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.foot-stats{font-size:13px;font-weight:700;color:var(--mut)}
+.foot-big{font-size:26px;font-weight:800;color:var(--br)}
 
 /* ACTION BAR */
-.bar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:14px}
 .ab{
-  background:linear-gradient(180deg,#ffffff,#f8fafc);border:1px solid #cbd5e1;border-radius:15px;
+  background:linear-gradient(180deg,#ffffff,var(--cream));border:1px solid #decbb6;border-radius:15px;
   padding:11px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  cursor:pointer;font-size:11.5px;font-weight:800;color:#1e293b;box-shadow:0 3px 0 #cbd5e1;
+  cursor:pointer;font-size:11.5px;font-weight:800;color:var(--br);box-shadow:0 3px 0 #decbb6;
 }
-.ab:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+.ab:active{transform:translateY(2px);box-shadow:0 1px 0 #decbb6}
 .ab.tg{background:linear-gradient(180deg,#f0f9ff,#e0f2fe);border-color:#7dd3fc;color:#0369a1;box-shadow:0 3px 0 #7dd3fc}
-.ab.xl{background:linear-gradient(180deg,var(--g2),var(--g));border-color:var(--g);color:#ffffff;box-shadow:0 3px 0 #052e16}
+.ab.br{background:linear-gradient(180deg,var(--br2),var(--br));border-color:var(--br);color:var(--cream);box-shadow:0 3px 0 #23140b}
 
-/* TAB 2: CLOUD WAREHOUSE TABLE VIEW */
-.view-toggle{
-  display:inline-flex;background:#e5e7eb;padding:3px;border-radius:10px;gap:3px;
-}
-.vt-btn{
-  border:none;background:transparent;padding:5px 10px;border-radius:8px;
-  font-size:11.5px;font-weight:800;color:#4b5563;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
-}
-.vt-btn.active{background:#ffffff;color:var(--g);box-shadow:0 2px 6px rgba(0,0,0,.08)}
-
+/* TAB 2: WAREHOUSE CONFIRM & TABLE */
 .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.kpi-card{background:#ffffff;border:1.5px solid #e5e7eb;border-radius:16px;padding:10px 12px;text-align:center}
-.kpi-lbl{font-size:11px;font-weight:700;color:#6b7280}
-.kpi-val{font-size:20px;font-weight:800;margin-top:2px}
-.kpi-val.in{color:#15803d}
-.kpi-val.out{color:#d97706}
-.kpi-val.net{color:#0369a1}
+.kpi-card{background:#ffffff;border:1.5px solid #e6dcd0;border-radius:16px;padding:10px 8px;text-align:center}
+.kpi-lbl{font-size:11px;font-weight:700;color:var(--mut)}
+.kpi-val{font-size:20px;font-weight:800;margin-top:2px;color:var(--br)}
+.kpi-val.ok{color:var(--g)}
+.kpi-val.wait{color:var(--org)}
 
 .cloud-table-wrap{
-  background:#ffffff;border:1.5px solid #d1d5db;border-radius:18px;overflow-x:auto;
-  box-shadow:0 8px 24px rgba(15,23,42,.05);
+  background:#ffffff;border:1.5px solid #decbb6;border-radius:18px;overflow-x:auto;
+  box-shadow:0 8px 24px rgba(59,35,20,.05);
 }
-.cloud-tbl{width:100%;border-collapse:collapse;min-width:460px;font-size:12.5px}
+.cloud-tbl{width:100%;border-collapse:collapse;min-width:440px;font-size:12.5px}
 .cloud-tbl th{
-  background:var(--gs);color:var(--g);font-weight:800;text-align:left;
-  padding:10px 10px;border-bottom:1.5px solid #bbf7d0;white-space:nowrap;
+  background:var(--cream);color:var(--br);font-weight:800;text-align:left;
+  padding:10px 10px;border-bottom:1.5px solid #decbb6;white-space:nowrap;
 }
-.cloud-tbl td{padding:10px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.cloud-tbl td{padding:10px 10px;border-bottom:1px solid #f4ece4;vertical-align:middle}
 .cloud-tbl tr:last-child td{border-bottom:none}
-.cloud-tbl tr.hl-row{background:#fef9c3}
-.num-col{text-align:right;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;white-space:nowrap}
+.cloud-tbl tr.row-done{background:#f0fdf4}
+.num-col{text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;white-space:nowrap}
 
-/* TAB 3: TEAM CHAT (បន្ទប់ឡាយ ⇄ ខាងស្តុក) */
+.cfm-btn{
+  border:none;border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.cfm-btn.pending{background:var(--orgs);color:#b45309;border:1px solid #fcd34d}
+.cfm-btn.pending:active{transform:scale(.95)}
+.cfm-btn.done{background:var(--gs);color:var(--g);border:1px solid #86efac}
+
+.restart-banner{
+  margin-top:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);
+  border:1.8px solid #16a34a;border-radius:18px;padding:14px;text-align:center;
+}
+.restart-btn{
+  width:100%;margin-top:8px;padding:12px;border:none;border-radius:13px;
+  background:linear-gradient(180deg,#16a34a,#15803d);color:#ffffff;
+  font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,.28);
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.restart-btn:active{transform:scale(.98)}
+
+/* TAB 3: ARCHIVED HISTORY FOLDER */
+.folder-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;
+}
+.folder-card{
+  background:#ffffff;border:1.5px solid #decbb6;border-radius:18px;padding:14px;margin-bottom:10px;
+  box-shadow:0 6px 18px rgba(59,35,20,.05);
+}
+.folder-hdr{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-bottom:10px;border-bottom:1px dashed #e6dcd0;
+}
+.f-act-btn{
+  border:none;border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.f-act-btn.edit{background:var(--cream);color:var(--br);border:1px solid #decbb6}
+.f-act-btn.del{background:#fee2e2;color:var(--red)}
+
+/* TAB 4: TEAM CHAT */
 .chat-shell{
-  background:#ffffff;border:1.5px solid #d1d5db;border-radius:22px;overflow:hidden;
-  display:flex;flex-direction:column;height:calc(100vh - 165px);min-height:430px;max-height:660px;
-  box-shadow:0 10px 28px rgba(15,23,42,.06);
+  background:#ffffff;border:1.5px solid #decbb6;border-radius:22px;overflow:hidden;
+  display:flex;flex-direction:column;height:calc(100vh - 170px);min-height:420px;max-height:650px;
+  box-shadow:0 10px 28px rgba(59,35,20,.06);
 }
 .chat-top{
-  background:#f8fafc;padding:10px 14px;border-bottom:1px solid #e5e7eb;
+  background:var(--cream);padding:10px 14px;border-bottom:1px solid #e6dcd0;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
-.role-switch{display:inline-flex;background:#e2e8f0;padding:3px;border-radius:10px;gap:3px}
-.role-btn{border:none;background:transparent;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:800;color:#475569;cursor:pointer}
-.role-btn.active.live{background:var(--g);color:#ffffff}
+.role-switch{display:inline-flex;background:#e6dcd0;padding:3px;border-radius:10px;gap:3px}
+.role-btn{border:none;background:transparent;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;color:var(--mut);cursor:pointer}
+.role-btn.active.live{background:var(--br);color:var(--cream)}
 .role-btn.active.stock{background:#0369a1;color:#ffffff}
-
-.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#f1f5f9}
-.msg-bubble{max-width:82%;padding:9px 13px;border-radius:16px;font-size:13.5px;line-height:1.4;word-break:break-word;position:relative}
-.msg-bubble.live{align-self:flex-start;background:#ffffff;border:1px solid #d1fae5;color:#111827;border-bottom-left-radius:4px}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#faf6f2}
+.msg-bubble{max-width:82%;padding:9px 13px;border-radius:16px;font-size:13.5px;line-height:1.4;word-break:break-word}
+.msg-bubble.live{align-self:flex-start;background:#ffffff;border:1px solid #decbb6;color:var(--tx);border-bottom-left-radius:4px}
 .msg-bubble.stock{align-self:flex-end;background:linear-gradient(135deg,#0284c7,#0369a1);color:#ffffff;border-bottom-right-radius:4px}
 .msg-sender{font-size:10.5px;font-weight:800;margin-bottom:3px;opacity:.85;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.msg-code-tag{
-  display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 8px;border-radius:7px;
-  font-size:11.5px;font-weight:800;cursor:pointer;
-}
-.msg-bubble.live .msg-code-tag{background:var(--gs);color:var(--g)}
-.msg-bubble.stock .msg-code-tag{background:rgba(255,255,255,.2);color:#ffffff}
+.chat-quick-codes{display:flex;gap:6px;overflow-x:auto;padding:7px 10px;background:var(--cream);border-top:1px solid #e6dcd0}
+.qcode-chip{border:1px solid #decbb6;background:#ffffff;color:var(--br);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.chat-input-bar{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#ffffff;border-top:1px solid #e6dcd0}
+.chat-input-bar input{flex:1;border:1.5px solid #decbb6;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;outline:none}
+.chat-send-btn{width:40px;height:40px;border-radius:999px;border:none;background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 
-.chat-quick-codes{
-  display:flex;gap:6px;overflow-x:auto;padding:7px 10px;background:#f8fafc;border-top:1px solid #e5e7eb;
-}
-.qcode-chip{
-  border:1px solid #bbf7d0;background:var(--gs);color:var(--g);font-size:11.5px;font-weight:800;
-  padding:4px 9px;border-radius:999px;white-space:nowrap;cursor:pointer;flex-shrink:0;
-}
-.chat-input-bar{
-  display:flex;align-items:center;gap:8px;padding:9px 10px;background:#ffffff;border-top:1px solid #e5e7eb;
-}
-.chat-input-bar input{
-  flex:1;border:1.5px solid #d1d5db;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;outline:none;
-}
-.chat-input-bar input:focus{border-color:var(--g)}
-.chat-send-btn{
-  width:40px;height:40px;border-radius:999px;border:none;background:var(--g);color:#ffffff;
-  display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
-}
-
-/* SETTINGS MODAL */
+/* MODALS */
 .mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .mbg.open{display:flex}
-.sheet{width:100%;max-width:560px;background:#f2f2f7;border-radius:22px 22px 0 0;padding:0 16px 34px;max-height:92vh;overflow-y:auto}
-.sh{position:sticky;top:0;z-index:10;background:rgba(242,242,247,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 4px 10px}
-.sh h3{font-size:18px;font-weight:800}
-.sh-done{border:none;background:transparent;color:#007aff;font-size:16px;font-weight:700;cursor:pointer}
-.sec-hdr{font-size:12px;font-weight:700;color:#6e6e73;margin:16px 0 6px 10px}
-.scard{background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #f1f5f9}
+.sheet{width:100%;max-width:560px;background:#f7f2ec;border-radius:22px 22px 0 0;padding:0 16px 34px;max-height:92vh;overflow-y:auto}
+.sh{position:sticky;top:0;z-index:10;background:rgba(247,242,236,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 4px 10px}
+.sh h3{font-size:18px;font-weight:800;color:var(--br)}
+.sh-done{border:none;background:transparent;color:var(--br);font-size:16px;font-weight:800;cursor:pointer}
+.sec-hdr{font-size:12px;font-weight:700;color:var(--mut);margin:16px 0 6px 10px}
+.scard{background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e6dcd0}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #f4ece4}
 .srow:last-child{border-bottom:none}
-.slbl{font-size:14.5px;font-weight:700;color:#111827}
-.ssub{font-size:11.5px;color:#6b7280;margin-top:2px}
-.fbtn{display:inline-flex;align-items:center;gap:6px;background:var(--gs);color:var(--g);border:none;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer}
-.fbtn.blue{background:var(--blues);color:var(--blue)}
-.inp{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:13.5px;font-weight:600;outline:none;background:#fff}
-.btn{width:100%;padding:11px;background:var(--g);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;margin-top:8px}
+.slbl{font-size:14.5px;font-weight:700;color:var(--tx)}
+.ssub{font-size:11.5px;color:var(--mut);margin-top:2px}
+.fbtn{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--br);border:1px solid #decbb6;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer}
+.inp{width:100%;padding:10px 12px;border:1px solid #decbb6;border-radius:10px;font-size:13.5px;font-weight:600;outline:none;background:#fff}
+.btn{width:100%;padding:11px;background:var(--br);color:var(--cream);border:none;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;margin-top:8px}
 .btn.rd{background:#fee2e2;color:var(--red)}
-
-/* DROPZONE IN SETTINGS */
-.dropzone-box{
-  margin:10px 14px 14px;border:2px dashed #16a34a;background:#f0fdf4;border-radius:14px;
-  padding:16px 12px;text-align:center;cursor:pointer;transition:all .15s ease;
-}
-.dropzone-box:hover{background:#dcfce7}
-.dropzone-title{font-size:14px;font-weight:800;color:var(--g);margin-top:6px}
-.dropzone-sub{font-size:11.5px;color:#4b5563;margin-top:3px}
+.dropzone-box{margin:10px 14px 14px;border:2px dashed var(--br2);background:var(--cream);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer}
 
 #toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);padding:10px 18px;border-radius:12px;font-weight:800;font-size:13px;color:#fff;z-index:350;display:none;max-width:92%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-#toast.ok{background:var(--g)}#toast.err{background:var(--red)}#toast.warn{background:var(--org)}
+#toast.ok{background:var(--br)}#toast.err{background:var(--red)}#toast.warn{background:var(--org)}
 </style>
 </head>
 <body>
 
 <header class="hdr">
   <div class="brand">
-    <div class="brand-logo">
-      <svg class="ico" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+    <!-- VH SHOP EMBLEM LOGO (SVG) -->
+    <div class="vh-badge-logo" id="headerVhLogo">
+      <svg viewBox="0 0 100 100" style="width:38px;height:38px">
+        <rect width="100" height="100" rx="22" fill="#F8EFE4"/>
+        <path d="M50 11 C71 11 84 26 84 50 C84 74 71 89 50 89 C29 89 16 74 16 50 C16 26 29 11 50 11 Z" fill="none" stroke="#3B2314" stroke-width="2.6"/>
+        <polygon points="50,5 54,11 50,17 46,11" fill="#3B2314"/>
+        <polygon points="50,83 54,89 50,95 46,89" fill="#3B2314"/>
+        <text x="50" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, Georgia, serif" font-weight="800" font-size="33" fill="#3B2314" letter-spacing="-1.5">vh</text>
+      </svg>
     </div>
     <div>
-      <div class="btitle">KHIM LIVE DROP</div>
+      <div class="btitle">VH Shop</div>
       <div class="bsub">
-        <span class="sync-pill" id="cloudSyncPill"><span class="sync-dot"></span><span id="cloudSyncTxt">កំពុងភ្ជាប់ Cloud…</span></span>
-        <span style="font-size:11px;font-weight:700;color:#6b7280" id="catCountHeader">0 កូដ</span>
+        <span class="sync-pill" id="cloudSyncPill"><span class="sync-dot"></span><span id="cloudSyncTxt">Cloud Synced</span></span>
+        <span style="font-size:11px;font-weight:700;color:var(--mut)" id="catCountHeader">0 កូដ</span>
       </div>
     </div>
   </div>
   <div class="hdr-actions">
-    <button class="icon-btn" onclick="syncAllFromCloud(true)" title="ទាញទិន្នន័យថ្មីពី Cloud">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    <button class="icon-btn" onclick="shareAppOrReport()" title="Share Link / Report ជាមួយ Logo VH Shop">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
     </button>
     <button class="icon-btn" id="settingsBtn" onclick="openM('settingsModal')" title="Settings & ទម្លាក់ File កូដមេ">
       <span class="dot-alert"></span>
@@ -355,51 +316,45 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 
 <div id="toast"></div>
 
-<!-- 3 FULL TABS: បន្ទប់ឡាយ | តារាងស្តុក | ឆាត -->
+<!-- 4 TABS: បន្ទប់ឡាយ | តារាងស្តុក | Folder ចាស់ៗ | ឆាត -->
 <div class="nav-wrap">
   <div class="nav-bar">
     <button type="button" class="nav-tab active" id="tabLive" onclick="switchTab('live')">
-      <svg class="ico" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+      <span class="nav-pill-cnt" id="badgeLiveQty">0</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
       <span>បន្ទប់ឡាយ</span>
-      <span class="nav-badge" id="badgeLiveQty">0</span>
     </button>
     <button type="button" class="nav-tab" id="tabStock" onclick="switchTab('stock')">
-      <svg class="ico" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+      <span class="nav-pill-cnt" id="badgeStockPending">0</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>តារាងស្តុក</span>
     </button>
+    <button type="button" class="nav-tab" id="tabFolder" onclick="switchTab('folder')">
+      <span class="nav-pill-cnt" id="badgeFolderCnt">0</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span>Folder ចាស់ៗ</span>
+    </button>
     <button type="button" class="nav-tab" id="tabChat" onclick="switchTab('chat')">
-      <svg class="ico" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="nav-pill-cnt" id="badgeChatUnread">0</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <span>ឆាត</span>
-      <span class="nav-badge" id="badgeChatUnread">0</span>
     </button>
   </div>
 </div>
 
 <!-- =======================================================================
-     TAB 1: បន្ទប់ឡាយ (ស្កែនចូល / ស្កែនចេញ + កញ្ចប់តាមថ្ងៃ + Copy Telegram)
+     TAB 1: បន្ទប់ឡាយ (ស្រឡះ មានតែប្រអប់ស្កែនទម្លាក់ + តារាងកត់ត្រា + Export រូប Logo VH)
      ======================================================================= -->
 <main id="secLive">
   <div class="empty-cat-banner" id="emptyCatBanner">
-    <div style="font-size:12.5px;font-weight:800;color:#92400e">មិនទាន់មាន File កូដមេពីហាងពពកទេ (ស្កែន Barcode អត់ទាន់ស្គាល់)</div>
+    <div style="font-size:12.5px;font-weight:800;color:#92400e">មិនទាន់មាន File កូដមេពីហាងពពកទេ</div>
     <button type="button" class="fbtn" onclick="openM('settingsModal')">+ ទម្លាក់ File</button>
   </div>
 
-  <!-- ស្កែនចូល / ស្កែនចេញ -->
-  <div class="scan-dir-bar">
-    <button type="button" class="dir-btn in active" id="dirInBtn" onclick="setScanDirection('in')">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-      <span>ស្កែនចូល (ទម្លាក់ស្តុក)</span>
-    </button>
-    <button type="button" class="dir-btn out" id="dirOutBtn" onclick="setScanDirection('out')">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-      <span>ស្កែនចេញ (កាត់ចេញ)</span>
-    </button>
-  </div>
-
-  <!-- ប្រអប់ស្កែន -->
+  <!-- ប្រអប់ស្កែនទម្លាក់ទំនិញ (ស្រឡះ តែមួយគត់) -->
   <div class="sw">
-    <div class="glass-search" id="liveSearchBox">
-      <input type="text" id="liveScanInput" placeholder="ស្កែន Barcode ឬ វាយកូដ (ឧ. Y158, S297)..." autocomplete="off" autofocus>
+    <div class="glass-search">
+      <input type="text" id="liveScanInput" placeholder="ស្កែន Barcode ឬ វាយកូដទម្លាក់ (ឧ. Y158, S297)..." autocomplete="off" autofocus>
       <button type="button" class="glass-btn" onclick="onLiveScanEnter()" title="បញ្ចូល">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
       </button>
@@ -407,43 +362,14 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
     <div class="drop" id="liveDropDown"></div>
   </div>
 
-  <!-- ជ្រើសរើសថ្ងៃ & កំណត់ថ្ងៃលុប Auto -->
-  <div class="strip-bar">
-    <div style="display:flex;align-items:center;gap:6px">
-      <svg class="ico" style="color:var(--g)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <select class="date-sel" id="liveDateSel" onchange="selectBatchDate(this.value)"></select>
-    </div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <select class="mini-sel" id="retentionSel" onchange="setRetentionDays(this.value)">
-        <option value="0">រក្សាទុករហូត</option>
-        <option value="7">លុបលើស ៧ ថ្ងៃ</option>
-        <option value="14">លុបលើស ១៤ ថ្ងៃ</option>
-        <option value="30">លុបលើស ៣០ ថ្ងៃ</option>
-      </select>
-      <button type="button" class="del-batch-btn" onclick="deleteSelectedBatch()" title="លុបកញ្ចប់ថ្ងៃនេះ">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- ផ្ទាំងប្រវត្តិទម្លាក់តាមថ្ងៃ -->
-  <div class="lookup-banner" id="liveLookupBanner">
-    <div class="lookup-hdr">
-      <span id="liveLookupTitle">ប្រវត្តិកូដ</span>
-      <button type="button" onclick="clearLookup()" style="border:none;background:transparent;color:#0369a1;font-weight:800;cursor:pointer">បិទ ×</button>
-    </div>
-    <div class="lookup-chips" id="liveLookupChips"></div>
-  </div>
-
-  <!-- តារាងទម្រង់ក្រដាសសៀវភៅ -->
+  <!-- តារាងកត់ត្រាទម្លាក់ពីឡាយ -->
   <div class="card">
     <div class="ch">
       <div>
         <div class="ctitle">
-          <svg class="ico" style="width:19px;height:19px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span id="liveCardTitle">កញ្ចប់ថ្ងៃនេះ</span>
+          <span>VH Shop • បញ្ជីទម្លាក់ពីឡាយ</span>
         </div>
-        <div class="csub">Auto-Sync ទៅតារាងខាងស្តុកភ្លាមៗ</div>
+        <div class="csub">ទម្លាក់ចូលតារាងខាងស្តុកដោយស្វ័យប្រវត្តិ</div>
       </div>
       <div class="cdate" id="liveCardDate">—</div>
     </div>
@@ -451,8 +377,8 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
     <div id="liveReceiptList" style="padding:4px 0"></div>
 
     <div class="foot">
-      <div class="foot-stats" id="liveFootStats">ចូល: 0 | ចេញ: 0</div>
-      <div class="foot-big" id="liveFootNet">= 0</div>
+      <div class="foot-stats" id="liveFootStats">ចំនួនមុខទំនិញ: 0</div>
+      <div class="foot-big" id="liveFootTotal">= 0</div>
     </div>
   </div>
 
@@ -461,106 +387,80 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
       <span>Undo</span>
     </button>
-    <button type="button" class="ab" onclick="askCodeInChat()">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span>សួរក្នុងឆាត</span>
-    </button>
     <button type="button" class="ab tg" onclick="copyTelegramReport()">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      <span>Copy ផ្ញើ Telegram</span>
+      <span>Copy អក្សរ</span>
+    </button>
+    <button type="button" class="ab br" onclick="exportBrandedReportImage(currentBatch,'បញ្ជីទម្លាក់ពីឡាយ')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>រូបភាព Logo VH</span>
     </button>
   </div>
 </main>
 
 <!-- =======================================================================
-     TAB 2: តារាងស្តុក (Auto-Load ពីឡាយ + ស្កែន/ស៊ើចឆែក + តារាងពពក / ក្រដាសសៀវភៅ)
+     TAB 2: តារាងស្តុក (ឆែក & Confirm ទទួល + ប៊ូតុង Restart ចាប់ផ្តើមថ្ងៃថ្មី)
      ======================================================================= -->
 <main id="secStock" style="display:none">
-  <!-- ប្រអប់ស្កែន ឬ ស៊ើចឆែកទំនិញដែលទម្លាក់ពីឡាយ -->
+  <!-- ស្កែន Barcode ឬ វាយកូដដើម្បី Confirm ទទួលភ្លាមៗ -->
   <div class="sw">
     <div class="glass-search">
-      <input type="text" id="stockSearchInput" placeholder="ស្កែន Barcode ឬ វាយកូដដើម្បីឆែក (ទម្លាក់មកនៅ?)..." autocomplete="off">
-      <button type="button" class="glass-btn" onclick="onStockCheckSearch()" title="ឆែកកូដ">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      <input type="text" id="stockConfirmInput" placeholder="ស្កែន Barcode ឬ វាយកូដដើម្បី Confirm ទទួល (+1)..." autocomplete="off">
+      <button type="button" class="glass-btn" onclick="onStockConfirmScan()" title="Confirm ទទួល">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- លទ្ធផលឆែកភ្លាមៗពេលស្កែន ឬវាយកូដ -->
-  <div class="lookup-banner" id="stockCheckBanner">
-    <div class="lookup-hdr">
-      <span id="stockCheckTitle">លទ្ធផលឆែក</span>
-      <button type="button" onclick="clearStockCheck()" style="border:none;background:transparent;color:#0369a1;font-weight:800;cursor:pointer">បិទ ×</button>
-    </div>
-    <div id="stockCheckBody" style="font-size:12.5px;font-weight:700;color:#111827;margin-bottom:6px"></div>
-    <div class="lookup-chips" id="stockCheckChips"></div>
-  </div>
-
-  <!-- របារប្តូរថ្ងៃ & ប្តូរទម្រង់ (តារាងពពក vs ក្រដាសសៀវភៅ) -->
-  <div class="strip-bar">
-    <select class="date-sel" id="stockDateSel" onchange="selectBatchDate(this.value)"></select>
-    <div class="view-toggle">
-      <button type="button" class="vt-btn active" id="vTableBtn" onclick="setStockViewMode('table')">
-        <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
-        <span>តារាងពពក</span>
-      </button>
-      <button type="button" class="vt-btn" id="vBookBtn" onclick="setStockViewMode('book')">
-        <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>ក្រដាសសៀវភៅ</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- សង្ខេបតួលេខ -->
+  <!-- សង្ខេបការ Confirm -->
   <div class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-lbl">ទម្លាក់ចូល</div>
-      <div class="kpi-val in" id="kpiIn">0</div>
+      <div class="kpi-lbl">ឡាយទម្លាក់មក</div>
+      <div class="kpi-val" id="kpiDropped">0</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-lbl">កាត់ចេញ</div>
-      <div class="kpi-val out" id="kpiOut">0</div>
+      <div class="kpi-lbl">Confirm រួច</div>
+      <div class="kpi-val ok" id="kpiConfirmed">0</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-lbl">សល់ក្នុងកញ្ចប់</div>
-      <div class="kpi-val net" id="kpiNet">0</div>
+      <div class="kpi-lbl">នៅខ្វះ</div>
+      <div class="kpi-val wait" id="kpiRemaining">0</div>
     </div>
   </div>
 
-  <!-- ទម្រង់ ១៖ តារាងពពក (Cloud Table) -->
-  <div class="cloud-table-wrap" id="stockCloudTableWrap">
+  <!-- តារាងឆែក & Confirm -->
+  <div class="cloud-table-wrap">
     <table class="cloud-tbl">
       <thead>
         <tr>
           <th>កូដ / ឈ្មោះ</th>
           <th>ពណ៌/Size</th>
-          <th style="text-align:right">ចូល</th>
-          <th style="text-align:right">ចេញ</th>
-          <th style="text-align:right">សល់</th>
+          <th class="num-col">ទម្លាក់</th>
+          <th class="num-col">ទទួលបាន</th>
+          <th style="text-align:right">Confirm</th>
         </tr>
       </thead>
-      <tbody id="stockCloudTbody"></tbody>
+      <tbody id="stockConfirmTbody"></tbody>
     </table>
   </div>
 
-  <!-- ទម្រង់ ២៖ ក្រដាសសៀវភៅ (Notebook Receipt View) -->
-  <div class="card" id="stockBookCardWrap" style="display:none">
-    <div class="ch">
-      <div>
-        <div class="ctitle">បញ្ជីក្រដាសសៀវភៅ (ស្តុក)</div>
-        <div class="csub" id="stockBookSub">ថ្ងៃ —</div>
-      </div>
-      <div class="cdate" id="stockBookDate">—</div>
-    </div>
-    <div id="stockBookBody" style="padding:4px 0"></div>
+  <!-- ផ្ទាំងជោគជ័យពេល Confirm គ្រប់ចំនួន ➔ ចុច Restart ចាប់ផ្តើមថ្ងៃថ្មី -->
+  <div class="restart-banner" id="restartReadyBox" style="display:none">
+    <div style="font-size:15px;font-weight:800;color:#14532d">✓ ជោគជ័យ! ខាងស្តុកបាន Confirm គ្រប់ចំនួនទាំងអស់ហើយ</div>
+    <div style="font-size:12px;color:#166534;margin-top:3px">ចុចប៊ូតុងខាងក្រោម ដើម្បីរក្សាទុកកញ្ចប់នេះចូល Folder ចាស់ៗ ហើយចាប់ផ្តើមថ្ងៃថ្មី</div>
+    <button type="button" class="restart-btn" onclick="archiveAndRestartDay()">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      <span>រក្សាទុកចូល Folder & ចាប់ផ្តើមថ្ងៃថ្មី</span>
+    </button>
   </div>
 
+  <!-- ប៊ូតុងទាញ Report ជាមួយ Logo VH Shop -->
   <div class="bar" style="grid-template-columns:1fr 1fr">
-    <button type="button" class="ab tg" onclick="copyTelegramReport()">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      <span>Copy តារាង Telegram</span>
+    <button type="button" class="ab br" onclick="exportBrandedReportImage(currentBatch,'តារាង Confirm ស្តុក')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>ចេញរូប Report Logo VH</span>
     </button>
-    <button type="button" class="ab xl" onclick="exportDailyExcel()">
+    <button type="button" class="ab" onclick="exportBatchExcel(currentBatch,'VH_Shop_Current')">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span>ទាញយក Excel (.xlsx)</span>
     </button>
@@ -568,29 +468,47 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 </main>
 
 <!-- =======================================================================
-     TAB 3: ឆាតក្រុមការងារ (បន្ទប់ឡាយ ⇄ ខាងស្តុក Real-time)
+     TAB 3: FOLDER ប្រវត្តិទំនិញចាស់ៗ (ចូលមើល / កែ / លុបមួយៗ / លុបទាំងអស់)
+     ======================================================================= -->
+<main id="secFolder" style="display:none">
+  <div class="folder-top">
+    <div style="font-size:15px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:6px">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span>Folder ទំនិញដែលទទួលរួច</span>
+    </div>
+    <button type="button" class="f-act-btn del" id="deleteAllFolderBtn" onclick="deleteAllArchivedFolders()">
+      <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      <span>លុបទាំងអស់</span>
+    </button>
+  </div>
+
+  <!-- ស្វែងរកកូដក្នុង Folder ចាស់ៗ -->
+  <div class="sw">
+    <div class="glass-search" style="height:46px">
+      <input type="text" id="folderSearchInput" placeholder="ស្វែងរកកូដ ឬ ថ្ងៃក្នុង Folder ចាស់ៗ..." oninput="renderFolderView()" autocomplete="off">
+    </div>
+  </div>
+
+  <div id="archivedFolderList"></div>
+</main>
+
+<!-- =======================================================================
+     TAB 4: ឆាតក្រុមការងារ (បន្ទប់ឡាយ ⇄ ខាងស្តុក)
      ======================================================================= -->
 <main id="secChat" style="display:none">
   <div class="chat-shell">
     <div class="chat-top">
-      <div style="font-size:13px;font-weight:800;color:var(--g);display:flex;align-items:center;gap:6px">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>ឆាត: បន្ទប់ឡាយ ⇄ ស្តុក</span>
-      </div>
+      <div style="font-size:13px;font-weight:800;color:var(--br)">ឆាត: បន្ទប់ឡាយ ⇄ ស្តុក</div>
       <div class="role-switch">
-        <button type="button" class="role-btn active live" id="roleLiveBtn" onclick="setChatRole('live')">ខ្ញុំជា: បន្ទប់ឡាយ</button>
-        <button type="button" class="role-btn" id="roleStockBtn" onclick="setChatRole('stock')">ខ្ញុំជា: ខាងស្តុក</button>
+        <button type="button" class="role-btn active live" id="roleLiveBtn" onclick="setChatRole('live')">បន្ទប់ឡាយ</button>
+        <button type="button" class="role-btn" id="roleStockBtn" onclick="setChatRole('stock')">ខាងស្តុក</button>
       </div>
     </div>
-
     <div class="chat-msgs" id="chatMsgsBox"></div>
-
-    <!-- ប៊ូតុងចុចផ្ញើកូដទំនិញថ្ងៃនេះចូលឆាតភ្លាមៗ -->
     <div class="chat-quick-codes" id="chatQuickCodes"></div>
-
     <div class="chat-input-bar">
-      <input type="text" id="chatInput" placeholder="សរសេរសារសួរទៅស្តុក ឬ បន្ទប់ឡាយ..." autocomplete="off">
-      <button type="button" class="chat-send-btn" onclick="sendChatMessage()" title="ផ្ញើសារ">
+      <input type="text" id="chatInput" placeholder="សរសេរសារសួរឆ្លើយឆ្លង..." autocomplete="off">
+      <button type="button" class="chat-send-btn" onclick="sendChatMessage()">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </div>
@@ -598,22 +516,36 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 </main>
 
 <!-- =======================================================================
-     SETTINGS MODAL (ទម្លាក់ File កូដមេពីហាងពពក + Cloud Sync)
+     MODAL: កែសម្រួលកញ្ចប់ក្នុង Folder ចាស់ៗ
+     ======================================================================= -->
+<div class="mbg" id="editArchiveModal" onclick="if(event.target===this)closeM('editArchiveModal')">
+  <div class="sheet">
+    <div class="sh">
+      <div style="width:44px"></div>
+      <h3 id="editArcTitle">កែសម្រួលទំនិញក្នុង Folder</h3>
+      <button class="sh-done" onclick="closeM('editArchiveModal')">រួចរាល់</button>
+    </div>
+    <div class="scard" style="padding:12px 14px" id="editArcBody"></div>
+  </div>
+</div>
+
+<!-- =======================================================================
+     MODAL: SETTINGS & ទម្លាក់ FILE កូដមេពីហាងពពក
      ======================================================================= -->
 <div class="mbg" id="settingsModal" onclick="if(event.target===this)closeM('settingsModal')">
   <div class="sheet">
     <div class="sh">
       <div style="width:44px"></div>
-      <h3>Settings & File កូដមេ</h3>
+      <h3>VH Shop • Settings</h3>
       <button class="sh-done" onclick="closeM('settingsModal')">រួចរាល់</button>
     </div>
 
     <div class="sec-hdr">ទម្លាក់ File កូដមេពីហាងពពក (ប្រើបានគ្រប់ម៉ាស៊ីន)</div>
     <div class="scard">
-      <label class="dropzone-box" id="masterDropzone" style="display:block">
-        <svg class="ico" style="width:28px;height:28px;color:var(--g)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <div class="dropzone-title">ចុចជ្រើស File ឬ ទម្លាក់ File ហាងពពកនៅទីនេះ</div>
-        <div class="dropzone-sub">គាំទ្រ .xlsx, .xls, .csv, .json • ទម្លាក់ម្ដង Auto-Sync ទៅគ្រប់ទូរស័ព្ទ</div>
+      <label class="dropzone-box" style="display:block">
+        <svg class="ico" style="width:28px;height:28px;color:var(--br)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <div style="font-size:14px;font-weight:800;color:var(--br);margin-top:6px">ចុចជ្រើស File ឬ ទម្លាក់ File ហាងពពកនៅទីនេះ</div>
+        <div style="font-size:11.5px;color:var(--mut);margin-top:3px">គាំទ្រ .xlsx, .xls, .csv, .json • ទម្លាក់ម្ដង Sync គ្រប់ម៉ាស៊ីន</div>
         <input type="file" id="masterFileInput" accept=".xlsx,.xls,.csv,.json" style="display:none" onchange="handleMasterFileUpload(event)">
       </label>
 
@@ -622,7 +554,7 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
           <div class="slbl" id="catStatusLbl">ស្ថានភាពបញ្ជីកូដមេ</div>
           <div class="ssub" id="catStatusSub">មិនទាន់មានកូដមេទេ</div>
         </div>
-        <button type="button" class="fbtn blue" onclick="syncAllFromCloud(true)">ទាញពី Cloud</button>
+        <button type="button" class="fbtn" onclick="syncAllFromCloud(true)">ទាញពី Cloud</button>
       </div>
     </div>
 
@@ -636,8 +568,8 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 
     <div class="sec-hdr">គ្រប់គ្រងទិន្នន័យ</div>
     <div class="scard" style="padding:10px 14px">
-      <button type="button" class="btn" style="margin-top:0" onclick="pushCatalogToCloud(true)">រុញ File កូដមេទៅ Cloud ម្ដងទៀត</button>
-      <button type="button" class="btn rd" onclick="clearOldChatMessages()">សម្អាតសារឆាតចាស់ៗ</button>
+      <button type="button" class="btn" style="margin-top:0" onclick="shareAppOrReport()">Share Link វេបសាយ VH Shop</button>
+      <button type="button" class="btn rd" onclick="clearOldChatMessages()">សម្អាតសារឆាតទាំងអស់</button>
     </div>
   </div>
 </div>
@@ -652,35 +584,64 @@ const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const fmtShortDate=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}.${m}.${String(y).slice(-2)}`;};
 const fmtTime=ts=>{const d=new Date(ts||Date.now());return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
 
-/* FIREBASE CONFIG (ភ្ជាប់ស្រាប់សម្រាប់ប្រើរួមគ្នាគ្រប់ម៉ាស៊ីន) */
+/* GENERATE CRISP PNG DATA URL FOR VH SHOP LOGO (FAVICON, APPLE TOUCH ICON, OG IMAGE, & REPORT HEADER) */
+let vhLogoPngUrl='';
+function buildVhShopLogoAsset(){
+  const c=document.createElement('canvas');c.width=512;c.height=512;
+  const x=c.getContext('2d');
+  // Warm cream background matching user's VH Shop logo
+  x.fillStyle='#F8EFE4';x.fillRect(0,0,512,512);
+  // Oval border
+  x.strokeStyle='#3B2314';x.lineWidth=11;
+  x.beginPath();
+  x.ellipse(256,256,162,205,0,0,Math.PI*2);
+  x.stroke();
+  // Top & Bottom 4-point diamond stars
+  const drawStar=(cx,cy,r)=>{
+    x.fillStyle='#3B2314';x.beginPath();
+    x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);
+    x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);
+    x.quadraticCurveTo(cx,cy,cx,cy-r);x.fill();
+  };
+  drawStar(256,51,24);
+  drawStar(256,461,24);
+  // Monogram "vh"
+  x.fillStyle='#3B2314';
+  x.font='800 175px "Plus Jakarta Sans", Georgia, serif';
+  x.textAlign='center';x.textBaseline='middle';
+  x.fillText('vh',256,268);
+
+  vhLogoPngUrl=c.toDataURL('image/png');
+  if($('faviconLink'))$('faviconLink').href=vhLogoPngUrl;
+  if($('appleIconLink'))$('appleIconLink').href=vhLogoPngUrl;
+  if($('ogImageMeta'))$('ogImageMeta').content=vhLogoPngUrl;
+}
+
+/* FIREBASE CONFIG (STANDALONE FOR VH SHOP) */
 const DEFAULT_FB_URL='https://stok-8afca-default-rtdb.asia-southeast1.firebasedatabase.app';
-const NODE_ROOT='khim_live_drop_standalone_v1';
+const NODE_ROOT='vh_shop_live_drop_v1';
 
 let state={
   fbUrl:DEFAULT_FB_URL,
   activeTab:'live',
-  scanDir:'in', // 'in' | 'out'
-  stockView:'table', // 'table' | 'book'
-  chatRole:'live', // 'live' | 'stock'
-  selectedDate:todayIso(),
-  retentionDays:0,
+  chatRole:'live',
   catalogUpdatedAt:0,
-  batchesUpdatedAt:0,
+  dataUpdatedAt:0,
   lastSeenChatTs:0
 };
 
-let catalog=[]; // [{shortCode, name, price, variants:[{pCode, barcode, color}]}]
+let catalog=[];
 let codeIndex=new Map();
-let batches={}; // { '2026-11-29': { items: { entryKey: {shortCode,name,color,price,pCode,barcode,inQty,outQty,t} } } }
-let chatMessages=[]; // [{id, role, text, codeTag, ts}]
+let currentBatch={date:todayIso(),items:{}}; // items[eKey]={shortCode,name,color,pCode,barcode,qty,confirmedQty,t}
+let archivedBatches=[]; // [{id, date, completedAt, items:{...}}]
+let chatMessages=[];
 let undoStack=[];
 let hlEntryKey='';
-let lookupCode='';
-let stockCheckCode='';
+let editingArchiveId=null;
 
-const LOCAL_STATE_KEY='khim_livedrop_state_v1';
-const LOCAL_CAT_KEY='khim_livedrop_cat_v1';
-const LOCAL_BATCH_KEY='khim_livedrop_batches_v1';
+const LOCAL_STATE_KEY='vh_shop_state_v1';
+const LOCAL_CAT_KEY='vh_shop_cat_v1';
+const LOCAL_DATA_KEY='vh_shop_data_v1';
 
 function loadLocal(){
   try{
@@ -689,29 +650,23 @@ function loadLocal(){
     if(!state.fbUrl)state.fbUrl=DEFAULT_FB_URL;
     const c=JSON.parse(localStorage.getItem(LOCAL_CAT_KEY)||'[]');
     if(Array.isArray(c))catalog=c;
-    const b=JSON.parse(localStorage.getItem(LOCAL_BATCH_KEY)||'{}');
-    if(b&&typeof b==='object')batches=b;
+    const d=JSON.parse(localStorage.getItem(LOCAL_DATA_KEY)||'null');
+    if(d){
+      if(d.currentBatch)currentBatch=d.currentBatch;
+      if(Array.isArray(d.archivedBatches))archivedBatches=d.archivedBatches;
+    }
   }catch(_){}
-  ensureTodayBatch();
+  if(!currentBatch||!currentBatch.items)currentBatch={date:todayIso(),items:{}};
   buildCodeIndex();
 }
 
 function saveLocal(){
   try{
     localStorage.setItem(LOCAL_STATE_KEY,JSON.stringify(state));
-    localStorage.setItem(LOCAL_BATCH_KEY,JSON.stringify(batches));
+    localStorage.setItem(LOCAL_DATA_KEY,JSON.stringify({currentBatch,archivedBatches}));
   }catch(_){}
 }
-
-function saveCatalogLocal(){
-  try{localStorage.setItem(LOCAL_CAT_KEY,JSON.stringify(catalog));}catch(_){}
-}
-
-function ensureTodayBatch(){
-  const td=todayIso();
-  if(!batches[td])batches[td]={items:{}};
-  if(!state.selectedDate || !batches[state.selectedDate])state.selectedDate=td;
-}
+function saveCatalogLocal(){try{localStorage.setItem(LOCAL_CAT_KEY,JSON.stringify(catalog));}catch(_){}}
 
 function buildCodeIndex(){
   codeIndex=new Map();
@@ -748,51 +703,43 @@ function toast(msg,type='ok'){
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600);
 }
 
-/* FIREBASE REALTIME SYNC (CATALOG + BATCHES + CHAT) */
+/* FIREBASE REALTIME SYNC */
 function getFb(){return (state.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');}
 function saveFbUrl(v){state.fbUrl=(v||'').trim().replace(/\/+$/,'')||DEFAULT_FB_URL;saveLocal();syncAllFromCloud(true);}
 
-let batchPushTimer=null;
-function scheduleBatchesPush(){
-  clearTimeout(batchPushTimer);
-  batchPushTimer=setTimeout(()=>pushBatchesToCloud(),500);
-}
+let pushTimer=null;
+function scheduleDataPush(){clearTimeout(pushTimer);pushTimer=setTimeout(()=>pushDataToCloud(),450);}
 
 async function pushCatalogToCloud(notify=false){
   try{
-    setSyncUI('កំពុង Save កូដមេ...',true);
+    setSyncUI('កំពុង Save...',true);
     state.catalogUpdatedAt=Date.now();saveLocal();
     const res=await fetch(`${getFb()}/${NODE_ROOT}/catalogData.json`,{
       method:'PUT',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({updatedAt:state.catalogUpdatedAt,catalog})
     });
-    if(!res.ok)throw new Error('HTTP '+res.status);
+    if(!res.ok)throw new Error('HTTP');
     setSyncUI('Cloud Synced',false);
     if(notify)toast(`✓ ផ្ញើកូដមេ ${catalog.length.toLocaleString()} មុខទៅ Cloud រួចរាល់!`);
-  }catch(_){
-    setSyncUI('Offline (Local)',true);
-    if(notify)toast('រក្សាទុកក្នុងម៉ាស៊ីន (ពិនិត្យអ៊ីនធឺណិត)','warn');
-  }
+  }catch(_){setSyncUI('Offline',true);}
 }
 
-async function pushBatchesToCloud(){
+async function pushDataToCloud(){
   try{
-    state.batchesUpdatedAt=Date.now();saveLocal();
-    await fetch(`${getFb()}/${NODE_ROOT}/batchesData.json`,{
+    state.dataUpdatedAt=Date.now();saveLocal();
+    await fetch(`${getFb()}/${NODE_ROOT}/liveStockData.json`,{
       method:'PUT',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({updatedAt:state.batchesUpdatedAt,retentionDays:state.retentionDays,batches})
+      body:JSON.stringify({updatedAt:state.dataUpdatedAt,currentBatch,archivedBatches})
     });
     setSyncUI('Cloud Synced',false);
-  }catch(_){
-    setSyncUI('Offline (Local)',true);
-  }
+  }catch(_){setSyncUI('Offline',true);}
 }
 
 async function syncAllFromCloud(notify=false){
   try{
-    const [catRes,batRes,chatRes]=await Promise.all([
+    const [catRes,datRes,chatRes]=await Promise.all([
       fetch(`${getFb()}/${NODE_ROOT}/catalogData.json?_t=${Date.now()}`,{cache:'no-store'}),
-      fetch(`${getFb()}/${NODE_ROOT}/batchesData.json?_t=${Date.now()}`,{cache:'no-store'}),
+      fetch(`${getFb()}/${NODE_ROOT}/liveStockData.json?_t=${Date.now()}`,{cache:'no-store'}),
       fetch(`${getFb()}/${NODE_ROOT}/chatMessages.json?_t=${Date.now()}`,{cache:'no-store'})
     ]);
 
@@ -800,40 +747,36 @@ async function syncAllFromCloud(notify=false){
       const cData=await catRes.json();
       if(cData && Array.isArray(cData.catalog) && cData.catalog.length){
         if(catalog.length===0 || notify || (cData.updatedAt||0)>(state.catalogUpdatedAt||0)){
-          catalog=cData.catalog;
-          state.catalogUpdatedAt=cData.updatedAt||Date.now();
+          catalog=cData.catalog;state.catalogUpdatedAt=cData.updatedAt||Date.now();
           saveCatalogLocal();buildCodeIndex();
         }
       }
     }
 
-    if(batRes.ok){
-      const bData=await batRes.json();
-      if(bData && bData.batches && typeof bData.batches==='object'){
-        if((bData.updatedAt||0)>(state.batchesUpdatedAt||0) || notify){
-          batches=bData.batches;
-          state.batchesUpdatedAt=bData.updatedAt||Date.now();
-          if(bData.retentionDays!==undefined)state.retentionDays=parseInt(bData.retentionDays,10)||0;
-          ensureTodayBatch();saveLocal();
-        }
+    if(datRes.ok){
+      const dData=await datRes.json();
+      if(dData && ((dData.updatedAt||0)>(state.dataUpdatedAt||0) || notify)){
+        if(dData.currentBatch)currentBatch=dData.currentBatch;
+        if(!currentBatch.items)currentBatch.items={};
+        if(Array.isArray(dData.archivedBatches))archivedBatches=dData.archivedBatches;
+        state.dataUpdatedAt=dData.updatedAt||Date.now();
+        saveLocal();
       }
     }
 
     if(chatRes.ok){
       const chObj=await chatRes.json();
-      if(chObj && typeof chObj==='object'){
-        chatMessages=Object.entries(chObj).map(([id,m])=>({id,...m})).sort((a,b)=>(a.ts||0)-(b.ts||0));
-      }else{
-        chatMessages=[];
-      }
+      chatMessages=(chObj && typeof chObj==='object')
+        ? Object.entries(chObj).map(([id,m])=>({id,...m})).sort((a,b)=>(a.ts||0)-(b.ts||0))
+        : [];
       renderChat();
     }
 
-    renderAllViews();
+    renderAll();
     setSyncUI('Cloud Synced',false);
-    if(notify)toast('✓ ទាញទិន្នន័យ & សារថ្មីពី Cloud រួចរាល់!');
+    if(notify)toast('✓ ទាញទិន្នន័យថ្មីពី Cloud រួចរាល់!');
   }catch(_){
-    setSyncUI('Offline (Local)',true);
+    setSyncUI('Offline',true);
     if(notify)toast('ភ្ជាប់ Cloud មិនបាន','err');
   }
 }
@@ -843,7 +786,7 @@ function setSyncUI(txt,isWarn){
   $('cloudSyncPill')?.classList.toggle('warn',!!isWarn);
 }
 
-/* UPLOAD MASTER FILE FROM HANGPOPOK (.XLSX / .CSV / .JSON) */
+/* UPLOAD MASTER FILE FROM HANGPOPOK */
 function handleMasterFileUpload(ev){
   const file=ev.target.files[0];if(!file)return;
   toast('កំពុងអាន File កូដមេ…');
@@ -853,14 +796,13 @@ function handleMasterFileUpload(ev){
       try{
         const d=JSON.parse(r.result);
         const list=Array.isArray(d)?d:(Array.isArray(d.catalog)?d.catalog:null);
-        if(!list||!list.length)throw new Error('Invalid JSON');
-        catalog=list;saveCatalogLocal();buildCodeIndex();renderAllViews();
+        if(!list||!list.length)throw new Error();
+        catalog=list;saveCatalogLocal();buildCodeIndex();renderAll();
         await pushCatalogToCloud(true);
       }catch(_){toast('File JSON មិនត្រឹមត្រូវ!','err');}
       ev.target.value='';
     };
-    r.readAsText(file);
-    return;
+    r.readAsText(file);return;
   }
 
   const rd=new FileReader();
@@ -905,11 +847,9 @@ function handleMasterFileUpload(ev){
 
       const list=[...map.values()];
       if(!list.length){toast('រកមិនឃើញទិន្នន័យក្នុង File ទេ!','err');return;}
-      catalog=list;saveCatalogLocal();buildCodeIndex();renderAllViews();
+      catalog=list;saveCatalogLocal();buildCodeIndex();renderAll();
       await pushCatalogToCloud(true);
-    }catch(_){
-      toast('អាន File មិនបាន សូមពិនិត្យម្តងទៀត!','err');
-    }
+    }catch(_){toast('អាន File មិនបាន!','err');}
     ev.target.value='';
   },30);
   rd.readAsArrayBuffer(file);
@@ -918,156 +858,76 @@ function handleMasterFileUpload(ev){
 /* TAB SWITCHING */
 function switchTab(tab){
   state.activeTab=tab;saveLocal();
-  $('tabLive')?.classList.toggle('active',tab==='live');
-  $('tabStock')?.classList.toggle('active',tab==='stock');
-  $('tabChat')?.classList.toggle('active',tab==='chat');
-
-  $('secLive').style.display=tab==='live'?'block':'none';
-  $('secStock').style.display=tab==='stock'?'block':'none';
-  $('secChat').style.display=tab==='chat'?'block':'none';
-
+  ['live','stock','folder','chat'].forEach(t=>{
+    $('tab'+t.charAt(0).toUpperCase()+t.slice(1))?.classList.toggle('active',tab===t);
+    $('sec'+t.charAt(0).toUpperCase()+t.slice(1)).style.display=tab===t?'block':'none';
+  });
   if(tab==='live'){renderLiveView();setTimeout(()=>$('liveScanInput')?.focus(),50);}
-  if(tab==='stock'){renderStockView();setTimeout(()=>$('stockSearchInput')?.focus(),50);}
+  if(tab==='stock'){renderStockConfirmView();setTimeout(()=>$('stockConfirmInput')?.focus(),50);}
+  if(tab==='folder'){renderFolderView();}
   if(tab==='chat'){
     const latestTs=chatMessages.length?(chatMessages[chatMessages.length-1].ts||0):0;
-    state.lastSeenChatTs=latestTs;saveLocal();
-    renderChat();
+    state.lastSeenChatTs=latestTs;saveLocal();renderChat();
     setTimeout(()=>{const box=$('chatMsgsBox');if(box)box.scrollTop=box.scrollHeight;$('chatInput')?.focus();},50);
   }
 }
 
-/* SCAN IN / SCAN OUT DIRECTION */
-function setScanDirection(dir){
-  state.scanDir=dir==='out'?'out':'in';saveLocal();
-  $('dirInBtn')?.classList.toggle('active',state.scanDir==='in');
-  $('dirOutBtn')?.classList.toggle('active',state.scanDir==='out');
-  $('liveSearchBox')?.classList.toggle('mode-out',state.scanDir==='out');
-  const inp=$('liveScanInput');
-  if(inp){
-    inp.placeholder=state.scanDir==='in'?'ស្កែន Barcode ទម្លាក់ចូលស្តុក...':'ស្កែន Barcode កាត់ចេញពីស្តុក...';
-    inp.focus();
-  }
-}
-
-/* RECORD SCAN / ADJUSTMENT */
-function recordItemDelta(p,v,dir,delta,targetDate=null){
-  const dKey=targetDate||state.selectedDate||todayIso();
-  if(!batches[dKey])batches[dKey]={items:{}};
-  const items=batches[dKey].items;
+/* TAB 1: LIVE DROP SCANNER (ONLY DROP IN) */
+function addLiveDropItem(p,v,delta){
+  if(!currentBatch.date)currentBatch.date=todayIso();
+  const items=currentBatch.items;
   const eKey=v.pCode?('p:'+v.pCode):('c:'+p.shortCode+'__'+(v.color||'-'));
   const prev=items[eKey]?{...items[eKey]}:null;
 
   const cur=items[eKey]||{
     shortCode:p.shortCode,name:p.name||p.shortCode,
     color:(v.color&&v.color!=='-')?v.color:'',
-    price:p.price||0,pCode:v.pCode||'',barcode:v.barcode||'',
-    inQty:0,outQty:0,t:Date.now()
+    pCode:v.pCode||'',barcode:v.barcode||'',
+    qty:0,confirmedQty:0,t:Date.now()
   };
 
-  if(dir==='in')cur.inQty=Math.max(0,(cur.inQty||0)+delta);
-  else cur.outQty=Math.max(0,(cur.outQty||0)+delta);
+  cur.qty=Math.max(0,(cur.qty||0)+delta);
+  if((cur.confirmedQty||0)>cur.qty)cur.confirmedQty=cur.qty;
   cur.t=Date.now();
 
-  undoStack.push({dKey,eKey,prev});
+  undoStack.push({eKey,prev});
   if(undoStack.length>50)undoStack.shift();
 
-  if(cur.inQty===0 && cur.outQty===0)delete items[eKey];
+  if(cur.qty===0)delete items[eKey];
   else items[eKey]=cur;
 
   hlEntryKey=eKey;
-  state.selectedDate=dKey;
-  saveLocal();
-  scheduleBatchesPush();
-  renderAllViews();
+  saveLocal();scheduleDataPush();renderAll();
 }
 
 function undoAction(){
   const u=undoStack.pop();
   if(!u)return toast('គ្មានអ្វីត្រូវ Undo ទេ','warn');
-  if(!batches[u.dKey])batches[u.dKey]={items:{}};
-  if(!u.prev)delete batches[u.dKey].items[u.eKey];
-  else batches[u.dKey].items[u.eKey]=u.prev;
-  state.selectedDate=u.dKey;
-  saveLocal();scheduleBatchesPush();renderAllViews();
+  if(!u.prev)delete currentBatch.items[u.eKey];
+  else currentBatch.items[u.eKey]=u.prev;
+  saveLocal();scheduleDataPush();renderAll();
   toast('Undo រួចរាល់');
 }
 
-function selectBatchDate(dKey){
-  if(!dKey)return;
-  if(!batches[dKey])batches[dKey]={items:{}};
-  state.selectedDate=dKey;saveLocal();
-  renderAllViews();
-}
-
-function setRetentionDays(val){
-  state.retentionDays=parseInt(val,10)||0;
-  const days=state.retentionDays;
-  if(days>0){
-    const cutoff=Date.now()-days*86400000;
-    for(const k of Object.keys(batches)){
-      if(k===todayIso())continue;
-      const ts=Date.parse(k+'T23:59:59');
-      if(!isNaN(ts)&&ts<cutoff)delete batches[k];
-    }
-    ensureTodayBatch();
-  }
-  saveLocal();scheduleBatchesPush();renderAllViews();
-  toast(days>0?`កំណត់លុបកញ្ចប់លើស ${days} ថ្ងៃ Auto`:'រក្សាទុកកញ្ចប់គ្រប់ថ្ងៃរហូត');
-}
-
-function deleteSelectedBatch(){
-  const dKey=state.selectedDate||todayIso();
-  if(!confirm(`លុបកញ្ចប់ថ្ងៃ ${fmtShortDate(dKey)} មែនទេ?`))return;
-  if(dKey===todayIso())batches[dKey]={items:{}};
-  else{delete batches[dKey];state.selectedDate=todayIso();ensureTodayBatch();}
-  saveLocal();scheduleBatchesPush();renderAllViews();
-  toast('បានលុបកញ្ចប់ថ្ងៃ '+fmtShortDate(dKey));
-}
-
-/* HISTORY LOOKUP ACROSS ALL DATES */
-function getCodeHistoryAcrossDates(rawQ){
-  const q=normCode(rawQ);if(!q)return[];
-  const out=[];
-  Object.keys(batches).sort((a,b)=>b.localeCompare(a)).forEach(dKey=>{
-    const list=Object.values(batches[dKey]?.items||{}).filter(it=>
-      normCode(it.shortCode)===q || normCode(it.shortCode).includes(q) ||
-      normCode(it.barcode||'').includes(q) || normCode(it.pCode||'').includes(q)
-    );
-    if(list.length){
-      const inSum=list.reduce((s,x)=>s+(x.inQty||0),0);
-      const outSum=list.reduce((s,x)=>s+(x.outQty||0),0);
-      out.push({dKey,inSum,outSum,net:inSum-outSum,codes:[...new Set(list.map(x=>x.shortCode))]});
-    }
-  });
-  return out;
-}
-
-/* TAB 1 SCAN HANDLERS */
 function onLiveScanEnter(){
   const inp=$('liveScanInput'), raw=(inp?.value||'').trim();
   if(!raw)return;
   inp.value='';$('liveDropDown')?.classList.remove('show');
-  const q=normCode(raw), dir=state.scanDir;
+  const q=normCode(raw);
 
   let hit=codeIndex.get(q);
   if(!hit){
-    const p=catalog.find(x=>normCode(x.shortCode)===q || normCode(x.shortCode).startsWith(q.toLowerCase()));
+    const p=catalog.find(x=>normCode(x.shortCode)===q);
     if(p)hit={p,v:p.variants[0]||{pCode:'',barcode:'',color:'-'}};
   }
 
   if(hit){
-    recordItemDelta(hit.p,hit.v,dir,1,todayIso());
-    lookupCode=hit.p.shortCode;renderLiveLookup();
-    beep(true);
-    toast(`${dir==='in'?'✓ ទម្លាក់ចូល':'✓ កាត់ចេញ'} ${hit.p.shortCode}${hit.v.color&&hit.v.color!=='-'?' ('+hit.v.color+')':''}`);
-    return;
+    addLiveDropItem(hit.p,hit.v,1);beep(true);
+    toast(`✓ ទម្លាក់ ${hit.p.shortCode}${hit.v.color&&hit.v.color!=='-'?' ('+hit.v.color+')':''}`);
+  }else{
+    addLiveDropItem({shortCode:q,name:q},{pCode:'',barcode:'',color:'-'},1);beep(true);
+    toast(`✓ ទម្លាក់ ${q}`);
   }
-
-  // បើជាកូដថ្មីមិនទាន់មានក្នុង File
-  recordItemDelta({shortCode:q,name:q,price:0},{pCode:'',barcode:'',color:'-'},dir,1,todayIso());
-  lookupCode=q;renderLiveLookup();
-  beep(true);
-  toast(`${dir==='in'?'✓ ទម្លាក់ចូល':'✓ កាត់ចេញ'} ${q}`);
 }
 
 function onLiveSearchTyping(){
@@ -1087,15 +947,13 @@ function onLiveSearchTyping(){
   d.innerHTML=matches.length?matches.map(({p,v,idx})=>`
     <div class="it" onclick="pickLiveVariant('${esc(p.shortCode)}',${idx})">
       <div>
-        <strong style="color:var(--g);font-size:15px">${esc(p.shortCode)}</strong>
+        <strong style="color:var(--br);font-size:15px">${esc(p.shortCode)}</strong>
         ${v.color&&v.color!=='-'?` • <span style="color:#0369a1;font-weight:800">${esc(v.color)}</span>`:''}
-        <div style="font-size:12px;color:#4b5563">${esc(p.name)}</div>
+        <div style="font-size:12px;color:var(--mut)">${esc(p.name)}</div>
       </div>
-      <span style="background:${state.scanDir==='in'?'var(--gs)':'var(--orgs)'};color:${state.scanDir==='in'?'var(--g)':'#b45309'};font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px">
-        ${state.scanDir==='in'?'+ ចូល':'- ចេញ'}
-      </span>
+      <span style="background:var(--cream);color:var(--br);border:1px solid #decbb6;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px">+ ទម្លាក់</span>
     </div>
-  `).join(''):`<div class="it" onclick="onLiveScanEnter()"><strong>+ បញ្ចូល "${esc(normCode(raw))}"</strong><span>Enter ➔</span></div>`;
+  `).join(''):`<div class="it" onclick="onLiveScanEnter()"><strong>+ ទម្លាក់ "${esc(normCode(raw))}"</strong><span>Enter ➔</span></div>`;
   d.classList.add('show');
 }
 
@@ -1103,314 +961,411 @@ function pickLiveVariant(sc,idx){
   const p=catalog.find(x=>x.shortCode===sc);if(!p)return;
   const v=p.variants[idx]||p.variants[0]||{pCode:'',barcode:'',color:'-'};
   $('liveScanInput').value='';$('liveDropDown')?.classList.remove('show');
-  recordItemDelta(p,v,state.scanDir,1,todayIso());
-  lookupCode=p.shortCode;renderLiveLookup();beep(true);
+  addLiveDropItem(p,v,1);beep(true);
 }
 
-function renderLiveLookup(){
-  const b=$('liveLookupBanner');if(!b)return;
-  if(!lookupCode){b.classList.remove('show');return;}
-  const hist=getCodeHistoryAcrossDates(lookupCode);
-  $('liveLookupTitle').textContent=hist.length?`ប្រវត្តិកូដ ${lookupCode}៖`:`កូដ ${lookupCode} មិនទាន់មានប្រវត្តិទេ`;
-  $('liveLookupChips').innerHTML=hist.map(h=>`
-    <button type="button" class="day-chip ${h.dKey===state.selectedDate?'active':''}" onclick="selectBatchDate('${h.dKey}')">
-      <span>${fmtShortDate(h.dKey)}</span>
-      <strong>(ចូល ${h.inSum} / ចេញ ${h.outSum})</strong>
-    </button>
-  `).join('');
-  b.classList.add('show');
-}
-function clearLookup(){lookupCode='';$('liveLookupBanner')?.classList.remove('show');}
-
-/* TAB 2: WAREHOUSE STOCK CHECK & VIEW SWITCHER */
-function setStockViewMode(mode){
-  state.stockView=mode==='book'?'book':'table';saveLocal();
-  $('vTableBtn')?.classList.toggle('active',state.stockView==='table');
-  $('vBookBtn')?.classList.toggle('active',state.stockView==='book');
-  $('stockCloudTableWrap').style.display=state.stockView==='table'?'block':'none';
-  $('stockBookCardWrap').style.display=state.stockView==='book'?'block':'none';
-}
-
-function onStockCheckSearch(){
-  const raw=($('stockSearchInput')?.value||'').trim();
-  if(!raw){clearStockCheck();return;}
+/* TAB 2: WAREHOUSE CONFIRM & ARCHIVE/RESTART NEW DAY */
+function onStockConfirmScan(){
+  const inp=$('stockConfirmInput'), raw=(inp?.value||'').trim();
+  if(!raw)return;
+  inp.value='';
   const q=normCode(raw);
-  const hit=codeIndex.get(q);
-  stockCheckCode=hit?hit.p.shortCode:q;
-  renderStockCheckBanner();
-  renderStockView();
-}
 
-function renderStockCheckBanner(){
-  const b=$('stockCheckBanner');if(!b)return;
-  if(!stockCheckCode){b.classList.remove('show');return;}
-  const hist=getCodeHistoryAcrossDates(stockCheckCode);
-  $('stockCheckTitle').textContent=`ឆែកកូដ: ${stockCheckCode}`;
-  if(!hist.length){
-    $('stockCheckBody').textContent=`កូដ ${stockCheckCode} មិនទាន់មានទិន្នន័យទម្លាក់ពីបន្ទប់ឡាយនៅឡើយទេ។`;
-    $('stockCheckChips').innerHTML='';
-  }else{
-    const totIn=hist.reduce((s,x)=>s+x.inSum,0);
-    const totOut=hist.reduce((s,x)=>s+x.outSum,0);
-    $('stockCheckBody').textContent=`បានទម្លាក់មកចំនួន ${hist.length} ថ្ងៃ (ចូលសរុប ${totIn} | កាត់ចេញ ${totOut} | នៅសល់ ${totIn-totOut})`;
-    $('stockCheckChips').innerHTML=hist.map(h=>`
-      <button type="button" class="day-chip ${h.dKey===state.selectedDate?'active':''}" onclick="selectBatchDate('${h.dKey}')">
-        <span>ថ្ងៃ ${fmtShortDate(h.dKey)}</span>
-        <strong>• សល់ ${h.net}</strong>
-      </button>
-    `).join('');
+  // Find matching item in currentBatch
+  const entries=Object.entries(currentBatch.items||{});
+  let found=entries.find(([,it])=>normCode(it.barcode||'')===q || normCode(it.pCode||'')===q);
+  if(!found)found=entries.find(([,it])=>normCode(it.shortCode)===q);
+
+  if(!found){
+    beep(false);
+    return toast(`រកមិនឃើញកូដ "${q}" ក្នុងបញ្ជីទម្លាក់ថ្ងៃនេះទេ!`,'err');
   }
-  b.classList.add('show');
-}
-function clearStockCheck(){stockCheckCode='';if($('stockSearchInput'))$('stockSearchInput').value='';$('stockCheckBanner')?.classList.remove('show');renderStockView();}
 
-/* RENDER VIEWS (LIVE & STOCK) */
-function renderAllViews(){
-  populateDateSelects();
+  const [eKey,it]=found;
+  if((it.confirmedQty||0)>=(it.qty||0)){
+    beep(false);
+    return toast(`កូដ ${it.shortCode} បាន Confirm គ្រប់ ${it.qty} រួចហើយ!`,'warn');
+  }
+
+  it.confirmedQty=(it.confirmedQty||0)+1;
+  saveLocal();scheduleDataPush();renderAll();beep(true);
+  toast(`✓ Confirm ${it.shortCode} (${it.confirmedQty}/${it.qty})`);
+}
+
+function confirmItemStep(eKey,mode){
+  const it=currentBatch.items?.[eKey];if(!it)return;
+  if(mode==='all'){
+    it.confirmedQty=(it.confirmedQty||0)>=(it.qty||0)?0:(it.qty||0);
+  }else{
+    it.confirmedQty=Math.min(it.qty||0,(it.confirmedQty||0)+1);
+  }
+  saveLocal();scheduleDataPush();renderAll();beep(true);
+}
+
+function archiveAndRestartDay(){
+  const entries=Object.values(currentBatch.items||{});
+  if(!entries.length)return toast('មិនទាន់មានទំនិញត្រូវរក្សាទុកទេ','warn');
+  if(!confirm('Confirm រួចរាល់! តើបងចង់រក្សាទុកកញ្ចប់នេះចូល Folder ចាស់ៗ ហើយចាប់ផ្តើមថ្ងៃថ្មីមែនទេ?'))return;
+
+  archivedBatches.unshift({
+    id:'arc_'+Date.now(),
+    date:currentBatch.date||todayIso(),
+    completedAt:Date.now(),
+    items:JSON.parse(JSON.stringify(currentBatch.items))
+  });
+
+  currentBatch={date:todayIso(),items:{}};
+  undoStack=[];hlEntryKey='';
+  saveLocal();scheduleDataPush();renderAll();
+  toast('✓ រក្សាទុកចូល Folder រួចរាល់ & ចាប់ផ្តើមថ្ងៃថ្មី!');
+}
+
+/* TAB 3: ARCHIVED HISTORY FOLDER (VIEW / EDIT / DELETE ONE / DELETE ALL) */
+function renderFolderView(){
+  const q=normCode($('folderSearchInput')?.value||'').toLowerCase();
+  const box=$('archivedFolderList');if(!box)return;
+  const delAllBtn=$('deleteAllFolderBtn');
+  if(delAllBtn)delAllBtn.style.display=archivedBatches.length?'inline-flex':'none';
+
+  const list=archivedBatches.filter(b=>{
+    if(!q)return true;
+    if(fmtShortDate(b.date).includes(q) || (b.date||'').includes(q))return true;
+    return Object.values(b.items||{}).some(it=>normCode(it.shortCode).toLowerCase().includes(q) || (it.name||'').toLowerCase().includes(q));
+  });
+
+  if(!list.length){
+    box.innerHTML=`<div style="background:#fff;border:1.5px dashed #decbb6;border-radius:18px;padding:28px 16px;text-align:center;color:var(--mut);font-size:13px;font-weight:600">មិនទាន់មានកញ្ចប់ទំនិញចាស់ៗក្នុង Folder ទេ</div>`;
+    return;
+  }
+
+  box.innerHTML=list.map(b=>{
+    const items=Object.values(b.items||{});
+    const totQty=items.reduce((s,x)=>s+(x.qty||0),0);
+    const previewRows=items.map(it=>`
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f4ece4;font-size:12.5px">
+        <div><strong style="color:var(--br)">${esc(it.shortCode)}</strong> ${it.color?`(${esc(it.color)})`:''} — <span style="color:var(--mut)">${esc(it.name)}</span></div>
+        <div style="font-weight:800;color:var(--g)">✓ ${it.confirmedQty||it.qty}/${it.qty}</div>
+      </div>
+    `).join('');
+
+    return `<div class="folder-card">
+      <div class="folder-hdr">
+        <div>
+          <div style="font-size:15px;font-weight:800;color:var(--br)">ថ្ងៃ ${fmtShortDate(b.date)} <span style="font-size:11.5px;color:var(--mut)">(${fmtTime(b.completedAt)})</span></div>
+          <div style="font-size:12px;font-weight:700;color:var(--g)">✓ ទទួលគ្រប់ ${totQty} (${items.length} មុខ)</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+          <button type="button" class="f-act-btn edit" onclick="exportBrandedReportImageById('${b.id}')">រូប VH</button>
+          <button type="button" class="f-act-btn edit" onclick="openEditArchive('${b.id}')">កែ</button>
+          <button type="button" class="f-act-btn del" onclick="deleteArchivedBatch('${b.id}')">លុប</button>
+        </div>
+      </div>
+      <div style="margin-top:6px">${previewRows}</div>
+    </div>`;
+  }).join('');
+}
+
+function openEditArchive(id){
+  const b=archivedBatches.find(x=>x.id===id);if(!b)return;
+  editingArchiveId=id;
+  $('editArcTitle').textContent=`កែសម្រួលថ្ងៃ ${fmtShortDate(b.date)}`;
+  renderEditArchiveBody();
+  openM('editArchiveModal');
+}
+
+function renderEditArchiveBody(){
+  const b=archivedBatches.find(x=>x.id===editingArchiveId);if(!b)return;
+  const entries=Object.entries(b.items||{});
+  if(!entries.length){
+    closeM('editArchiveModal');deleteArchivedBatch(editingArchiveId,true);return;
+  }
+  $('editArcBody').innerHTML=entries.map(([eKey,it])=>`
+    <div class="item-row">
+      <div style="min-width:0;flex:1">
+        <div class="icode">${esc(it.shortCode)}</div>
+        <div class="imeta">${esc(it.name)} ${it.color?'• '+esc(it.color):''}</div>
+      </div>
+      <div class="vr">
+        <div class="qc">
+          <button type="button" class="qb" onclick="editArcItemQty('${esc(eKey)}',-1)">−</button>
+          <input type="number" class="qi" value="${it.qty}" readonly>
+          <button type="button" class="qb p" onclick="editArcItemQty('${esc(eKey)}',1)">+</button>
+        </div>
+        <button type="button" class="f-act-btn del" onclick="deleteArcItem('${esc(eKey)}')">លុប</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function editArcItemQty(eKey,delta){
+  const b=archivedBatches.find(x=>x.id===editingArchiveId);if(!b||!b.items[eKey])return;
+  b.items[eKey].qty=Math.max(1,(b.items[eKey].qty||1)+delta);
+  b.items[eKey].confirmedQty=b.items[eKey].qty;
+  saveLocal();scheduleDataPush();renderEditArchiveBody();renderFolderView();
+}
+
+function deleteArcItem(eKey){
+  const b=archivedBatches.find(x=>x.id===editingArchiveId);if(!b)return;
+  delete b.items[eKey];
+  saveLocal();scheduleDataPush();renderEditArchiveBody();renderAll();
+}
+
+function deleteArchivedBatch(id,silent=false){
+  if(!silent && !confirm('លុបកញ្ចប់ចាស់នេះចេញពី Folder មែនទេ?'))return;
+  archivedBatches=archivedBatches.filter(x=>x.id!==id);
+  saveLocal();scheduleDataPush();renderAll();
+  if(!silent)toast('បានលុបចេញពី Folder');
+}
+
+function deleteAllArchivedFolders(){
+  if(!archivedBatches.length)return;
+  if(!confirm(`តើបងចង់លុបកញ្ចប់ចាស់ៗទាំងអស់ (${archivedBatches.length} កញ្ចប់) ក្នុង Folder ម្តងទាំងអស់មែនទេ?`))return;
+  archivedBatches=[];
+  saveLocal();scheduleDataPush();renderAll();
+  toast('✓ បានលុប Folder ចាស់ៗទាំងអស់រួចរាល់');
+}
+
+/* RENDER ALL VIEWS */
+function renderAll(){
   renderLiveView();
-  renderStockView();
+  renderStockConfirmView();
+  renderFolderView();
   updateBadges();
 }
 
-function populateDateSelects(){
-  const td=todayIso();
-  const keys=Object.keys(batches).sort((a,b)=>b.localeCompare(a));
-  const opts=keys.map(k=>{
-    const items=Object.values(batches[k]?.items||{});
-    const net=items.reduce((s,x)=>s+((x.inQty||0)-(x.outQty||0)),0);
-    return `<option value="${k}" ${k===state.selectedDate?'selected':''}>${k===td?`ថ្ងៃនេះ (${fmtShortDate(k)})`:fmtShortDate(k)} • សល់ ${net}</option>`;
-  }).join('');
-  if($('liveDateSel'))$('liveDateSel').innerHTML=opts;
-  if($('stockDateSel'))$('stockDateSel').innerHTML=opts;
-  if($('retentionSel'))$('retentionSel').value=String(state.retentionDays||0);
-}
-
 function updateBadges(){
-  const tdItems=Object.values(batches[todayIso()]?.items||{});
-  const tdNet=tdItems.reduce((s,x)=>s+((x.inQty||0)-(x.outQty||0)),0);
-  if($('badgeLiveQty'))$('badgeLiveQty').textContent=String(Math.max(0,tdNet));
+  const entries=Object.values(currentBatch.items||{});
+  const totDrop=entries.reduce((s,x)=>s+(x.qty||0),0);
+  const totCfm=entries.reduce((s,x)=>s+(x.confirmedQty||0),0);
+  const rem=Math.max(0,totDrop-totCfm);
+
+  if($('badgeLiveQty'))$('badgeLiveQty').textContent=String(totDrop);
+  if($('badgeStockPending'))$('badgeStockPending').textContent=String(rem);
+  if($('badgeFolderCnt'))$('badgeFolderCnt').textContent=String(archivedBatches.length);
 
   const unread=chatMessages.filter(m=>(m.ts||0)>(state.lastSeenChatTs||0)).length;
   const cb=$('badgeChatUnread');
-  if(cb){
-    cb.textContent=String(unread);
-    cb.classList.toggle('unread',unread>0 && state.activeTab!=='chat');
-  }
+  if(cb){cb.textContent=String(unread);cb.classList.toggle('unread',unread>0 && state.activeTab!=='chat');}
 }
 
 function renderLiveView(){
-  const dKey=state.selectedDate||todayIso();
-  const entries=Object.entries(batches[dKey]?.items||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
-  $('liveCardTitle').textContent=dKey===todayIso()?'កញ្ចប់ថ្ងៃនេះ':`កញ្ចប់ថ្ងៃ ${fmtShortDate(dKey)}`;
-  $('liveCardDate').textContent=fmtShortDate(dKey);
-
-  let sumIn=0, sumOut=0;
-  entries.forEach(([,it])=>{sumIn+=(it.inQty||0);sumOut+=(it.outQty||0);});
-  $('liveFootStats').textContent=`ទម្លាក់ចូល: ${sumIn} | កាត់ចេញ: ${sumOut}`;
-  $('liveFootNet').textContent=`= ${sumIn-sumOut}`;
+  const entries=Object.entries(currentBatch.items||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+  $('liveCardDate').textContent=fmtShortDate(currentBatch.date||todayIso());
+  const totQty=entries.reduce((s,[,x])=>s+(x.qty||0),0);
+  $('liveFootStats').textContent=`ចំនួនមុខទំនិញ: ${entries.length} មុខ`;
+  $('liveFootTotal').textContent=`= ${totQty}`;
 
   const box=$('liveReceiptList');
   if(!entries.length){
-    box.innerHTML=`<div style="padding:22px 8px;text-align:center;color:#6b7280;font-size:13px;font-weight:600">មិនទាន់មានទំនិញស្កែនក្នុងថ្ងៃ ${fmtShortDate(dKey)} ទេ</div>`;
+    box.innerHTML=`<div style="padding:24px 8px;text-align:center;color:var(--mut);font-size:13px;font-weight:600">មិនទាន់មានទំនិញស្កែនទម្លាក់ទេ</div>`;
     return;
   }
-  box.innerHTML=entries.map(([eKey,it])=>{
-    const net=(it.inQty||0)-(it.outQty||0);
-    return `<div class="item-row ${hlEntryKey===eKey?'hl':''}">
+  box.innerHTML=entries.map(([eKey,it])=>`
+    <div class="item-row ${hlEntryKey===eKey?'hl':''}">
       <div style="min-width:0;flex:1">
         <div class="icode">${esc(it.shortCode)}</div>
         ${it.color?`<div class="ivar">ពណ៌/Size: ${esc(it.color)}</div>`:''}
         <div class="imeta">${esc(it.name)}</div>
-        <div class="stat-pills">
-          <span class="sp in">ចូល +${it.inQty||0}</span>
-          ${it.outQty?`<span class="sp out">ចេញ -${it.outQty}</span>`:''}
-          <span class="sp net">សល់ ${net}</span>
-        </div>
       </div>
       <div class="vr">
         <div class="qc">
-          <button type="button" class="qb" onclick="adjustEntry('${esc(eKey)}',-1)">−</button>
-          <input type="number" class="qi" value="${state.scanDir==='in'?(it.inQty||0):(it.outQty||0)}" readonly>
-          <button type="button" class="qb p ${state.scanDir==='out'?'out-mode':''}" onclick="adjustEntry('${esc(eKey)}',1)">+</button>
+          <button type="button" class="qb" onclick="adjustLiveEntry('${esc(eKey)}',-1)">−</button>
+          <input type="number" class="qi" value="${it.qty}" readonly>
+          <button type="button" class="qb p" onclick="adjustLiveEntry('${esc(eKey)}',1)">+</button>
         </div>
       </div>
-    </div>`;
-  }).join('');
+    </div>
+  `).join('');
 }
 
-function adjustEntry(eKey,delta){
-  const dKey=state.selectedDate||todayIso();
-  const it=batches[dKey]?.items?.[eKey];if(!it)return;
-  recordItemDelta({shortCode:it.shortCode,name:it.name,price:it.price},{pCode:it.pCode,barcode:it.barcode,color:it.color||'-'},state.scanDir,delta,dKey);
+function adjustLiveEntry(eKey,delta){
+  const it=currentBatch.items?.[eKey];if(!it)return;
+  addLiveDropItem({shortCode:it.shortCode,name:it.name},{pCode:it.pCode,barcode:it.barcode,color:it.color||'-'},delta);
 }
 
-function renderStockView(){
-  setStockViewMode(state.stockView);
-  const dKey=state.selectedDate||todayIso();
-  let entries=Object.entries(batches[dKey]?.items||{}).sort((a,b)=>(a[1].shortCode||'').localeCompare(b[1].shortCode||'',undefined,{numeric:true}));
+function renderStockConfirmView(){
+  const entries=Object.entries(currentBatch.items||{}).sort((a,b)=>(a[1].shortCode||'').localeCompare(b[1].shortCode||'',undefined,{numeric:true}));
+  let totDrop=0, totCfm=0;
+  entries.forEach(([,it])=>{totDrop+=(it.qty||0);totCfm+=(it.confirmedQty||0);});
+  const rem=Math.max(0,totDrop-totCfm);
 
-  let sumIn=0, sumOut=0;
-  entries.forEach(([,it])=>{sumIn+=(it.inQty||0);sumOut+=(it.outQty||0);});
-  $('kpiIn').textContent=sumIn;
-  $('kpiOut').textContent=sumOut;
-  $('kpiNet').textContent=sumIn-sumOut;
+  $('kpiDropped').textContent=totDrop;
+  $('kpiConfirmed').textContent=totCfm;
+  $('kpiRemaining').textContent=rem;
 
-  const qFilter=normCode(stockCheckCode);
-  const tbody=$('stockCloudTbody');
+  const tbody=$('stockConfirmTbody');
   if(!entries.length){
-    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:20px;color:#6b7280;font-weight:600">មិនទាន់មានទិន្នន័យសម្រាប់ថ្ងៃ ${fmtShortDate(dKey)}</td></tr>`;
-  }else{
-    tbody.innerHTML=entries.map(([,it])=>{
-      const net=(it.inQty||0)-(it.outQty||0);
-      const isMatch=qFilter && (normCode(it.shortCode).includes(qFilter) || normCode(it.barcode||'').includes(qFilter));
-      return `<tr class="${isMatch?'hl-row':''}">
-        <td><strong style="color:var(--g);font-size:14px">${esc(it.shortCode)}</strong><div style="font-size:11px;color:#6b7280">${esc(it.name)}</div></td>
-        <td style="font-weight:700">${esc(it.color||'—')}</td>
-        <td class="num-col" style="color:#15803d">+${it.inQty||0}</td>
-        <td class="num-col" style="color:#d97706">-${it.outQty||0}</td>
-        <td class="num-col" style="color:#0369a1;font-size:14px">${net}</td>
-      </tr>`;
-    }).join('');
+    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:22px;color:var(--mut);font-weight:600">មិនទាន់មានទំនិញទម្លាក់ពីបន្ទប់ឡាយទេ</td></tr>`;
+    $('restartReadyBox').style.display='none';
+    return;
   }
 
-  $('stockBookSub').textContent=`ថ្ងៃ ${fmtShortDate(dKey)} • ${entries.length} មុខ`;
-  $('stockBookDate').textContent=fmtShortDate(dKey);
-  $('stockBookBody').innerHTML=entries.length?entries.map(([,it])=>{
-    const net=(it.inQty||0)-(it.outQty||0);
-    return `<div class="item-row">
-      <div>
-        <div class="icode">${esc(it.shortCode)} <span style="font-size:13px;color:#374151">${esc(it.name)}</span></div>
-        <div class="imeta">ពណ៌/Size: <strong>${esc(it.color||'—')}</strong></div>
-      </div>
-      <div style="text-align:right">
-        <div style="font-size:18px;font-weight:800;color:var(--g)">សល់ ${net}</div>
-        <div style="font-size:11px;font-weight:700;color:#6b7280">ចូល ${it.inQty||0} / ចេញ ${it.outQty||0}</div>
-      </div>
-    </div>`;
-  }).join(''):`<div style="padding:18px;text-align:center;color:#6b7280">ទទេ</div>`;
+  tbody.innerHTML=entries.map(([eKey,it])=>{
+    const done=(it.confirmedQty||0)>=(it.qty||0);
+    return `<tr class="${done?'row-done':''}">
+      <td><strong style="color:var(--br);font-size:14px">${esc(it.shortCode)}</strong><div style="font-size:11px;color:var(--mut)">${esc(it.name)}</div></td>
+      <td style="font-weight:700">${esc(it.color||'—')}</td>
+      <td class="num-col">${it.qty}</td>
+      <td class="num-col" style="color:${done?'var(--g)':'var(--org)'}">${it.confirmedQty||0}/${it.qty}</td>
+      <td style="text-align:right">
+        <button type="button" class="cfm-btn ${done?'done':'pending'}" onclick="confirmItemStep('${esc(eKey)}','all')">
+          ${done?'✓ គ្រប់ហើយ':'Confirm គ្រប់'}
+        </button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  $('restartReadyBox').style.display=(totDrop>0 && rem===0)?'block':'none';
 }
 
-/* COPY TELEGRAM & EXPORT EXCEL */
-function copyTelegramReport(){
-  const dKey=state.selectedDate||todayIso();
-  const entries=Object.values(batches[dKey]?.items||{}).sort((a,b)=>(a.shortCode||'').localeCompare(b.shortCode||'',undefined,{numeric:true}));
-  if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Copy ទេ','warn');
+/* BRANDED REPORT IMAGE & SHARE LINK WITH VH SHOP LOGO */
+function exportBrandedReportImageById(id){
+  const b=archivedBatches.find(x=>x.id===id);
+  if(b)exportBrandedReportImage(b,'បញ្ជីទទួលស្តុករួចរាល់');
+}
 
-  const grouped=new Map();
-  let tIn=0, tOut=0;
-  entries.forEach(it=>{
-    tIn+=(it.inQty||0);tOut+=(it.outQty||0);
-    if(!grouped.has(it.shortCode))grouped.set(it.shortCode,{shortCode:it.shortCode,name:it.name,rows:[]});
-    grouped.get(it.shortCode).rows.push(it);
+async function exportBrandedReportImage(batchObj,subtitle){
+  const entries=Object.values(batchObj?.items||{});
+  if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវចេញ Report ទេ','warn');
+
+  const W=720, rowH=64, H=250 + entries.length*rowH + 90;
+  const c=document.createElement('canvas');c.width=W*2;c.height=H*2;
+  const ctx=c.getContext('2d');ctx.scale(2,2);
+
+  // Background
+  ctx.fillStyle='#FFFDFB';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#DECBB6';ctx.lineWidth=3;ctx.strokeRect(16,16,W-32,H-32);
+
+  // Header Cream Box + VH Shop Logo
+  ctx.fillStyle='#F8EFE4';ctx.fillRect(28,28,W-56,120);
+  const logoImg=new Image();logoImg.src=vhLogoPngUrl;
+  await new Promise(r=>{logoImg.onload=r;logoImg.onerror=r;});
+  ctx.drawImage(logoImg,44,42,92,92);
+
+  ctx.fillStyle='#3B2314';ctx.font='800 30px "Plus Jakarta Sans", "Kantumruy Pro", sans-serif';
+  ctx.fillText('VH Shop',154,82);
+  ctx.fillStyle='#78685C';ctx.font='700 17px "Kantumruy Pro", sans-serif';
+  ctx.fillText(subtitle,154,112);
+
+  ctx.fillStyle='#3B2314';ctx.textAlign='right';ctx.font='800 18px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('ថ្ងៃទី: '+fmtShortDate(batchObj.date||todayIso()),W-48,88);
+  ctx.textAlign='left';
+
+  // Table Headers
+  let y=182;
+  ctx.fillStyle='#EFE2D1';ctx.fillRect(28,y-26,W-56,38);
+  ctx.fillStyle='#3B2314';ctx.font='800 16px "Kantumruy Pro", sans-serif';
+  ctx.fillText('កូដ & ឈ្មោះទំនិញ',44,y);
+  ctx.fillText('ពណ៌ / Size',380,y);
+  ctx.textAlign='right';ctx.fillText('ចំនួន',W-48,y);ctx.textAlign='left';
+
+  y+=36;
+  let tot=0;
+  entries.forEach((it,idx)=>{
+    tot+=(it.qty||0);
+    if(idx%2===1){ctx.fillStyle='#FAF5EF';ctx.fillRect(28,y-22,W-56,rowH);}
+    ctx.fillStyle='#3B2314';ctx.font='800 19px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(it.shortCode,44,y+4);
+    ctx.fillStyle='#78685C';ctx.font='600 14px "Kantumruy Pro", sans-serif';
+    ctx.fillText(String(it.name||'').slice(0,28),44,y+25);
+
+    ctx.fillStyle='#2C1810';ctx.font='700 16px "Kantumruy Pro", sans-serif';
+    ctx.fillText(it.color||'—',380,y+12);
+
+    ctx.fillStyle='#3B2314';ctx.textAlign='right';ctx.font='800 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(String(it.qty),W-48,y+14);ctx.textAlign='left';
+    y+=rowH;
   });
 
-  let out=`📦 បន្ទប់ឡាយ ➔ តារាងស្តុក\n📅 ថ្ងៃទី: ${fmtShortDate(dKey)}\n======================\n`;
-  let i=1;
-  for(const g of grouped.values()){
-    out+=`${i}. ${g.shortCode} - ${g.name}\n`;
-    g.rows.forEach(r=>{
-      const net=(r.inQty||0)-(r.outQty||0);
-      out+=`   • ${r.color||'ចំនួន'}: ចូល +${r.inQty||0} | ចេញ -${r.outQty||0} ➔ សល់ = ${net}\n`;
-    });
-    i++;
+  // Footer Total
+  ctx.strokeStyle='#3B2314';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(28,y+6);ctx.lineTo(W-28,y+6);ctx.stroke();
+  ctx.fillStyle='#3B2314';ctx.font='800 22px "Kantumruy Pro", sans-serif';
+  ctx.fillText('សរុបទាំងអស់៖',44,y+44);
+  ctx.textAlign='right';ctx.font='800 28px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(`= ${tot}`,W-48,y+46);
+
+  c.toBlob(async blob=>{
+    const file=new File([blob],`VH_Shop_Report_${batchObj.date||todayIso()}.png`,{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{await navigator.share({title:'VH Shop Report',files:[file]});return;}catch(_){}
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+    toast('✓ ទាញយករូបភាព Report Logo VH Shop រួចរាល់');
+  },'image/png');
+}
+
+async function shareAppOrReport(){
+  const url=window.location.href;
+  if(navigator.share){
+    try{
+      await navigator.share({title:'VH Shop - បន្ទប់ឡាយ & ស្តុក',text:'ប្រព័ន្ធស្កែនទម្លាក់ទំនិញ VH Shop',url});
+      return;
+    }catch(_){}
   }
-  out+=`======================\nសរុប: ចូល ${tIn} | ចេញ ${tOut} | នៅសល់ = ${tIn-tOut}`;
+  if(navigator.clipboard)await navigator.clipboard.writeText(url);
+  toast('✓ បាន Copy Link VH Shop រួចរាល់');
+}
 
+function copyTelegramReport(){
+  const entries=Object.values(currentBatch.items||{});
+  if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Copy ទេ','warn');
+  let tot=0;
+  let out=`🟤 VH Shop • បញ្ជីទម្លាក់ពីឡាយ\n📅 ថ្ងៃទី: ${fmtShortDate(currentBatch.date||todayIso())}\n====================\n`;
+  entries.forEach((it,i)=>{
+    tot+=(it.qty||0);
+    out+=`${i+1}. ${it.shortCode}${it.color?' ('+it.color+')':''} — ${it.name} ➔ = ${it.qty}\n`;
+  });
+  out+=`====================\nសរុបរួម: = ${tot}`;
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(out).then(()=>toast('✓ Copy សម្រាប់ Telegram រួចរាល់'));
-  else{const ta=document.createElement('textarea');ta.value=out;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('✓ Copy រួចរាល់');}
 }
 
-function exportDailyExcel(){
-  const dKey=state.selectedDate||todayIso();
-  const entries=Object.values(batches[dKey]?.items||{});
+function exportBatchExcel(batchObj,prefix){
+  const entries=Object.values(batchObj?.items||{});
   if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Export ទេ','warn');
-  const rows=[['Date','Short Code','Product Name','Color/Size','Barcode','Scan In','Scan Out','Balance']];
-  entries.forEach(it=>rows.push([dKey,it.shortCode,it.name,it.color||'-',it.barcode||'',it.inQty||0,it.outQty||0,(it.inQty||0)-(it.outQty||0)]));
+  const rows=[['Shop','Date','Short Code','Product Name','Color/Size','Barcode','Dropped Qty','Confirmed Qty']];
+  entries.forEach(it=>rows.push(['VH Shop',batchObj.date||todayIso(),it.shortCode,it.name,it.color||'-',it.barcode||'',it.qty||0,it.confirmedQty||0]));
   const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Live_Drop');
-  XLSX.writeFile(wb,`KHIM_LiveDrop_${dKey}.xlsx`);
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'VH_Shop');
+  XLSX.writeFile(wb,`${prefix}_${batchObj.date||todayIso()}.xlsx`);
 }
 
-/* =========================================================================
-   TAB 3: TEAM CHAT (បន្ទប់ឡាយ ⇄ ខាងស្តុក REAL-TIME)
-   ========================================================================= */
+/* TAB 4: TEAM CHAT */
 function setChatRole(r){
   state.chatRole=r==='stock'?'stock':'live';saveLocal();
   $('roleLiveBtn')?.classList.toggle('active',state.chatRole==='live');
   $('roleStockBtn')?.classList.toggle('active',state.chatRole==='stock');
 }
 
-function askCodeInChat(){
-  const dKey=state.selectedDate||todayIso();
-  const entries=Object.values(batches[dKey]?.items||{}).sort((a,b)=>(b.t||0)-(a.t||0));
-  const latest=entries[0];
-  switchTab('chat');
-  if(latest && $('chatInput')){
-    $('chatInput').value=`សូមជួយឆែកកូដ ${latest.shortCode}${latest.color?' ('+latest.color+')':''} ផង តើខាងស្តុកទទួលបាននៅ?`;
-    $('chatInput').focus();
-  }
-}
-
 function renderChat(){
   setChatRole(state.chatRole);
   const box=$('chatMsgsBox');if(!box)return;
-  if(!chatMessages.length){
-    box.innerHTML=`<div style="text-align:center;color:#6b7280;font-size:12.5px;font-weight:600;margin:auto 0">មិនទាន់មានសារឆាតទេ — អាចសួរឆ្លើយឆ្លងរវាង បន្ទប់ឡាយ និង ខាងស្តុក នៅទីនេះ!</div>`;
-  }else{
-    box.innerHTML=chatMessages.map(m=>{
-      const isStock=m.role==='stock';
-      const senderLabel=isStock?'ខាងស្តុក':'បន្ទប់ឡាយ';
-      const codePill=m.codeTag?`<div class="msg-code-tag" onclick="jumpToCodeCheck('${esc(m.codeTag)}')">ឆែកកូដ ${esc(m.codeTag)} ➔</div>`:'';
-      return `<div class="msg-bubble ${isStock?'stock':'live'}">
-        <div class="msg-sender"><span>${senderLabel}</span><span>${fmtTime(m.ts)}</span></div>
-        <div>${esc(m.text)}</div>
-        ${codePill}
-      </div>`;
-    }).join('');
-    box.scrollTop=box.scrollHeight;
-  }
+  box.innerHTML=chatMessages.length?chatMessages.map(m=>{
+    const isStock=m.role==='stock';
+    return `<div class="msg-bubble ${isStock?'stock':'live'}">
+      <div class="msg-sender"><span>${isStock?'ខាងស្តុក':'បន្ទប់ឡាយ'}</span><span>${fmtTime(m.ts)}</span></div>
+      <div>${esc(m.text)}</div>
+    </div>`;
+  }).join(''):`<div style="text-align:center;color:var(--mut);font-size:12.5px;font-weight:600;margin:auto 0">សួរឆ្លើយឆ្លងរវាង បន្ទប់ឡាយ និង ខាងស្តុក នៅទីនេះ!</div>`;
+  box.scrollTop=box.scrollHeight;
 
-  // Quick code chips from today's batch
-  const dKey=state.selectedDate||todayIso();
-  const codes=[...new Set(Object.values(batches[dKey]?.items||{}).map(x=>x.shortCode))].slice(0,12);
-  const qBox=$('chatQuickCodes');
-  if(qBox){
-    qBox.innerHTML=codes.length?codes.map(c=>`<button type="button" class="qcode-chip" onclick="insertCodeToChat('${esc(c)}')">+ ${esc(c)}</button>`).join(''):`<span style="font-size:11px;color:#9ca3af">ស្កែនកូដដើម្បីបង្ហាញប៊ូតុងផ្ញើរហ័សនៅទីនេះ</span>`;
+  const codes=[...new Set(Object.values(currentBatch.items||{}).map(x=>x.shortCode))].slice(0,12);
+  if($('chatQuickCodes')){
+    $('chatQuickCodes').innerHTML=codes.map(c=>`<button type="button" class="qcode-chip" onclick="insertCodeToChat('${esc(c)}')">+ ${esc(c)}</button>`).join('');
   }
   updateBadges();
 }
 
-function insertCodeToChat(c){
-  const inp=$('chatInput');if(!inp)return;
-  inp.value=(inp.value?inp.value+' ':'')+`កូដ ${c} `;
-  inp.focus();
-}
-
-function jumpToCodeCheck(code){
-  switchTab('stock');
-  if($('stockSearchInput'))$('stockSearchInput').value=code;
-  onStockCheckSearch();
-}
+function insertCodeToChat(c){const inp=$('chatInput');if(!inp)return;inp.value=(inp.value?inp.value+' ':'')+`កូដ ${c} `;inp.focus();}
 
 async function sendChatMessage(){
   const inp=$('chatInput'), text=(inp?.value||'').trim();
   if(!text)return;
   inp.value='';
-  const codeMatch=normCode(text).match(/\b([A-Z]{1,4}\d{2,6}[A-Z0-9]?)\b/);
-  const msg={role:state.chatRole,text,codeTag:codeMatch?codeMatch[1]:'',ts:Date.now()};
-
+  const msg={role:state.chatRole,text,ts:Date.now()};
   chatMessages.push({id:'local_'+msg.ts,...msg});
-  state.lastSeenChatTs=msg.ts;saveLocal();
-  renderChat();
-
-  try{
-    await fetch(`${getFb()}/${NODE_ROOT}/chatMessages.json`,{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(msg)
-    });
-  }catch(_){
-    toast('ផ្ញើសារមិនបាន (ពិនិត្យអ៊ីនធឺណិត)','warn');
-  }
+  state.lastSeenChatTs=msg.ts;saveLocal();renderChat();
+  try{await fetch(`${getFb()}/${NODE_ROOT}/chatMessages.json`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(msg)});}catch(_){}
 }
 
 async function clearOldChatMessages(){
@@ -1419,28 +1374,20 @@ async function clearOldChatMessages(){
   try{await fetch(`${getFb()}/${NODE_ROOT}/chatMessages.json`,{method:'DELETE'});toast('បានលុបសារឆាតទាំងអស់');}catch(_){}
 }
 
-/* MODALS & EVENT LISTENERS */
-function openM(id){
-  if(id==='settingsModal'){
-    if($('fbUrlInput'))$('fbUrlInput').value=getFb();
-    updateCatalogStatusUI();
-  }
-  $(id)?.classList.add('open');
-}
+/* MODALS & LISTENERS */
+function openM(id){if(id==='settingsModal'){if($('fbUrlInput'))$('fbUrlInput').value=getFb();updateCatalogStatusUI();}$(id)?.classList.add('open');}
 function closeM(id){$(id)?.classList.remove('open');}
 
 $('liveScanInput')?.addEventListener('input',onLiveSearchTyping);
 $('liveScanInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onLiveScanEnter();}});
-$('stockSearchInput')?.addEventListener('input',onStockCheckSearch);
-$('stockSearchInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onStockCheckSearch();}});
+$('stockConfirmInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onStockConfirmScan();}});
 $('chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendChatMessage();}});
 document.addEventListener('click',e=>{if(!e.target.closest('.sw'))$('liveDropDown')?.classList.remove('show');});
 
-/* INIT & AUTO POLLING EVERY 6 SECONDS FOR REALTIME CHAT & STOCK UPDATES */
 (function init(){
+  buildVhShopLogoAsset();
   loadLocal();
-  setScanDirection(state.scanDir);
-  renderAllViews();
+  renderAll();
   syncAllFromCloud(false);
   setInterval(()=>{if(!document.hidden)syncAllFromCloud(false);},6000);
 })();
