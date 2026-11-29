@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VH Shop - បន្ទប់ឡាយ & ស្តុក</title>
+<title>VH Shop - Live Drop & Stock</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="VH Shop">
@@ -35,7 +35,7 @@
   --mut:#78685c;
   --red:#dc2626;
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Kantumruy Pro','Plus Jakarta Sans',-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Kantumruy Pro','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{
   width:100%;min-height:100vh;
   background:radial-gradient(circle at 12% 8%, rgba(var(--br-rgb),0.09) 0%, transparent 45%),
@@ -43,14 +43,60 @@ html,body{
              var(--bg);
   color:var(--tx);overflow-x:hidden;
 }
-body{display:flex;flex-direction:column;align-items:center}
 button,input,select,textarea,label{touch-action:manipulation}
 .ico{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex-shrink:0}
 
-/* HEADER WITH VH SHOP LOGO */
+/* =========================================================================
+   ADAPTIVE SHELL: MOBILE STANDARD (iOS/Android) vs MACBOOK DESKTOP (>=920px)
+   ========================================================================= */
+.app-shell{width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.mac-sidebar{display:none}
+.workspace-grid{width:100%;max-width:560px;display:flex;flex-direction:column}
+
+@media (min-width: 920px){
+  body{padding:16px;background:linear-gradient(135deg,#e7ddd2 0%,#d8cab9 100%)}
+  .app-shell{
+    max-width:1360px;min-height:calc(100vh - 32px);margin:0 auto;
+    background:#fbf8f4;border-radius:24px;border:1.5px solid #d6c5b3;
+    box-shadow:0 24px 60px rgba(44,24,16,.18);
+    flex-direction:row;align-items:stretch;overflow:hidden;
+  }
+  .mobile-only-hdr,.mobile-nav-wrap{display:none !important}
+  .mac-sidebar{
+    display:flex;flex-direction:column;width:248px;flex-shrink:0;
+    background:rgba(248,239,228,.92);border-right:1.5px solid #e2d4c3;padding:18px 14px;
+  }
+  .mac-lights{display:flex;gap:7px;margin-bottom:18px;padding-left:4px}
+  .mac-dot{width:12px;height:12px;border-radius:50%}
+  .mac-dot.r{background:#ff5f56;border:1px solid #e0443e}
+  .mac-dot.y{background:#ffbd2e;border:1px solid #dea123}
+  .mac-dot.g{background:#27c93f;border:1px solid #1aab29}
+  .mac-nav-btn{
+    width:100%;border:none;background:transparent;border-radius:12px;padding:11px 12px;
+    font-size:13.5px;font-weight:800;color:var(--mut);cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;text-align:left;
+  }
+  .mac-nav-btn:hover{background:rgba(59,35,20,.06);color:var(--br)}
+  .mac-nav-btn.active{background:linear-gradient(180deg,var(--br2),var(--br));color:var(--cream);box-shadow:0 4px 12px rgba(59,35,20,.22)}
+  .mac-pill{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e6dcd0;color:var(--br)}
+  .mac-nav-btn.active .mac-pill{background:rgba(255,255,255,.22);color:#fef08a}
+
+  /* MacBook Split Workspace: Left = Active Tab, Right = Live Team Chat Always Accessible */
+  .workspace-grid{
+    max-width:none;flex:1;display:grid;grid-template-columns:1.35fr 0.95fr;gap:0;overflow:hidden;
+  }
+  .main-pane{padding:20px 24px;overflow-y:auto;max-height:calc(100vh - 32px)}
+  #secChat{
+    display:block !important;border-left:1.5px solid #e2d4c3;background:#f7f2ec;
+    padding:16px;max-width:none;height:calc(100vh - 32px);
+  }
+  #secChat .chat-shell{height:100%;max-height:none}
+}
+
+/* MOBILE HEADER */
 .hdr{
   width:100%;max-width:560px;
-  background:rgba(255,255,255,.90);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;
   border-bottom:1px solid rgba(230,220,208,.9);
   box-shadow:0 4px 16px rgba(59,35,20,.05);position:sticky;top:0;z-index:60;
@@ -61,14 +107,15 @@ button,input,select,textarea,label{touch-action:manipulation}
   border:1.5px solid #decbb6;display:flex;align-items:center;justify-content:center;
   box-shadow:0 3px 10px rgba(59,35,20,.10);overflow:hidden;flex-shrink:0;
 }
-.btitle{font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;font-size:18px;font-weight:800;color:var(--br);line-height:1.1;letter-spacing:.3px}
+.btitle{font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;font-size:18px;font-weight:800;color:var(--br);line-height:1.1}
 .bsub{display:flex;align-items:center;gap:6px;margin-top:2px}
-.sync-pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--gs);color:var(--g);display:inline-flex;align-items:center;gap:4px}
+.device-tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--cream2);color:var(--br)}
+.sync-pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--gs);color:var(--g);display:inline-flex;align-items:center;gap:4px}
 .sync-pill.warn{background:var(--orgs);color:#b45309}
 .sync-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
-.hdr-actions{display:flex;align-items:center;gap:8px}
+.hdr-actions{display:flex;align-items:center;gap:7px}
 .icon-btn{
-  width:40px;height:40px;border-radius:13px;border:1.5px solid #e6dcd0;
+  width:39px;height:39px;border-radius:12px;border:1.5px solid #e6dcd0;
   background:linear-gradient(145deg,#ffffff,var(--cream));color:var(--br);
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   box-shadow:0 4px 10px rgba(59,35,20,.07);position:relative;
@@ -77,18 +124,18 @@ button,input,select,textarea,label{touch-action:manipulation}
 .icon-btn .dot-alert{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;display:none}
 .icon-btn.need-file .dot-alert{display:block}
 
-/* 4 NAVIGATION TABS: បន្ទប់ឡាយ | តារាងស្តុក | Folder ចាស់ៗ | ឆាត */
+/* MOBILE 4 TABS */
 .nav-wrap{width:100%;max-width:560px;padding:10px 12px 0;position:sticky;top:63px;z-index:50}
 .nav-bar{
   display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(255,255,255,.88);backdrop-filter:blur(16px);
   padding:5px;border-radius:18px;border:1.5px solid rgba(230,220,208,.95);
   box-shadow:0 6px 18px rgba(59,35,20,.06);
 }
 .nav-tab{
   border:none;background:transparent;border-radius:13px;padding:8px 4px;
   font-size:11.5px;font-weight:800;color:var(--mut);cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:all .16s ease;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;
 }
 .nav-tab.active{background:linear-gradient(180deg,var(--br2),var(--br));color:var(--cream);box-shadow:0 4px 12px rgba(59,35,20,.26)}
 .nav-pill-cnt{
@@ -99,7 +146,7 @@ button,input,select,textarea,label{touch-action:manipulation}
 .nav-tab.active .nav-pill-cnt{background:rgba(255,255,255,.22);color:#fef08a}
 .nav-pill-cnt.unread{background:#ef4444 !important;color:#ffffff !important}
 
-main{width:100%;max-width:560px;padding:10px 14px 48px}
+main{width:100%;padding:10px 14px 48px}
 
 /* EMPTY CATALOG BANNER */
 .empty-cat-banner{
@@ -109,27 +156,30 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 }
 .empty-cat-banner.show{display:flex}
 
-/* CLEAN SINGLE SCANNER INPUT */
+/* SCANNER BAR + PHONE CAMERA BUTTON */
 .sw{position:relative;margin-bottom:10px}
 .glass-search{
   display:flex;align-items:center;height:54px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(248,239,228,.85));
-  backdrop-filter:blur(16px);border:2px solid #decbb6;
+  background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(248,239,228,.88));
+  border:2px solid #decbb6;
   box-shadow:0 8px 22px rgba(59,35,20,.10),inset 0 2px 3px #fff;
-  padding:0 8px 0 18px;
+  padding:0 8px 0 18px;gap:6px;
 }
 .glass-search:focus-within{border-color:var(--br)}
-.glass-search input{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:15px;font-weight:800;color:var(--tx);outline:none;padding-right:8px}
+.glass-search input{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:15px;font-weight:800;color:var(--tx);outline:none}
 .glass-search input::placeholder{color:#8c7a6b;font-weight:600;font-size:13px}
+.cam-scan-btn{
+  width:38px;height:38px;border-radius:999px;border:1.5px solid #decbb6;
+  background:var(--cream);color:var(--br);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+}
 .glass-btn{
   width:40px;height:40px;border-radius:999px;border:none;
   background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
 }
-.glass-btn:active{transform:scale(.92)}
 
 .drop{
   position:absolute;top:60px;left:0;right:0;background:rgba(255,255,255,.99);
-  backdrop-filter:blur(18px);border:1.5px solid #decbb6;border-radius:18px;
+  border:1.5px solid #decbb6;border-radius:18px;
   box-shadow:0 16px 36px rgba(59,35,20,.18);z-index:80;max-height:300px;overflow-y:auto;display:none;
 }
 .drop.show{display:block}
@@ -139,29 +189,33 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 /* NOTEBOOK / RECEIPT CARD VIEW */
 .card{background:#fffdfb;border:1.8px solid #decbb6;border-radius:24px;padding:18px 16px;box-shadow:0 10px 28px rgba(59,35,20,.06)}
 .ch{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1.5px dashed #e6dcd0;gap:8px}
-.ctitle{font-size:18px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:8px}
+.ctitle{font-size:18px;font-weight:800;color:var(--br)}
 .csub{font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px}
 .cdate{font-size:12px;font-weight:800;color:var(--br);background:var(--cream);border:1px solid #decbb6;padding:5px 10px;border-radius:10px;white-space:nowrap}
 
-.item-row{display:flex;justify-content:space-between;align-items:center;padding:12px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:10px}
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:12px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:12px}
 .item-row:last-child{border-bottom:none}
 .item-row.hl{background:var(--cream)}
-.icode{font-size:18px;font-weight:800;color:var(--br)}
+.icode{font-size:18px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ivar{font-size:13px;font-weight:700;color:var(--tx);margin-top:2px}
 .imeta{font-size:11.5px;color:var(--mut);margin-top:2px}
+.note-tag{
+  display:inline-flex;align-items:center;gap:4px;margin-top:4px;
+  font-size:11px;font-weight:800;padding:2px 8px;border-radius:7px;
+  background:#fef3c7;color:#92400e;border:1px solid #fcd34d;cursor:pointer;
+}
+.note-tag.empty{background:#f3ece4;color:var(--mut);border-color:#e6dcd0}
 
-.vr{display:flex;align-items:center;gap:8px}
+.vr{display:flex;align-items:center;gap:6px}
 .qc{display:flex;align-items:center;gap:3px;background:var(--cream);padding:3px;border-radius:11px;border:1px solid #decbb6}
 .qb{width:31px;height:31px;border:none;border-radius:8px;background:#ffffff;color:var(--br);font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 1px 0 #d6c5b3}
-.qb:active{transform:translateY(1px)}
 .qb.p{background:var(--br);color:var(--cream)}
-.qi{width:40px;border:none;background:transparent;text-align:center;font-size:17px;font-weight:800;color:var(--tx);outline:none}
+.qi{width:38px;border:none;background:transparent;text-align:center;font-size:17px;font-weight:800;color:var(--tx);outline:none}
 
 .foot{margin-top:10px;padding-top:12px;border-top:1.5px solid var(--br);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .foot-stats{font-size:13px;font-weight:700;color:var(--mut)}
 .foot-big{font-size:26px;font-weight:800;color:var(--br)}
 
-/* ACTION BAR */
 .bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:14px}
 .ab{
   background:linear-gradient(180deg,#ffffff,var(--cream));border:1px solid #decbb6;border-radius:15px;
@@ -172,7 +226,7 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 .ab.tg{background:linear-gradient(180deg,#f0f9ff,#e0f2fe);border-color:#7dd3fc;color:#0369a1;box-shadow:0 3px 0 #7dd3fc}
 .ab.br{background:linear-gradient(180deg,var(--br2),var(--br));border-color:var(--br);color:var(--cream);box-shadow:0 3px 0 #23140b}
 
-/* TAB 2: WAREHOUSE CONFIRM & TABLE */
+/* TAB 2: WAREHOUSE CONFIRM TABLE */
 .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .kpi-card{background:#ffffff;border:1.5px solid #e6dcd0;border-radius:16px;padding:10px 8px;text-align:center}
 .kpi-lbl{font-size:11px;font-weight:700;color:var(--mut)}
@@ -185,91 +239,103 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
   box-shadow:0 8px 24px rgba(59,35,20,.05);
 }
 .cloud-tbl{width:100%;border-collapse:collapse;min-width:440px;font-size:12.5px}
-.cloud-tbl th{
-  background:var(--cream);color:var(--br);font-weight:800;text-align:left;
-  padding:10px 10px;border-bottom:1.5px solid #decbb6;white-space:nowrap;
-}
-.cloud-tbl td{padding:10px 10px;border-bottom:1px solid #f4ece4;vertical-align:middle}
+.cloud-tbl th{background:var(--cream);color:var(--br);font-weight:800;text-align:left;padding:10px;border-bottom:1.5px solid #decbb6;white-space:nowrap}
+.cloud-tbl td{padding:10px;border-bottom:1px solid #f4ece4;vertical-align:middle}
 .cloud-tbl tr:last-child td{border-bottom:none}
 .cloud-tbl tr.row-done{background:#f0fdf4}
 .num-col{text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;white-space:nowrap}
 
-.cfm-btn{
-  border:none;border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
-  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
-}
+.cfm-btn{border:none;border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cfm-btn.pending{background:var(--orgs);color:#b45309;border:1px solid #fcd34d}
-.cfm-btn.pending:active{transform:scale(.95)}
 .cfm-btn.done{background:var(--gs);color:var(--g);border:1px solid #86efac}
 
-.restart-banner{
-  margin-top:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);
-  border:1.8px solid #16a34a;border-radius:18px;padding:14px;text-align:center;
-}
+.restart-banner{margin-top:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.8px solid #16a34a;border-radius:18px;padding:14px;text-align:center}
 .restart-btn{
   width:100%;margin-top:8px;padding:12px;border:none;border-radius:13px;
   background:linear-gradient(180deg,#16a34a,#15803d);color:#ffffff;
   font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,.28);
   display:flex;align-items:center;justify-content:center;gap:7px;
 }
-.restart-btn:active{transform:scale(.98)}
 
-/* TAB 3: ARCHIVED HISTORY FOLDER */
-.folder-top{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;
-}
-.folder-card{
-  background:#ffffff;border:1.5px solid #decbb6;border-radius:18px;padding:14px;margin-bottom:10px;
-  box-shadow:0 6px 18px rgba(59,35,20,.05);
-}
-.folder-hdr{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding-bottom:10px;border-bottom:1px dashed #e6dcd0;
-}
-.f-act-btn{
-  border:none;border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
-  display:inline-flex;align-items:center;gap:4px;
-}
+/* TAB 3: ARCHIVED FOLDER */
+.folder-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.folder-card{background:#ffffff;border:1.5px solid #decbb6;border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 6px 18px rgba(59,35,20,.05)}
+.folder-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px dashed #e6dcd0}
+.f-act-btn{border:none;border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .f-act-btn.edit{background:var(--cream);color:var(--br);border:1px solid #decbb6}
 .f-act-btn.del{background:#fee2e2;color:var(--red)}
 
-/* TAB 4: TEAM CHAT */
+/* TAB 4: VOICE & PHOTO TEAM CHAT */
 .chat-shell{
   background:#ffffff;border:1.5px solid #decbb6;border-radius:22px;overflow:hidden;
-  display:flex;flex-direction:column;height:calc(100vh - 170px);min-height:420px;max-height:650px;
+  display:flex;flex-direction:column;height:calc(100vh - 170px);min-height:440px;max-height:660px;
   box-shadow:0 10px 28px rgba(59,35,20,.06);
 }
 .chat-top{
-  background:var(--cream);padding:10px 14px;border-bottom:1px solid #e6dcd0;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--cream);padding:9px 12px;border-bottom:1px solid #e6dcd0;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
 }
 .role-switch{display:inline-flex;background:#e6dcd0;padding:3px;border-radius:10px;gap:3px}
-.role-btn{border:none;background:transparent;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;color:var(--mut);cursor:pointer}
+.role-btn{border:none;background:transparent;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;color:var(--mut);cursor:pointer}
 .role-btn.active.live{background:var(--br);color:var(--cream)}
 .role-btn.active.stock{background:#0369a1;color:#ffffff}
-.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#faf6f2}
-.msg-bubble{max-width:82%;padding:9px 13px;border-radius:16px;font-size:13.5px;line-height:1.4;word-break:break-word}
+
+.chat-tools{display:flex;align-items:center;gap:5px}
+.ctool-btn{
+  border:1px solid #decbb6;background:#ffffff;color:var(--br);border-radius:9px;
+  padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.ctool-btn.active{background:var(--gs);color:var(--g);border-color:#86efac}
+.ctool-btn.danger{background:#fee2e2;color:var(--red);border-color:#fecaca}
+
+.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#faf6f2}
+.msg-bubble{max-width:85%;padding:9px 13px;border-radius:16px;font-size:13.5px;line-height:1.4;word-break:break-word}
 .msg-bubble.live{align-self:flex-start;background:#ffffff;border:1px solid #decbb6;color:var(--tx);border-bottom-left-radius:4px}
 .msg-bubble.stock{align-self:flex-end;background:linear-gradient(135deg,#0284c7,#0369a1);color:#ffffff;border-bottom-right-radius:4px}
-.msg-sender{font-size:10.5px;font-weight:800;margin-bottom:3px;opacity:.85;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.chat-quick-codes{display:flex;gap:6px;overflow-x:auto;padding:7px 10px;background:var(--cream);border-top:1px solid #e6dcd0}
-.qcode-chip{border:1px solid #decbb6;background:#ffffff;color:var(--br);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;cursor:pointer;flex-shrink:0}
-.chat-input-bar{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#ffffff;border-top:1px solid #e6dcd0}
-.chat-input-bar input{flex:1;border:1.5px solid #decbb6;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;outline:none}
+.msg-sender{font-size:10.5px;font-weight:800;margin-bottom:3px;opacity:.85;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.msg-img{max-width:100%;max-height:180px;border-radius:10px;margin-top:6px;display:block;border:1px solid rgba(0,0,0,.1)}
+.msg-actions{display:flex;gap:8px;margin-top:5px;padding-top:4px;border-top:1px dashed rgba(128,128,128,.25);font-size:10.5px;font-weight:800}
+.mact{border:none;background:transparent;color:inherit;opacity:.8;cursor:pointer;padding:1px 3px}
+.mact:hover{opacity:1;text-decoration:underline}
+
+/* QUICK REPLY & CODE CHIPS */
+.chat-quick-bar{
+  display:flex;gap:6px;overflow-x:auto;padding:7px 10px;background:var(--cream);border-top:1px solid #e6dcd0;
+}
+.qchip{
+  border:1px solid #decbb6;background:#ffffff;color:var(--br);font-size:11px;font-weight:800;
+  padding:5px 10px;border-radius:999px;white-space:nowrap;cursor:pointer;flex-shrink:0;
+}
+.qchip.code{background:var(--cream2)}
+
+.chat-input-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#ffffff;border-top:1px solid #e6dcd0}
+.chat-input-bar input{flex:1;min-width:0;border:1.5px solid #decbb6;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:600;outline:none}
+.cicon-btn{
+  width:38px;height:38px;border-radius:999px;border:1.5px solid #decbb6;background:var(--cream);
+  color:var(--br);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+}
+.cicon-btn.recording{background:#ef4444;color:#ffffff;border-color:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .chat-send-btn{width:40px;height:40px;border-radius:999px;border:none;background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+
+/* CAMERA BARCODE OVERLAY */
+.cam-box{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.cam-box video{width:100%;height:100%;object-fit:cover}
+.cam-laser{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#ef4444;box-shadow:0 0 10px #ef4444}
 
 /* MODALS */
 .mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .mbg.open{display:flex}
-.sheet{width:100%;max-width:560px;background:#f7f2ec;border-radius:22px 22px 0 0;padding:0 16px 34px;max-height:92vh;overflow-y:auto}
+@media(min-width:920px){.mbg{align-items:center}.sheet{border-radius:22px !important}}
+.sheet{width:100%;max-width:540px;background:#f7f2ec;border-radius:22px 22px 0 0;padding:0 16px 30px;max-height:90vh;overflow-y:auto}
 .sh{position:sticky;top:0;z-index:10;background:rgba(247,242,236,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 4px 10px}
 .sh h3{font-size:18px;font-weight:800;color:var(--br)}
 .sh-done{border:none;background:transparent;color:var(--br);font-size:16px;font-weight:800;cursor:pointer}
-.sec-hdr{font-size:12px;font-weight:700;color:var(--mut);margin:16px 0 6px 10px}
+.sec-hdr{font-size:12px;font-weight:700;color:var(--mut);margin:14px 0 6px 8px}
 .scard{background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e6dcd0}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #f4ece4}
 .srow:last-child{border-bottom:none}
-.slbl{font-size:14.5px;font-weight:700;color:var(--tx)}
+.slbl{font-size:14px;font-weight:700;color:var(--tx)}
 .ssub{font-size:11.5px;color:var(--mut);margin-top:2px}
 .fbtn{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--br);border:1px solid #decbb6;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer}
 .inp{width:100%;padding:10px 12px;border:1px solid #decbb6;border-radius:10px;font-size:13.5px;font-weight:600;outline:none;background:#fff}
@@ -283,240 +349,316 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 </head>
 <body>
 
-<header class="hdr">
-  <div class="brand">
-    <!-- VH SHOP EMBLEM LOGO (SVG) -->
-    <div class="vh-badge-logo" id="headerVhLogo">
-      <svg viewBox="0 0 100 100" style="width:38px;height:38px">
-        <rect width="100" height="100" rx="22" fill="#F8EFE4"/>
-        <path d="M50 11 C71 11 84 26 84 50 C84 74 71 89 50 89 C29 89 16 74 16 50 C16 26 29 11 50 11 Z" fill="none" stroke="#3B2314" stroke-width="2.6"/>
-        <polygon points="50,5 54,11 50,17 46,11" fill="#3B2314"/>
-        <polygon points="50,83 54,89 50,95 46,89" fill="#3B2314"/>
-        <text x="50" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, Georgia, serif" font-weight="800" font-size="33" fill="#3B2314" letter-spacing="-1.5">vh</text>
-      </svg>
+<div class="app-shell">
+  <!-- =======================================================================
+       MACBOOK / PC SIDEBAR (AUTO-SHOW ON SCREENS >= 920px)
+       ======================================================================= -->
+  <aside class="mac-sidebar">
+    <div class="mac-lights">
+      <span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span>
     </div>
-    <div>
-      <div class="btitle">VH Shop</div>
-      <div class="bsub">
-        <span class="sync-pill" id="cloudSyncPill"><span class="sync-dot"></span><span id="cloudSyncTxt">Cloud Synced</span></span>
-        <span style="font-size:11px;font-weight:700;color:var(--mut)" id="catCountHeader">0 កូដ</span>
+    <div class="brand" style="margin-bottom:20px;padding:0 4px">
+      <div class="vh-badge-logo">
+        <svg viewBox="0 0 100 100" style="width:38px;height:38px">
+          <rect width="100" height="100" rx="22" fill="#F8EFE4"/>
+          <path d="M50 11 C71 11 84 26 84 50 C84 74 71 89 50 89 C29 89 16 74 16 50 C16 26 29 11 50 11 Z" fill="none" stroke="#3B2314" stroke-width="2.6"/>
+          <polygon points="50,5 54,11 50,17 46,11" fill="#3B2314"/>
+          <polygon points="50,83 54,89 50,95 46,89" fill="#3B2314"/>
+          <text x="50" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, Georgia, serif" font-weight="800" font-size="33" fill="#3B2314" letter-spacing="-1.5">vh</text>
+        </svg>
+      </div>
+      <div>
+        <div class="btitle">VH Shop</div>
+        <div class="bsub"><span class="device-tag">MacBook / PC</span></div>
       </div>
     </div>
-  </div>
-  <div class="hdr-actions">
-    <button class="icon-btn" onclick="shareAppOrReport()" title="Share Link / Report ជាមួយ Logo VH Shop">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-    </button>
-    <button class="icon-btn" id="settingsBtn" onclick="openM('settingsModal')" title="Settings & ទម្លាក់ File កូដមេ">
-      <span class="dot-alert"></span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </button>
-  </div>
-</header>
 
-<div id="toast"></div>
-
-<!-- 4 TABS: បន្ទប់ឡាយ | តារាងស្តុក | Folder ចាស់ៗ | ឆាត -->
-<div class="nav-wrap">
-  <div class="nav-bar">
-    <button type="button" class="nav-tab active" id="tabLive" onclick="switchTab('live')">
-      <span class="nav-pill-cnt" id="badgeLiveQty">0</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-      <span>បន្ទប់ឡាយ</span>
+    <button type="button" class="mac-nav-btn active" id="macTabLive" onclick="switchTab('live')">
+      <span>បន្ទប់ឡាយ (ស្កែនទម្លាក់)</span>
+      <span class="mac-pill" id="macBadgeLive">0</span>
     </button>
-    <button type="button" class="nav-tab" id="tabStock" onclick="switchTab('stock')">
-      <span class="nav-pill-cnt" id="badgeStockPending">0</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>តារាងស្តុក</span>
+    <button type="button" class="mac-nav-btn" id="macTabStock" onclick="switchTab('stock')">
+      <span>តារាងស្តុក (Confirm)</span>
+      <span class="mac-pill" id="macBadgeStock">0</span>
     </button>
-    <button type="button" class="nav-tab" id="tabFolder" onclick="switchTab('folder')">
-      <span class="nav-pill-cnt" id="badgeFolderCnt">0</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <button type="button" class="mac-nav-btn" id="macTabFolder" onclick="switchTab('folder')">
       <span>Folder ចាស់ៗ</span>
+      <span class="mac-pill" id="macBadgeFolder">0</span>
     </button>
-    <button type="button" class="nav-tab" id="tabChat" onclick="switchTab('chat')">
-      <span class="nav-pill-cnt" id="badgeChatUnread">0</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span>ឆាត</span>
-    </button>
+
+    <div style="margin-top:auto;padding-top:14px;border-top:1px solid #e2d4c3;display:flex;flex-direction:column;gap:7px">
+      <div style="font-size:11.5px;font-weight:700;color:var(--mut);padding:0 4px" id="macCatInfo">0 កូដមេ • Cloud Synced</div>
+      <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="openM('settingsModal')">Settings & File កូដមេ</button>
+      <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="shareAppOrReport()">Share Link VH Shop</button>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       MOBILE HEADER & NAVIGATION (iOS / ANDROID STANDARD)
+       ======================================================================= -->
+  <header class="hdr mobile-only-hdr">
+    <div class="brand">
+      <div class="vh-badge-logo">
+        <svg viewBox="0 0 100 100" style="width:38px;height:38px">
+          <rect width="100" height="100" rx="22" fill="#F8EFE4"/>
+          <path d="M50 11 C71 11 84 26 84 50 C84 74 71 89 50 89 C29 89 16 74 16 50 C16 26 29 11 50 11 Z" fill="none" stroke="#3B2314" stroke-width="2.6"/>
+          <polygon points="50,5 54,11 50,17 46,11" fill="#3B2314"/>
+          <polygon points="50,83 54,89 50,95 46,89" fill="#3B2314"/>
+          <text x="50" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, Georgia, serif" font-weight="800" font-size="33" fill="#3B2314" letter-spacing="-1.5">vh</text>
+        </svg>
+      </div>
+      <div>
+        <div class="btitle">VH Shop</div>
+        <div class="bsub">
+          <span class="device-tag" id="deviceDetectTag">Mobile</span>
+          <span class="sync-pill" id="cloudSyncPill"><span class="sync-dot"></span><span id="cloudSyncTxt">Synced</span></span>
+          <span style="font-size:10.5px;font-weight:700;color:var(--mut)" id="catCountHeader">0 កូដ</span>
+        </div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="icon-btn" onclick="shareAppOrReport()" title="Share Link">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" onclick="openM('settingsModal')" title="Settings">
+        <span class="dot-alert"></span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-wrap mobile-nav-wrap">
+    <div class="nav-bar">
+      <button type="button" class="nav-tab active" id="tabLive" onclick="switchTab('live')">
+        <span class="nav-pill-cnt" id="badgeLiveQty">0</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        <span>បន្ទប់ឡាយ</span>
+      </button>
+      <button type="button" class="nav-tab" id="tabStock" onclick="switchTab('stock')">
+        <span class="nav-pill-cnt" id="badgeStockPending">0</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>តារាងស្តុក</span>
+      </button>
+      <button type="button" class="nav-tab" id="tabFolder" onclick="switchTab('folder')">
+        <span class="nav-pill-cnt" id="badgeFolderCnt">0</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span>Folder ចាស់ៗ</span>
+      </button>
+      <button type="button" class="nav-tab" id="tabChat" onclick="switchTab('chat')">
+        <span class="nav-pill-cnt" id="badgeChatUnread">0</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>ឆាត</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       WORKSPACE GRID (LEFT PANE = MAIN VIEWS, RIGHT PANE = CHAT ON MACBOOK)
+       ======================================================================= -->
+  <div class="workspace-grid">
+    <div class="main-pane">
+      <!-- TAB 1: បន្ទប់ឡាយ -->
+      <main id="secLive">
+        <div class="empty-cat-banner" id="emptyCatBanner">
+          <div style="font-size:12.5px;font-weight:800;color:#92400e">មិនទាន់មាន File កូដមេពីហាងពពកទេ</div>
+          <button type="button" class="fbtn" onclick="openM('settingsModal')">+ ទម្លាក់ File</button>
+        </div>
+
+        <div class="sw">
+          <div class="glass-search">
+            <input type="text" id="liveScanInput" placeholder="ស្កែន Barcode ឬ វាយកូដទម្លាក់ (ឧ. Y158)..." autocomplete="off" autofocus>
+            <button type="button" class="cam-scan-btn" onclick="openCameraScanner('live')" title="ស្កែនតាមកាមេរ៉ាទូរស័ព្ទ">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <button type="button" class="glass-btn" onclick="onLiveScanEnter()" title="បញ្ចូល">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
+            </button>
+          </div>
+          <div class="drop" id="liveDropDown"></div>
+        </div>
+
+        <div class="card">
+          <div class="ch">
+            <div>
+              <div class="ctitle">VH Shop • បញ្ជីទម្លាក់ពីឡាយ</div>
+              <div class="csub">ចុចលើប៊ូតុងកំណត់ចំណាំ ដើម្បីដាក់ Tag (បន្ទាន់ / កក់រួច)</div>
+            </div>
+            <div class="cdate" id="liveCardDate">—</div>
+          </div>
+
+          <div id="liveReceiptList" style="padding:4px 0"></div>
+
+          <div class="foot">
+            <div class="foot-stats" id="liveFootStats">ចំនួនមុខទំនិញ: 0</div>
+            <div class="foot-big" id="liveFootTotal">= 0</div>
+          </div>
+        </div>
+
+        <div class="bar">
+          <button type="button" class="ab" onclick="undoAction()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+            <span>Undo</span>
+          </button>
+          <button type="button" class="ab tg" onclick="copyTelegramReport()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy អក្សរ</span>
+          </button>
+          <button type="button" class="ab br" onclick="exportBrandedReportImage(currentBatch,'បញ្ជីទម្លាក់ពីឡាយ')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>រូបភាព Logo VH</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- TAB 2: តារាងស្តុក (CONFIRM & RESTART) -->
+      <main id="secStock" style="display:none">
+        <div class="sw">
+          <div class="glass-search">
+            <input type="text" id="stockConfirmInput" placeholder="ស្កែន Barcode ឬ វាយកូដដើម្បី Confirm (+1)..." autocomplete="off">
+            <button type="button" class="cam-scan-btn" onclick="openCameraScanner('stock')" title="ស្កែនតាមកាមេរ៉ាទូរស័ព្ទ">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <button type="button" class="glass-btn" onclick="onStockConfirmScan()" title="Confirm">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-lbl">ឡាយទម្លាក់មក</div><div class="kpi-val" id="kpiDropped">0</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Confirm រួច</div><div class="kpi-val ok" id="kpiConfirmed">0</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">នៅខ្វះ</div><div class="kpi-val wait" id="kpiRemaining">0</div></div>
+        </div>
+
+        <div class="cloud-table-wrap">
+          <table class="cloud-tbl">
+            <thead>
+              <tr>
+                <th>កូដ / ឈ្មោះ</th>
+                <th>ពណ៌/Size</th>
+                <th class="num-col">ទម្លាក់</th>
+                <th class="num-col">ទទួលបាន</th>
+                <th style="text-align:right">Confirm</th>
+              </tr>
+            </thead>
+            <tbody id="stockConfirmTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="restart-banner" id="restartReadyBox" style="display:none">
+          <div style="font-size:15px;font-weight:800;color:#14532d">✓ ជោគជ័យ! ខាងស្តុកបាន Confirm គ្រប់ចំនួនទាំងអស់ហើយ</div>
+          <div style="font-size:12px;color:#166534;margin-top:3px">ចុចប៊ូតុងខាងក្រោម ដើម្បីរក្សាទុកចូល Folder ចាស់ៗ ហើយចាប់ផ្តើមថ្ងៃថ្មី</div>
+          <button type="button" class="restart-btn" onclick="archiveAndRestartDay()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>រក្សាទុកចូល Folder & ចាប់ផ្តើមថ្ងៃថ្មី</span>
+          </button>
+        </div>
+
+        <div class="bar" style="grid-template-columns:1fr 1fr">
+          <button type="button" class="ab br" onclick="exportBrandedReportImage(currentBatch,'តារាង Confirm ស្តុក')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>រូប Report Logo VH</span>
+          </button>
+          <button type="button" class="ab" onclick="exportBatchExcel(currentBatch,'VH_Shop_Stock')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>ទាញយក Excel (.xlsx)</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- TAB 3: FOLDER ប្រវត្តិទំនិញចាស់ៗ -->
+      <main id="secFolder" style="display:none">
+        <div class="folder-top">
+          <div style="font-size:15px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:6px">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Folder ទំនិញដែលទទួលរួច</span>
+          </div>
+          <button type="button" class="f-act-btn del" id="deleteAllFolderBtn" onclick="deleteAllArchivedFolders()">
+            <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>លុបទាំងអស់ (PIN)</span>
+          </button>
+        </div>
+
+        <div class="sw">
+          <div class="glass-search" style="height:46px">
+            <input type="text" id="folderSearchInput" placeholder="ស្វែងរកកូដ ឬ ថ្ងៃក្នុង Folder ចាស់ៗ..." oninput="renderFolderView()" autocomplete="off">
+          </div>
+        </div>
+
+        <div id="archivedFolderList"></div>
+      </main>
+    </div>
+
+    <!-- =======================================================================
+         TAB 4: VOICE & PHOTO TEAM CHAT (ALWAYS VISIBLE ON MACBOOK RIGHT PANE)
+         ======================================================================= -->
+    <main id="secChat" style="display:none">
+      <div class="chat-shell">
+        <div class="chat-top">
+          <div class="role-switch">
+            <button type="button" class="role-btn active live" id="roleLiveBtn" onclick="setChatRole('live')">បន្ទប់ឡាយ</button>
+            <button type="button" class="role-btn" id="roleStockBtn" onclick="setChatRole('stock')">ខាងស្តុក</button>
+          </div>
+          <div class="chat-tools">
+            <button type="button" class="ctool-btn active" id="voiceAutoToggleBtn" onclick="toggleVoiceAutoRead()" title="បើក/បិទ សំឡេងអានសារថ្មី">
+              <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span id="voiceAutoLabel">Voice: បើក</span>
+            </button>
+            <button type="button" class="ctool-btn danger" onclick="clearOldChatMessages()" title="លុបឆាតទាំងអស់">លុបឆាត</button>
+          </div>
+        </div>
+
+        <div class="chat-msgs" id="chatMsgsBox"></div>
+
+        <!-- ប៊ូតុងសាររហ័ស ១ ចុច + កូដទំនិញថ្ងៃនេះ -->
+        <div class="chat-quick-bar" id="chatQuickBar">
+          <button type="button" class="qchip" onclick="sendQuickReply('ស្តុកជួយឆែកកូដនេះបន្តិច នៅសល់អត់?')">ស្តុកឆែកកូដនេះ?</button>
+          <button type="button" class="qchip" onclick="sendQuickReply('កំពុងរៀបចំទម្លាក់ចុះទៅហើយ')">កំពុងទម្លាក់ទៅហើយ</button>
+          <button type="button" class="qchip" onclick="sendQuickReply('កូដនេះអស់ស្តុកហើយ កុំទាន់ទទួលភ្ញៀវ!')">អស់ស្តុកហើយ!</button>
+          <button type="button" class="qchip" onclick="sendQuickReply('ទទួលបានគ្រប់ចំនួនហើយ')">ទទួលគ្រប់ហើយ</button>
+          <span id="chatQuickCodes" style="display:inline-flex;gap:6px"></span>
+        </div>
+
+        <div class="chat-input-bar">
+          <!-- ប៊ូតុងថត/រើសរូបភាព -->
+          <label class="cicon-btn" title="ផ្ញើរូបភាពម៉ូដទំនិញ">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <input type="file" accept="image/*" style="display:none" onchange="handleChatImageUpload(event)">
+          </label>
+          <!-- ប៊ូតុងនិយាយ Voice-to-Text -->
+          <button type="button" class="cicon-btn" id="micVoiceBtn" onclick="startVoiceDictation()" title="និយាយជាសំឡេង">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <input type="text" id="chatInput" placeholder="សរសេរ ឬ ចុចមេក្រូនិយាយ..." autocomplete="off">
+          <button type="button" class="chat-send-btn" onclick="sendChatMessage()" title="ផ្ញើសារ">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
   </div>
 </div>
 
 <!-- =======================================================================
-     TAB 1: បន្ទប់ឡាយ (ស្រឡះ មានតែប្រអប់ស្កែនទម្លាក់ + តារាងកត់ត្រា + Export រូប Logo VH)
+     MODAL: PHONE CAMERA BARCODE SCANNER
      ======================================================================= -->
-<main id="secLive">
-  <div class="empty-cat-banner" id="emptyCatBanner">
-    <div style="font-size:12.5px;font-weight:800;color:#92400e">មិនទាន់មាន File កូដមេពីហាងពពកទេ</div>
-    <button type="button" class="fbtn" onclick="openM('settingsModal')">+ ទម្លាក់ File</button>
-  </div>
-
-  <!-- ប្រអប់ស្កែនទម្លាក់ទំនិញ (ស្រឡះ តែមួយគត់) -->
-  <div class="sw">
-    <div class="glass-search">
-      <input type="text" id="liveScanInput" placeholder="ស្កែន Barcode ឬ វាយកូដទម្លាក់ (ឧ. Y158, S297)..." autocomplete="off" autofocus>
-      <button type="button" class="glass-btn" onclick="onLiveScanEnter()" title="បញ្ចូល">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
-      </button>
+<div class="mbg" id="cameraModal" onclick="if(event.target===this)closeCameraScanner()">
+  <div class="sheet">
+    <div class="sh">
+      <div style="width:44px"></div>
+      <h3>ស្កែន Barcode តាមកាមេរ៉ា</h3>
+      <button class="sh-done" onclick="closeCameraScanner()">បិទ</button>
     </div>
-    <div class="drop" id="liveDropDown"></div>
-  </div>
-
-  <!-- តារាងកត់ត្រាទម្លាក់ពីឡាយ -->
-  <div class="card">
-    <div class="ch">
-      <div>
-        <div class="ctitle">
-          <span>VH Shop • បញ្ជីទម្លាក់ពីឡាយ</span>
-        </div>
-        <div class="csub">ទម្លាក់ចូលតារាងខាងស្តុកដោយស្វ័យប្រវត្តិ</div>
-      </div>
-      <div class="cdate" id="liveCardDate">—</div>
+    <div class="cam-box">
+      <video id="camVideo" autoplay playsinline muted></video>
+      <div class="cam-laser"></div>
     </div>
-
-    <div id="liveReceiptList" style="padding:4px 0"></div>
-
-    <div class="foot">
-      <div class="foot-stats" id="liveFootStats">ចំនួនមុខទំនិញ: 0</div>
-      <div class="foot-big" id="liveFootTotal">= 0</div>
-    </div>
+    <div style="text-align:center;font-size:12.5px;font-weight:700;color:var(--mut);margin-top:10px" id="camStatusText">ដាក់ Barcode ឱ្យចំបន្ទាត់ក្រហម…</div>
   </div>
-
-  <div class="bar">
-    <button type="button" class="ab" onclick="undoAction()">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
-      <span>Undo</span>
-    </button>
-    <button type="button" class="ab tg" onclick="copyTelegramReport()">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      <span>Copy អក្សរ</span>
-    </button>
-    <button type="button" class="ab br" onclick="exportBrandedReportImage(currentBatch,'បញ្ជីទម្លាក់ពីឡាយ')">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      <span>រូបភាព Logo VH</span>
-    </button>
-  </div>
-</main>
+</div>
 
 <!-- =======================================================================
-     TAB 2: តារាងស្តុក (ឆែក & Confirm ទទួល + ប៊ូតុង Restart ចាប់ផ្តើមថ្ងៃថ្មី)
-     ======================================================================= -->
-<main id="secStock" style="display:none">
-  <!-- ស្កែន Barcode ឬ វាយកូដដើម្បី Confirm ទទួលភ្លាមៗ -->
-  <div class="sw">
-    <div class="glass-search">
-      <input type="text" id="stockConfirmInput" placeholder="ស្កែន Barcode ឬ វាយកូដដើម្បី Confirm ទទួល (+1)..." autocomplete="off">
-      <button type="button" class="glass-btn" onclick="onStockConfirmScan()" title="Confirm ទទួល">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- សង្ខេបការ Confirm -->
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-lbl">ឡាយទម្លាក់មក</div>
-      <div class="kpi-val" id="kpiDropped">0</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-lbl">Confirm រួច</div>
-      <div class="kpi-val ok" id="kpiConfirmed">0</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-lbl">នៅខ្វះ</div>
-      <div class="kpi-val wait" id="kpiRemaining">0</div>
-    </div>
-  </div>
-
-  <!-- តារាងឆែក & Confirm -->
-  <div class="cloud-table-wrap">
-    <table class="cloud-tbl">
-      <thead>
-        <tr>
-          <th>កូដ / ឈ្មោះ</th>
-          <th>ពណ៌/Size</th>
-          <th class="num-col">ទម្លាក់</th>
-          <th class="num-col">ទទួលបាន</th>
-          <th style="text-align:right">Confirm</th>
-        </tr>
-      </thead>
-      <tbody id="stockConfirmTbody"></tbody>
-    </table>
-  </div>
-
-  <!-- ផ្ទាំងជោគជ័យពេល Confirm គ្រប់ចំនួន ➔ ចុច Restart ចាប់ផ្តើមថ្ងៃថ្មី -->
-  <div class="restart-banner" id="restartReadyBox" style="display:none">
-    <div style="font-size:15px;font-weight:800;color:#14532d">✓ ជោគជ័យ! ខាងស្តុកបាន Confirm គ្រប់ចំនួនទាំងអស់ហើយ</div>
-    <div style="font-size:12px;color:#166534;margin-top:3px">ចុចប៊ូតុងខាងក្រោម ដើម្បីរក្សាទុកកញ្ចប់នេះចូល Folder ចាស់ៗ ហើយចាប់ផ្តើមថ្ងៃថ្មី</div>
-    <button type="button" class="restart-btn" onclick="archiveAndRestartDay()">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-      <span>រក្សាទុកចូល Folder & ចាប់ផ្តើមថ្ងៃថ្មី</span>
-    </button>
-  </div>
-
-  <!-- ប៊ូតុងទាញ Report ជាមួយ Logo VH Shop -->
-  <div class="bar" style="grid-template-columns:1fr 1fr">
-    <button type="button" class="ab br" onclick="exportBrandedReportImage(currentBatch,'តារាង Confirm ស្តុក')">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      <span>ចេញរូប Report Logo VH</span>
-    </button>
-    <button type="button" class="ab" onclick="exportBatchExcel(currentBatch,'VH_Shop_Current')">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>ទាញយក Excel (.xlsx)</span>
-    </button>
-  </div>
-</main>
-
-<!-- =======================================================================
-     TAB 3: FOLDER ប្រវត្តិទំនិញចាស់ៗ (ចូលមើល / កែ / លុបមួយៗ / លុបទាំងអស់)
-     ======================================================================= -->
-<main id="secFolder" style="display:none">
-  <div class="folder-top">
-    <div style="font-size:15px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:6px">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      <span>Folder ទំនិញដែលទទួលរួច</span>
-    </div>
-    <button type="button" class="f-act-btn del" id="deleteAllFolderBtn" onclick="deleteAllArchivedFolders()">
-      <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      <span>លុបទាំងអស់</span>
-    </button>
-  </div>
-
-  <!-- ស្វែងរកកូដក្នុង Folder ចាស់ៗ -->
-  <div class="sw">
-    <div class="glass-search" style="height:46px">
-      <input type="text" id="folderSearchInput" placeholder="ស្វែងរកកូដ ឬ ថ្ងៃក្នុង Folder ចាស់ៗ..." oninput="renderFolderView()" autocomplete="off">
-    </div>
-  </div>
-
-  <div id="archivedFolderList"></div>
-</main>
-
-<!-- =======================================================================
-     TAB 4: ឆាតក្រុមការងារ (បន្ទប់ឡាយ ⇄ ខាងស្តុក)
-     ======================================================================= -->
-<main id="secChat" style="display:none">
-  <div class="chat-shell">
-    <div class="chat-top">
-      <div style="font-size:13px;font-weight:800;color:var(--br)">ឆាត: បន្ទប់ឡាយ ⇄ ស្តុក</div>
-      <div class="role-switch">
-        <button type="button" class="role-btn active live" id="roleLiveBtn" onclick="setChatRole('live')">បន្ទប់ឡាយ</button>
-        <button type="button" class="role-btn" id="roleStockBtn" onclick="setChatRole('stock')">ខាងស្តុក</button>
-      </div>
-    </div>
-    <div class="chat-msgs" id="chatMsgsBox"></div>
-    <div class="chat-quick-codes" id="chatQuickCodes"></div>
-    <div class="chat-input-bar">
-      <input type="text" id="chatInput" placeholder="សរសេរសារសួរឆ្លើយឆ្លង..." autocomplete="off">
-      <button type="button" class="chat-send-btn" onclick="sendChatMessage()">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      </button>
-    </div>
-  </div>
-</main>
-
-<!-- =======================================================================
-     MODAL: កែសម្រួលកញ្ចប់ក្នុង Folder ចាស់ៗ
+     MODAL: កែសម្រួលកញ្ចប់ក្នុង FOLDER ចាស់ៗ
      ======================================================================= -->
 <div class="mbg" id="editArchiveModal" onclick="if(event.target===this)closeM('editArchiveModal')">
   <div class="sheet">
@@ -530,7 +672,7 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
 </div>
 
 <!-- =======================================================================
-     MODAL: SETTINGS & ទម្លាក់ FILE កូដមេពីហាងពពក
+     MODAL: SETTINGS (FILE កូដមេ + PIN LOCK + DEVICE MODE)
      ======================================================================= -->
 <div class="mbg" id="settingsModal" onclick="if(event.target===this)closeM('settingsModal')">
   <div class="sheet">
@@ -558,8 +700,15 @@ main{width:100%;max-width:560px;padding:10px 14px 48px}
       </div>
     </div>
 
-    <div class="sec-hdr">ការភ្ជាប់ FIREBASE CLOUD</div>
+    <div class="sec-hdr">សុវត្ថិភាព & ឧបករណ៍</div>
     <div class="scard">
+      <div class="srow">
+        <div>
+          <div class="slbl">លេខកូដ PIN ការពារការលុប Folder</div>
+          <div class="ssub">លេខកូដដើម: 1111</div>
+        </div>
+        <input class="inp" id="pinCodeInput" style="width:95px;text-align:center;font-weight:800" maxlength="6" onchange="savePinCode(this.value)">
+      </div>
       <div class="srow" style="flex-direction:column;align-items:stretch">
         <div class="slbl">Firebase Realtime Database URL</div>
         <input class="inp" id="fbUrlInput" onchange="saveFbUrl(this.value)">
@@ -584,32 +733,32 @@ const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const fmtShortDate=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}.${m}.${String(y).slice(-2)}`;};
 const fmtTime=ts=>{const d=new Date(ts||Date.now());return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
 
-/* GENERATE CRISP PNG DATA URL FOR VH SHOP LOGO (FAVICON, APPLE TOUCH ICON, OG IMAGE, & REPORT HEADER) */
+/* DETECT PLATFORM (iOS / Android / MacBook / Windows PC) */
+function detectPlatformLabel(){
+  const ua=navigator.userAgent||'';
+  if(/iPhone|iPad|iPod/i.test(ua))return 'iOS';
+  if(/Android/i.test(ua))return 'Android';
+  if(/Macintosh|Mac OS X/i.test(ua))return 'MacBook';
+  return 'PC';
+}
+
+/* GENERATE CRISP PNG LOGO FOR VH SHOP */
 let vhLogoPngUrl='';
 function buildVhShopLogoAsset(){
   const c=document.createElement('canvas');c.width=512;c.height=512;
   const x=c.getContext('2d');
-  // Warm cream background matching user's VH Shop logo
   x.fillStyle='#F8EFE4';x.fillRect(0,0,512,512);
-  // Oval border
   x.strokeStyle='#3B2314';x.lineWidth=11;
-  x.beginPath();
-  x.ellipse(256,256,162,205,0,0,Math.PI*2);
-  x.stroke();
-  // Top & Bottom 4-point diamond stars
+  x.beginPath();x.ellipse(256,256,162,205,0,0,Math.PI*2);x.stroke();
   const drawStar=(cx,cy,r)=>{
     x.fillStyle='#3B2314';x.beginPath();
     x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);
     x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);
     x.quadraticCurveTo(cx,cy,cx,cy-r);x.fill();
   };
-  drawStar(256,51,24);
-  drawStar(256,461,24);
-  // Monogram "vh"
-  x.fillStyle='#3B2314';
-  x.font='800 175px "Plus Jakarta Sans", Georgia, serif';
-  x.textAlign='center';x.textBaseline='middle';
-  x.fillText('vh',256,268);
+  drawStar(256,51,24);drawStar(256,461,24);
+  x.fillStyle='#3B2314';x.font='800 175px "Plus Jakarta Sans", Georgia, serif';
+  x.textAlign='center';x.textBaseline='middle';x.fillText('vh',256,268);
 
   vhLogoPngUrl=c.toDataURL('image/png');
   if($('faviconLink'))$('faviconLink').href=vhLogoPngUrl;
@@ -617,7 +766,7 @@ function buildVhShopLogoAsset(){
   if($('ogImageMeta'))$('ogImageMeta').content=vhLogoPngUrl;
 }
 
-/* FIREBASE CONFIG (STANDALONE FOR VH SHOP) */
+/* FIREBASE CONFIG */
 const DEFAULT_FB_URL='https://stok-8afca-default-rtdb.asia-southeast1.firebasedatabase.app';
 const NODE_ROOT='vh_shop_live_drop_v1';
 
@@ -625,6 +774,8 @@ let state={
   fbUrl:DEFAULT_FB_URL,
   activeTab:'live',
   chatRole:'live',
+  voiceAutoRead:true,
+  pinCode:'1111',
   catalogUpdatedAt:0,
   dataUpdatedAt:0,
   lastSeenChatTs:0
@@ -632,14 +783,14 @@ let state={
 
 let catalog=[];
 let codeIndex=new Map();
-let currentBatch={date:todayIso(),items:{}}; // items[eKey]={shortCode,name,color,pCode,barcode,qty,confirmedQty,t}
-let archivedBatches=[]; // [{id, date, completedAt, items:{...}}]
+let currentBatch={date:todayIso(),items:{}};
+let archivedBatches=[];
 let chatMessages=[];
 let undoStack=[];
 let hlEntryKey='';
 let editingArchiveId=null;
 
-const LOCAL_STATE_KEY='vh_shop_state_v1';
+const LOCAL_STATE_KEY='vh_shop_state_v2';
 const LOCAL_CAT_KEY='vh_shop_cat_v1';
 const LOCAL_DATA_KEY='vh_shop_data_v1';
 
@@ -648,6 +799,7 @@ function loadLocal(){
     const s=JSON.parse(localStorage.getItem(LOCAL_STATE_KEY)||'{}');
     state={...state,...s};
     if(!state.fbUrl)state.fbUrl=DEFAULT_FB_URL;
+    if(!state.pinCode)state.pinCode='1111';
     const c=JSON.parse(localStorage.getItem(LOCAL_CAT_KEY)||'[]');
     if(Array.isArray(c))catalog=c;
     const d=JSON.parse(localStorage.getItem(LOCAL_DATA_KEY)||'null');
@@ -686,17 +838,31 @@ function buildCodeIndex(){
 function updateCatalogStatusUI(){
   const cnt=catalog.length;
   if($('catCountHeader'))$('catCountHeader').textContent=`${cnt.toLocaleString()} កូដ`;
+  if($('macCatInfo'))$('macCatInfo').textContent=`${cnt.toLocaleString()} កូដមេ • Cloud Synced`;
   if($('catStatusLbl'))$('catStatusLbl').textContent=cnt>0?`មានបញ្ជីកូដមេ ${cnt.toLocaleString()} មុខ`:'មិនទាន់មាន File កូដមេទេ';
   if($('catStatusSub'))$('catStatusSub').textContent=cnt>0?'ស្កែន Barcode ស្គាល់គ្រប់ម៉ាស៊ីន':'សូមទម្លាក់ File ហាងពពកខាងលើ';
   $('emptyCatBanner')?.classList.toggle('show',cnt===0);
   $('settingsBtn')?.classList.toggle('need-file',cnt===0);
 }
 
-/* SOUND & TOAST */
+/* SOUND, VOICE TTS & TOAST */
 let ac, toastTimer;
 function beep(ok){
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=ok?'sine':'square';o.frequency.value=ok?1220:240;g.gain.value=.14;o.start();o.stop(ac.currentTime+(ok?.08:.3));}catch(_){}
   if(navigator.vibrate)navigator.vibrate(ok?28:[100,50,100]);
+}
+function playChatDing(){
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='triangle';o.frequency.setValueAtTime(880,ac.currentTime);o.frequency.setValueAtTime(1174,ac.currentTime+.09);g.gain.value=.16;o.start();o.stop(ac.currentTime+.22);}catch(_){}
+}
+function speakText(text){
+  if(!text || !('speechSynthesis' in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=/[\u1780-\u17FF]/.test(text)?'km-KH':'en-US';
+    u.rate=1.02;
+    window.speechSynthesis.speak(u);
+  }catch(_){}
 }
 function toast(msg,type='ok'){
   const t=$('toast');t.textContent=msg;t.className=type;t.style.display='block';
@@ -706,6 +872,7 @@ function toast(msg,type='ok'){
 /* FIREBASE REALTIME SYNC */
 function getFb(){return (state.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');}
 function saveFbUrl(v){state.fbUrl=(v||'').trim().replace(/\/+$/,'')||DEFAULT_FB_URL;saveLocal();syncAllFromCloud(true);}
+function savePinCode(v){const p=String(v||'').trim();if(p.length>=4){state.pinCode=p;saveLocal();toast('✓ បានប្តូរលេខកូដ PIN ថ្មី');}}
 
 let pushTimer=null;
 function scheduleDataPush(){clearTimeout(pushTimer);pushTimer=setTimeout(()=>pushDataToCloud(),450);}
@@ -719,7 +886,7 @@ async function pushCatalogToCloud(notify=false){
       body:JSON.stringify({updatedAt:state.catalogUpdatedAt,catalog})
     });
     if(!res.ok)throw new Error('HTTP');
-    setSyncUI('Cloud Synced',false);
+    setSyncUI('Synced',false);
     if(notify)toast(`✓ ផ្ញើកូដមេ ${catalog.length.toLocaleString()} មុខទៅ Cloud រួចរាល់!`);
   }catch(_){setSyncUI('Offline',true);}
 }
@@ -731,7 +898,7 @@ async function pushDataToCloud(){
       method:'PUT',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({updatedAt:state.dataUpdatedAt,currentBatch,archivedBatches})
     });
-    setSyncUI('Cloud Synced',false);
+    setSyncUI('Synced',false);
   }catch(_){setSyncUI('Offline',true);}
 }
 
@@ -766,14 +933,23 @@ async function syncAllFromCloud(notify=false){
 
     if(chatRes.ok){
       const chObj=await chatRes.json();
+      const prevMaxTs=chatMessages.length?(chatMessages[chatMessages.length-1].ts||0):0;
       chatMessages=(chObj && typeof chObj==='object')
         ? Object.entries(chObj).map(([id,m])=>({id,...m})).sort((a,b)=>(a.ts||0)-(b.ts||0))
         : [];
+      const newLatest=chatMessages.length?chatMessages[chatMessages.length-1]:null;
+      if(newLatest && (newLatest.ts||0)>prevMaxTs && newLatest.role!==state.chatRole){
+        playChatDing();
+        if(state.voiceAutoRead && newLatest.text){
+          const who=newLatest.role==='stock'?'ខាងស្តុក':'បន្ទប់ឡាយ';
+          speakText(`${who}: ${newLatest.text}`);
+        }
+      }
       renderChat();
     }
 
     renderAll();
-    setSyncUI('Cloud Synced',false);
+    setSyncUI('Synced',false);
     if(notify)toast('✓ ទាញទិន្នន័យថ្មីពី Cloud រួចរាល់!');
   }catch(_){
     setSyncUI('Offline',true);
@@ -855,24 +1031,29 @@ function handleMasterFileUpload(ev){
   rd.readAsArrayBuffer(file);
 }
 
-/* TAB SWITCHING */
+/* TAB SWITCHING (SYNCED ACROSS MOBILE & MACBOOK SIDEBAR) */
 function switchTab(tab){
   state.activeTab=tab;saveLocal();
   ['live','stock','folder','chat'].forEach(t=>{
-    $('tab'+t.charAt(0).toUpperCase()+t.slice(1))?.classList.toggle('active',tab===t);
-    $('sec'+t.charAt(0).toUpperCase()+t.slice(1)).style.display=tab===t?'block':'none';
+    const cap=t.charAt(0).toUpperCase()+t.slice(1);
+    $('tab'+cap)?.classList.toggle('active',tab===t);
+    $('macTab'+cap)?.classList.toggle('active',tab===t);
+    if(t!=='chat' && $('sec'+cap))$('sec'+cap).style.display=tab===t?'block':'none';
   });
+  if(window.innerWidth<920 && $('secChat')){
+    $('secChat').style.display=tab==='chat'?'block':'none';
+  }
   if(tab==='live'){renderLiveView();setTimeout(()=>$('liveScanInput')?.focus(),50);}
   if(tab==='stock'){renderStockConfirmView();setTimeout(()=>$('stockConfirmInput')?.focus(),50);}
   if(tab==='folder'){renderFolderView();}
-  if(tab==='chat'){
+  if(tab==='chat' || window.innerWidth>=920){
     const latestTs=chatMessages.length?(chatMessages[chatMessages.length-1].ts||0):0;
     state.lastSeenChatTs=latestTs;saveLocal();renderChat();
-    setTimeout(()=>{const box=$('chatMsgsBox');if(box)box.scrollTop=box.scrollHeight;$('chatInput')?.focus();},50);
+    if(tab==='chat')setTimeout(()=>{const box=$('chatMsgsBox');if(box)box.scrollTop=box.scrollHeight;$('chatInput')?.focus();},50);
   }
 }
 
-/* TAB 1: LIVE DROP SCANNER (ONLY DROP IN) */
+/* TAB 1: LIVE DROP SCANNER + ITEM NOTE TAGS */
 function addLiveDropItem(p,v,delta){
   if(!currentBatch.date)currentBatch.date=todayIso();
   const items=currentBatch.items;
@@ -883,7 +1064,7 @@ function addLiveDropItem(p,v,delta){
     shortCode:p.shortCode,name:p.name||p.shortCode,
     color:(v.color&&v.color!=='-')?v.color:'',
     pCode:v.pCode||'',barcode:v.barcode||'',
-    qty:0,confirmedQty:0,t:Date.now()
+    note:'',qty:0,confirmedQty:0,t:Date.now()
   };
 
   cur.qty=Math.max(0,(cur.qty||0)+delta);
@@ -900,6 +1081,20 @@ function addLiveDropItem(p,v,delta){
   saveLocal();scheduleDataPush();renderAll();
 }
 
+function editItemNoteTag(eKey){
+  const it=currentBatch.items?.[eKey];if(!it)return;
+  const choices=['បន្ទាន់ (រៀបមុន)','ភ្ញៀវកក់រួច','ប្តូរពណ៌',''];
+  const curIdx=choices.indexOf(it.note||'');
+  if(curIdx>=0 && curIdx<choices.length-1){
+    it.note=choices[curIdx+1];
+  }else{
+    const custom=prompt(`សរសេរចំណាំសម្រាប់ ${it.shortCode} (ទុកទទេដើម្បីលុប):`,it.note||'');
+    if(custom===null)return;
+    it.note=custom.trim();
+  }
+  saveLocal();scheduleDataPush();renderAll();
+}
+
 function undoAction(){
   const u=undoStack.pop();
   if(!u)return toast('គ្មានអ្វីត្រូវ Undo ទេ','warn');
@@ -909,18 +1104,18 @@ function undoAction(){
   toast('Undo រួចរាល់');
 }
 
-function onLiveScanEnter(){
-  const inp=$('liveScanInput'), raw=(inp?.value||'').trim();
-  if(!raw)return;
-  inp.value='';$('liveDropDown')?.classList.remove('show');
-  const q=normCode(raw);
-
+function processScannedBarcode(raw,mode){
+  const q=normCode(raw);if(!q)return;
+  if(mode==='stock'){
+    $('stockConfirmInput').value=q;
+    onStockConfirmScan();
+    return;
+  }
   let hit=codeIndex.get(q);
   if(!hit){
     const p=catalog.find(x=>normCode(x.shortCode)===q);
     if(p)hit={p,v:p.variants[0]||{pCode:'',barcode:'',color:'-'}};
   }
-
   if(hit){
     addLiveDropItem(hit.p,hit.v,1);beep(true);
     toast(`✓ ទម្លាក់ ${hit.p.shortCode}${hit.v.color&&hit.v.color!=='-'?' ('+hit.v.color+')':''}`);
@@ -928,6 +1123,13 @@ function onLiveScanEnter(){
     addLiveDropItem({shortCode:q,name:q},{pCode:'',barcode:'',color:'-'},1);beep(true);
     toast(`✓ ទម្លាក់ ${q}`);
   }
+}
+
+function onLiveScanEnter(){
+  const inp=$('liveScanInput'), raw=(inp?.value||'').trim();
+  if(!raw)return;
+  inp.value='';$('liveDropDown')?.classList.remove('show');
+  processScannedBarcode(raw,'live');
 }
 
 function onLiveSearchTyping(){
@@ -964,6 +1166,40 @@ function pickLiveVariant(sc,idx){
   addLiveDropItem(p,v,1);beep(true);
 }
 
+/* BUILT-IN PHONE CAMERA BARCODE SCANNER (iOS / ANDROID) */
+let camStream=null, camTimer=null, camTargetMode='live';
+async function openCameraScanner(mode){
+  camTargetMode=mode;
+  openM('cameraModal');
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const vid=$('camVideo');vid.srcObject=camStream;
+    if('BarcodeDetector' in window){
+      const detector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','qr_code','upc_a']});
+      camTimer=setInterval(async()=>{
+        if(!camStream || vid.readyState<2)return;
+        try{
+          const codes=await detector.detect(vid);
+          if(codes && codes.length && codes[0].rawValue){
+            const val=codes[0].rawValue;
+            closeCameraScanner();
+            processScannedBarcode(val,camTargetMode);
+          }
+        }catch(_){}
+      },450);
+    }else{
+      $('camStatusText').textContent='ឧបករណ៍នេះមិនគាំទ្រ Auto-Barcode ក្នុង Browser ទេ — សូមប្រើម៉ាស៊ីនស្កែន ឬវាយកូដផ្ទាល់';
+    }
+  }catch(_){
+    $('camStatusText').textContent='មិនអាចបើកកាមេរ៉ាបានទេ (សូមអនុញ្ញាត Camera Permission)';
+  }
+}
+function closeCameraScanner(){
+  clearInterval(camTimer);camTimer=null;
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+  closeM('cameraModal');
+}
+
 /* TAB 2: WAREHOUSE CONFIRM & ARCHIVE/RESTART NEW DAY */
 function onStockConfirmScan(){
   const inp=$('stockConfirmInput'), raw=(inp?.value||'').trim();
@@ -971,7 +1207,6 @@ function onStockConfirmScan(){
   inp.value='';
   const q=normCode(raw);
 
-  // Find matching item in currentBatch
   const entries=Object.entries(currentBatch.items||{});
   let found=entries.find(([,it])=>normCode(it.barcode||'')===q || normCode(it.pCode||'')===q);
   if(!found)found=entries.find(([,it])=>normCode(it.shortCode)===q);
@@ -992,13 +1227,9 @@ function onStockConfirmScan(){
   toast(`✓ Confirm ${it.shortCode} (${it.confirmedQty}/${it.qty})`);
 }
 
-function confirmItemStep(eKey,mode){
+function confirmItemStep(eKey){
   const it=currentBatch.items?.[eKey];if(!it)return;
-  if(mode==='all'){
-    it.confirmedQty=(it.confirmedQty||0)>=(it.qty||0)?0:(it.qty||0);
-  }else{
-    it.confirmedQty=Math.min(it.qty||0,(it.confirmedQty||0)+1);
-  }
+  it.confirmedQty=(it.confirmedQty||0)>=(it.qty||0)?0:(it.qty||0);
   saveLocal();scheduleDataPush();renderAll();beep(true);
 }
 
@@ -1020,7 +1251,7 @@ function archiveAndRestartDay(){
   toast('✓ រក្សាទុកចូល Folder រួចរាល់ & ចាប់ផ្តើមថ្ងៃថ្មី!');
 }
 
-/* TAB 3: ARCHIVED HISTORY FOLDER (VIEW / EDIT / DELETE ONE / DELETE ALL) */
+/* TAB 3: ARCHIVED HISTORY FOLDER WITH PIN PROTECTION */
 function renderFolderView(){
   const q=normCode($('folderSearchInput')?.value||'').toLowerCase();
   const box=$('archivedFolderList');if(!box)return;
@@ -1076,9 +1307,7 @@ function openEditArchive(id){
 function renderEditArchiveBody(){
   const b=archivedBatches.find(x=>x.id===editingArchiveId);if(!b)return;
   const entries=Object.entries(b.items||{});
-  if(!entries.length){
-    closeM('editArchiveModal');deleteArchivedBatch(editingArchiveId,true);return;
-  }
+  if(!entries.length){closeM('editArchiveModal');deleteArchivedBatch(editingArchiveId,true);return;}
   $('editArcBody').innerHTML=entries.map(([eKey,it])=>`
     <div class="item-row">
       <div style="min-width:0;flex:1">
@@ -1119,9 +1348,13 @@ function deleteArchivedBatch(id,silent=false){
 
 function deleteAllArchivedFolders(){
   if(!archivedBatches.length)return;
-  if(!confirm(`តើបងចង់លុបកញ្ចប់ចាស់ៗទាំងអស់ (${archivedBatches.length} កញ្ចប់) ក្នុង Folder ម្តងទាំងអស់មែនទេ?`))return;
+  const entered=prompt(`សូមបញ្ចូលលេខកូដ PIN ដើម្បីលុប Folder ចាស់ៗទាំង ${archivedBatches.length} កញ្ចប់៖`);
+  if(entered===null)return;
+  if(entered.trim()!==state.pinCode){
+    beep(false);return toast('លេខកូដ PIN មិនត្រឹមត្រូវទេ!','err');
+  }
   archivedBatches=[];
-  saveLocal();scheduleDataPush();renderAll();
+  saveLocal();scheduleDataPush();renderAll();beep(true);
   toast('✓ បានលុប Folder ចាស់ៗទាំងអស់រួចរាល់');
 }
 
@@ -1139,9 +1372,9 @@ function updateBadges(){
   const totCfm=entries.reduce((s,x)=>s+(x.confirmedQty||0),0);
   const rem=Math.max(0,totDrop-totCfm);
 
-  if($('badgeLiveQty'))$('badgeLiveQty').textContent=String(totDrop);
-  if($('badgeStockPending'))$('badgeStockPending').textContent=String(rem);
-  if($('badgeFolderCnt'))$('badgeFolderCnt').textContent=String(archivedBatches.length);
+  ['badgeLiveQty','macBadgeLive'].forEach(id=>{if($(id))$(id).textContent=String(totDrop);});
+  ['badgeStockPending','macBadgeStock'].forEach(id=>{if($(id))$(id).textContent=String(rem);});
+  ['badgeFolderCnt','macBadgeFolder'].forEach(id=>{if($(id))$(id).textContent=String(archivedBatches.length);});
 
   const unread=chatMessages.filter(m=>(m.ts||0)>(state.lastSeenChatTs||0)).length;
   const cb=$('badgeChatUnread');
@@ -1166,6 +1399,9 @@ function renderLiveView(){
         <div class="icode">${esc(it.shortCode)}</div>
         ${it.color?`<div class="ivar">ពណ៌/Size: ${esc(it.color)}</div>`:''}
         <div class="imeta">${esc(it.name)}</div>
+        <button type="button" class="note-tag ${it.note?'':'empty'}" onclick="editItemNoteTag('${esc(eKey)}')">
+          ${it.note?`★ ${esc(it.note)}`:'+ ដាក់ចំណាំ'}
+        </button>
       </div>
       <div class="vr">
         <div class="qc">
@@ -1203,12 +1439,16 @@ function renderStockConfirmView(){
   tbody.innerHTML=entries.map(([eKey,it])=>{
     const done=(it.confirmedQty||0)>=(it.qty||0);
     return `<tr class="${done?'row-done':''}">
-      <td><strong style="color:var(--br);font-size:14px">${esc(it.shortCode)}</strong><div style="font-size:11px;color:var(--mut)">${esc(it.name)}</div></td>
+      <td>
+        <strong style="color:var(--br);font-size:14px">${esc(it.shortCode)}</strong>
+        ${it.note?`<span class="note-tag" style="margin-left:4px">${esc(it.note)}</span>`:''}
+        <div style="font-size:11px;color:var(--mut)">${esc(it.name)}</div>
+      </td>
       <td style="font-weight:700">${esc(it.color||'—')}</td>
       <td class="num-col">${it.qty}</td>
       <td class="num-col" style="color:${done?'var(--g)':'var(--org)'}">${it.confirmedQty||0}/${it.qty}</td>
       <td style="text-align:right">
-        <button type="button" class="cfm-btn ${done?'done':'pending'}" onclick="confirmItemStep('${esc(eKey)}','all')">
+        <button type="button" class="cfm-btn ${done?'done':'pending'}" onclick="confirmItemStep('${esc(eKey)}')">
           ${done?'✓ គ្រប់ហើយ':'Confirm គ្រប់'}
         </button>
       </td>
@@ -1232,11 +1472,9 @@ async function exportBrandedReportImage(batchObj,subtitle){
   const c=document.createElement('canvas');c.width=W*2;c.height=H*2;
   const ctx=c.getContext('2d');ctx.scale(2,2);
 
-  // Background
   ctx.fillStyle='#FFFDFB';ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='#DECBB6';ctx.lineWidth=3;ctx.strokeRect(16,16,W-32,H-32);
 
-  // Header Cream Box + VH Shop Logo
   ctx.fillStyle='#F8EFE4';ctx.fillRect(28,28,W-56,120);
   const logoImg=new Image();logoImg.src=vhLogoPngUrl;
   await new Promise(r=>{logoImg.onload=r;logoImg.onerror=r;});
@@ -1251,7 +1489,6 @@ async function exportBrandedReportImage(batchObj,subtitle){
   ctx.fillText('ថ្ងៃទី: '+fmtShortDate(batchObj.date||todayIso()),W-48,88);
   ctx.textAlign='left';
 
-  // Table Headers
   let y=182;
   ctx.fillStyle='#EFE2D1';ctx.fillRect(28,y-26,W-56,38);
   ctx.fillStyle='#3B2314';ctx.font='800 16px "Kantumruy Pro", sans-serif';
@@ -1265,7 +1502,7 @@ async function exportBrandedReportImage(batchObj,subtitle){
     tot+=(it.qty||0);
     if(idx%2===1){ctx.fillStyle='#FAF5EF';ctx.fillRect(28,y-22,W-56,rowH);}
     ctx.fillStyle='#3B2314';ctx.font='800 19px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(it.shortCode,44,y+4);
+    ctx.fillText(it.shortCode + (it.note?` [${it.note}]`:''),44,y+4);
     ctx.fillStyle='#78685C';ctx.font='600 14px "Kantumruy Pro", sans-serif';
     ctx.fillText(String(it.name||'').slice(0,28),44,y+25);
 
@@ -1277,7 +1514,6 @@ async function exportBrandedReportImage(batchObj,subtitle){
     y+=rowH;
   });
 
-  // Footer Total
   ctx.strokeStyle='#3B2314';ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(28,y+6);ctx.lineTo(W-28,y+6);ctx.stroke();
   ctx.fillStyle='#3B2314';ctx.font='800 22px "Kantumruy Pro", sans-serif';
@@ -1298,10 +1534,7 @@ async function exportBrandedReportImage(batchObj,subtitle){
 async function shareAppOrReport(){
   const url=window.location.href;
   if(navigator.share){
-    try{
-      await navigator.share({title:'VH Shop - បន្ទប់ឡាយ & ស្តុក',text:'ប្រព័ន្ធស្កែនទម្លាក់ទំនិញ VH Shop',url});
-      return;
-    }catch(_){}
+    try{await navigator.share({title:'VH Shop - បន្ទប់ឡាយ & ស្តុក',text:'ប្រព័ន្ធស្កែនទម្លាក់ទំនិញ VH Shop',url});return;}catch(_){}
   }
   if(navigator.clipboard)await navigator.clipboard.writeText(url);
   toast('✓ បាន Copy Link VH Shop រួចរាល់');
@@ -1311,10 +1544,10 @@ function copyTelegramReport(){
   const entries=Object.values(currentBatch.items||{});
   if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Copy ទេ','warn');
   let tot=0;
-  let out=`🟤 VH Shop • បញ្ជីទម្លាក់ពីឡាយ\n📅 ថ្ងៃទី: ${fmtShortDate(currentBatch.date||todayIso())}\n====================\n`;
+  let out=`VH Shop • បញ្ជីទម្លាក់ពីឡាយ\nថ្ងៃទី: ${fmtShortDate(currentBatch.date||todayIso())}\n====================\n`;
   entries.forEach((it,i)=>{
     tot+=(it.qty||0);
-    out+=`${i+1}. ${it.shortCode}${it.color?' ('+it.color+')':''} — ${it.name} ➔ = ${it.qty}\n`;
+    out+=`${i+1}. ${it.shortCode}${it.color?' ('+it.color+')':''}${it.note?' ['+it.note+']':''} — ${it.name} ➔ = ${it.qty}\n`;
   });
   out+=`====================\nសរុបរួម: = ${tot}`;
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(out).then(()=>toast('✓ Copy សម្រាប់ Telegram រួចរាល់'));
@@ -1323,37 +1556,71 @@ function copyTelegramReport(){
 function exportBatchExcel(batchObj,prefix){
   const entries=Object.values(batchObj?.items||{});
   if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Export ទេ','warn');
-  const rows=[['Shop','Date','Short Code','Product Name','Color/Size','Barcode','Dropped Qty','Confirmed Qty']];
-  entries.forEach(it=>rows.push(['VH Shop',batchObj.date||todayIso(),it.shortCode,it.name,it.color||'-',it.barcode||'',it.qty||0,it.confirmedQty||0]));
+  const rows=[['Shop','Date','Short Code','Product Name','Color/Size','Note','Barcode','Dropped Qty','Confirmed Qty']];
+  entries.forEach(it=>rows.push(['VH Shop',batchObj.date||todayIso(),it.shortCode,it.name,it.color||'-',it.note||'',it.barcode||'',it.qty||0,it.confirmedQty||0]));
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'VH_Shop');
   XLSX.writeFile(wb,`${prefix}_${batchObj.date||todayIso()}.xlsx`);
 }
 
-/* TAB 4: TEAM CHAT */
+/* =========================================================================
+   TAB 4: VOICE SOUND, PHOTO, QUICK REPLY, COPY & DELETE TEAM CHAT
+   ========================================================================= */
 function setChatRole(r){
   state.chatRole=r==='stock'?'stock':'live';saveLocal();
   $('roleLiveBtn')?.classList.toggle('active',state.chatRole==='live');
   $('roleStockBtn')?.classList.toggle('active',state.chatRole==='stock');
 }
 
-function renderChat(){
-  setChatRole(state.chatRole);
-  const box=$('chatMsgsBox');if(!box)return;
-  box.innerHTML=chatMessages.length?chatMessages.map(m=>{
-    const isStock=m.role==='stock';
-    return `<div class="msg-bubble ${isStock?'stock':'live'}">
-      <div class="msg-sender"><span>${isStock?'ខាងស្តុក':'បន្ទប់ឡាយ'}</span><span>${fmtTime(m.ts)}</span></div>
-      <div>${esc(m.text)}</div>
-    </div>`;
-  }).join(''):`<div style="text-align:center;color:var(--mut);font-size:12.5px;font-weight:600;margin:auto 0">សួរឆ្លើយឆ្លងរវាង បន្ទប់ឡាយ និង ខាងស្តុក នៅទីនេះ!</div>`;
-  box.scrollTop=box.scrollHeight;
+function toggleVoiceAutoRead(){
+  state.voiceAutoRead=!state.voiceAutoRead;saveLocal();
+  const btn=$('voiceAutoToggleBtn'), lbl=$('voiceAutoLabel');
+  if(btn)btn.classList.toggle('active',state.voiceAutoRead);
+  if(lbl)lbl.textContent=state.voiceAutoRead?'Voice: បើក':'Voice: បិទ';
+  if(state.voiceAutoRead)speakText('បើកសំឡេងឆាតរួចរាល់');
+}
 
-  const codes=[...new Set(Object.values(currentBatch.items||{}).map(x=>x.shortCode))].slice(0,12);
-  if($('chatQuickCodes')){
-    $('chatQuickCodes').innerHTML=codes.map(c=>`<button type="button" class="qcode-chip" onclick="insertCodeToChat('${esc(c)}')">+ ${esc(c)}</button>`).join('');
-  }
-  updateBadges();
+function startVoiceDictation(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return toast('Browser នេះមិនគាំទ្រការនិយាយ Voice-to-Text ទេ','warn');
+  const rec=new SR();
+  rec.lang='km-KH';
+  rec.interimResults=false;
+  const btn=$('micVoiceBtn');
+  btn?.classList.add('recording');
+  toast('កំពុងស្តាប់សំឡេង… សូមនិយាយ');
+  rec.onresult=e=>{
+    const transcript=e.results[0][0].transcript;
+    const inp=$('chatInput');
+    if(inp)inp.value=(inp.value?inp.value+' ':'')+transcript;
+  };
+  rec.onerror=()=>toast('ស្តាប់សំឡេងមិនច្បាស់ សូមសាកម្តងទៀត','warn');
+  rec.onend=()=>btn?.classList.remove('recording');
+  rec.start();
+}
+
+function handleChatImageUpload(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=async()=>{
+      const c=document.createElement('canvas');
+      const maxW=480, scale=Math.min(1,maxW/img.width);
+      c.width=img.width*scale;c.height=img.height*scale;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const dataUrl=c.toDataURL('image/jpeg',0.65);
+      await postChatPayload('រូបភាពទំនិញ',dataUrl);
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+  ev.target.value='';
+}
+
+function sendQuickReply(txt){
+  $('chatInput').value=txt;
+  sendChatMessage();
 }
 
 function insertCodeToChat(c){const inp=$('chatInput');if(!inp)return;inp.value=(inp.value?inp.value+' ':'')+`កូដ ${c} `;inp.focus();}
@@ -1362,10 +1629,33 @@ async function sendChatMessage(){
   const inp=$('chatInput'), text=(inp?.value||'').trim();
   if(!text)return;
   inp.value='';
-  const msg={role:state.chatRole,text,ts:Date.now()};
+  await postChatPayload(text,'');
+}
+
+async function postChatPayload(text,imgData){
+  const msg={role:state.chatRole,text,img:imgData||'',ts:Date.now()};
   chatMessages.push({id:'local_'+msg.ts,...msg});
   state.lastSeenChatTs=msg.ts;saveLocal();renderChat();
-  try{await fetch(`${getFb()}/${NODE_ROOT}/chatMessages.json`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(msg)});}catch(_){}
+  try{
+    await fetch(`${getFb()}/${NODE_ROOT}/chatMessages.json`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(msg)
+    });
+  }catch(_){}
+}
+
+function copySingleChatMsg(idx){
+  const m=chatMessages[idx];if(!m)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(m.text||'').then(()=>toast('✓ បាន Copy សារឆាត'));
+}
+
+async function deleteSingleChatMsg(id){
+  chatMessages=chatMessages.filter(m=>m.id!==id);
+  renderChat();
+  if(id && !String(id).startsWith('local_')){
+    try{await fetch(`${getFb()}/${NODE_ROOT}/chatMessages/${id}.json`,{method:'DELETE'});}catch(_){}
+  }
+  toast('បានលុបសារ');
 }
 
 async function clearOldChatMessages(){
@@ -1374,8 +1664,43 @@ async function clearOldChatMessages(){
   try{await fetch(`${getFb()}/${NODE_ROOT}/chatMessages.json`,{method:'DELETE'});toast('បានលុបសារឆាតទាំងអស់');}catch(_){}
 }
 
+function renderChat(){
+  setChatRole(state.chatRole);
+  if($('voiceAutoToggleBtn'))$('voiceAutoToggleBtn').classList.toggle('active',!!state.voiceAutoRead);
+  if($('voiceAutoLabel'))$('voiceAutoLabel').textContent=state.voiceAutoRead?'Voice: បើក':'Voice: បិទ';
+
+  const box=$('chatMsgsBox');if(!box)return;
+  box.innerHTML=chatMessages.length?chatMessages.map((m,idx)=>{
+    const isStock=m.role==='stock';
+    return `<div class="msg-bubble ${isStock?'stock':'live'}">
+      <div class="msg-sender"><span>${isStock?'ខាងស្តុក':'បន្ទប់ឡាយ'}</span><span>${fmtTime(m.ts)}</span></div>
+      <div>${esc(m.text)}</div>
+      ${m.img?`<img class="msg-img" src="${m.img}" alt="photo">`:''}
+      <div class="msg-actions">
+        <button type="button" class="mact" onclick="speakText('${esc(m.text)}')">ស្តាប់ Voice</button>
+        <button type="button" class="mact" onclick="copySingleChatMsg(${idx})">Copy</button>
+        <button type="button" class="mact" onclick="deleteSingleChatMsg('${esc(m.id)}')">លុប</button>
+      </div>
+    </div>`;
+  }).join(''):`<div style="text-align:center;color:var(--mut);font-size:12.5px;font-weight:600;margin:auto 0">សួរឆ្លើយឆ្លងរវាង បន្ទប់ឡាយ និង ខាងស្តុក (គាំទ្រ Voice & រូបភាព)</div>`;
+  box.scrollTop=box.scrollHeight;
+
+  const codes=[...new Set(Object.values(currentBatch.items||{}).map(x=>x.shortCode))].slice(0,10);
+  if($('chatQuickCodes')){
+    $('chatQuickCodes').innerHTML=codes.map(c=>`<button type="button" class="qchip code" onclick="insertCodeToChat('${esc(c)}')">+ ${esc(c)}</button>`).join('');
+  }
+  updateBadges();
+}
+
 /* MODALS & LISTENERS */
-function openM(id){if(id==='settingsModal'){if($('fbUrlInput'))$('fbUrlInput').value=getFb();updateCatalogStatusUI();}$(id)?.classList.add('open');}
+function openM(id){
+  if(id==='settingsModal'){
+    if($('fbUrlInput'))$('fbUrlInput').value=getFb();
+    if($('pinCodeInput'))$('pinCodeInput').value=state.pinCode||'1111';
+    updateCatalogStatusUI();
+  }
+  $(id)?.classList.add('open');
+}
 function closeM(id){$(id)?.classList.remove('open');}
 
 $('liveScanInput')?.addEventListener('input',onLiveSearchTyping);
@@ -1383,13 +1708,16 @@ $('liveScanInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.prevent
 $('stockConfirmInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onStockConfirmScan();}});
 $('chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendChatMessage();}});
 document.addEventListener('click',e=>{if(!e.target.closest('.sw'))$('liveDropDown')?.classList.remove('show');});
+window.addEventListener('resize',()=>switchTab(state.activeTab));
 
 (function init(){
   buildVhShopLogoAsset();
+  if($('deviceDetectTag'))$('deviceDetectTag').textContent=detectPlatformLabel();
   loadLocal();
   renderAll();
+  renderChat();
   syncAllFromCloud(false);
-  setInterval(()=>{if(!document.hidden)syncAllFromCloud(false);},6000);
+  setInterval(()=>{if(!document.hidden)syncAllFromCloud(false);},5000);
 })();
 </script>
 </body>
