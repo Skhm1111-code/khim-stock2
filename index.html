@@ -13,8 +13,9 @@
 <link id="faviconLink" rel="icon" type="image/png">
 <link id="appleIconLink" rel="apple-touch-icon">
 <meta id="ogImageMeta" property="og:image">
-<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 :root{
   --bg:#f4efe9;
@@ -38,16 +39,15 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Kantumruy Pro','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{
   width:100%;min-height:100vh;
-  background:radial-gradient(circle at 12% 8%, rgba(var(--br-rgb),0.09) 0%, transparent 45%),
-             radial-gradient(circle at 88% 88%, rgba(180,130,90,0.10) 0%, transparent 50%),
-             var(--bg);
+  background:var(--bg);
   color:var(--tx);overflow-x:hidden;
+  scroll-behavior:smooth;
 }
 button,input,select,textarea,label{touch-action:manipulation}
 .ico{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex-shrink:0}
 
 /* =========================================================================
-   ADAPTIVE SHELL: MOBILE STANDARD (iOS/Android) vs MACBOOK DESKTOP (>=920px)
+   SMOOTH GPU-ACCELERATED SHELL (MOBILE STANDARD vs MACBOOK DESKTOP)
    ========================================================================= */
 .app-shell{width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center}
 .mac-sidebar{display:none}
@@ -64,7 +64,7 @@ button,input,select,textarea,label{touch-action:manipulation}
   .mobile-only-hdr,.mobile-nav-wrap{display:none !important}
   .mac-sidebar{
     display:flex;flex-direction:column;width:248px;flex-shrink:0;
-    background:rgba(248,239,228,.92);border-right:1.5px solid #e2d4c3;padding:18px 14px;
+    background:#f8efe4;border-right:1.5px solid #e2d4c3;padding:18px 14px;
   }
   .mac-lights{display:flex;gap:7px;margin-bottom:18px;padding-left:4px}
   .mac-dot{width:12px;height:12px;border-radius:50%}
@@ -81,7 +81,6 @@ button,input,select,textarea,label{touch-action:manipulation}
   .mac-pill{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e6dcd0;color:var(--br)}
   .mac-nav-btn.active .mac-pill{background:rgba(255,255,255,.22);color:#fef08a}
 
-  /* MacBook Split Workspace: Left = Active Tab, Right = Live Team Chat Always Accessible */
   .workspace-grid{
     max-width:none;flex:1;display:grid;grid-template-columns:1.35fr 0.95fr;gap:0;overflow:hidden;
   }
@@ -93,186 +92,208 @@ button,input,select,textarea,label{touch-action:manipulation}
   #secChat .chat-shell{height:100%;max-height:none}
 }
 
-/* MOBILE HEADER */
+/* FAST SOLID HEADER (NO HEAVY BLUR LAG ON ANDROID) */
 .hdr{
-  width:100%;max-width:560px;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  border-bottom:1px solid rgba(230,220,208,.9);
-  box-shadow:0 4px 16px rgba(59,35,20,.05);position:sticky;top:0;z-index:60;
+  width:100%;max-width:560px;background:#ffffff;
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border-bottom:1.5px solid #e6dcd0;
+  position:sticky;top:0;z-index:60;transform:translateZ(0);
 }
-.brand{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px}
 .vh-badge-logo{
-  width:42px;height:42px;border-radius:13px;background:var(--cream);
-  border:1.5px solid #decbb6;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 3px 10px rgba(59,35,20,.10);overflow:hidden;flex-shrink:0;
+  width:40px;height:40px;border-radius:12px;background:var(--cream);
+  border:1.5px solid #decbb6;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;
 }
-.btitle{font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;font-size:18px;font-weight:800;color:var(--br);line-height:1.1}
-.bsub{display:flex;align-items:center;gap:6px;margin-top:2px}
+.btitle{font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;font-size:17px;font-weight:800;color:var(--br);line-height:1.1}
+.bsub{display:flex;align-items:center;gap:5px;margin-top:2px;flex-wrap:wrap}
 .device-tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--cream2);color:var(--br)}
-.sync-pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--gs);color:var(--g);display:inline-flex;align-items:center;gap:4px}
+.hw-pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--gs);color:var(--g);display:inline-flex;align-items:center;gap:3px}
+.sync-pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--blues);color:var(--blue);display:inline-flex;align-items:center;gap:4px}
 .sync-pill.warn{background:var(--orgs);color:#b45309}
 .sync-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
-.hdr-actions{display:flex;align-items:center;gap:7px}
+.hdr-actions{display:flex;align-items:center;gap:6px}
 .icon-btn{
-  width:39px;height:39px;border-radius:12px;border:1.5px solid #e6dcd0;
-  background:linear-gradient(145deg,#ffffff,var(--cream));color:var(--br);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 4px 10px rgba(59,35,20,.07);position:relative;
+  width:38px;height:38px;border-radius:11px;border:1.5px solid #e6dcd0;
+  background:var(--cream);color:var(--br);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;
 }
 .icon-btn:active{transform:scale(.94)}
 .icon-btn .dot-alert{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;display:none}
 .icon-btn.need-file .dot-alert{display:block}
 
 /* MOBILE 4 TABS */
-.nav-wrap{width:100%;max-width:560px;padding:10px 12px 0;position:sticky;top:63px;z-index:50}
+.nav-wrap{width:100%;max-width:560px;padding:8px 12px 0;position:sticky;top:59px;z-index:50;background:var(--bg);transform:translateZ(0)}
 .nav-bar{
   display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  background:rgba(255,255,255,.88);backdrop-filter:blur(16px);
-  padding:5px;border-radius:18px;border:1.5px solid rgba(230,220,208,.95);
-  box-shadow:0 6px 18px rgba(59,35,20,.06);
+  background:#ffffff;padding:4px;border-radius:16px;border:1.5px solid #e6dcd0;
+  box-shadow:0 4px 12px rgba(59,35,20,.05);
 }
 .nav-tab{
-  border:none;background:transparent;border-radius:13px;padding:8px 4px;
+  border:none;background:transparent;border-radius:12px;padding:7px 4px;
   font-size:11.5px;font-weight:800;color:var(--mut);cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;
+  transition:background .12s ease,color .12s ease;
 }
-.nav-tab.active{background:linear-gradient(180deg,var(--br2),var(--br));color:var(--cream);box-shadow:0 4px 12px rgba(59,35,20,.26)}
+.nav-tab.active{background:var(--br);color:var(--cream)}
 .nav-pill-cnt{
-  position:absolute;top:4px;right:6px;
+  position:absolute;top:3px;right:5px;
   font-family:'Plus Jakarta Sans',sans-serif;font-size:9.5px;font-weight:800;
   padding:1px 5px;border-radius:999px;background:var(--cream2);color:var(--br);
 }
 .nav-tab.active .nav-pill-cnt{background:rgba(255,255,255,.22);color:#fef08a}
 .nav-pill-cnt.unread{background:#ef4444 !important;color:#ffffff !important}
 
-main{width:100%;padding:10px 14px 48px}
+main{width:100%;padding:10px 12px 48px}
 
 /* EMPTY CATALOG BANNER */
 .empty-cat-banner{
-  display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);
-  border:1.5px solid #f59e0b;border-radius:16px;padding:11px 14px;margin-bottom:10px;
-  align-items:center;justify-content:space-between;gap:10px;
+  display:none;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:14px;
+  padding:10px 12px;margin-bottom:10px;align-items:center;justify-content:space-between;gap:8px;
 }
 .empty-cat-banner.show{display:flex}
 
-/* SCANNER BAR + PHONE CAMERA BUTTON */
+/* GROUP FILTER BAR (គ្រឿងសម្លៀកបំពាក់ vs គ្រឿងសារី) */
+.group-bar{
+  display:none;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px;
+  background:#ffffff;padding:4px;border-radius:13px;border:1.5px solid #decbb6;
+}
+.group-bar.show{display:grid}
+.grp-btn{
+  border:none;background:transparent;border-radius:9px;padding:7px 4px;
+  font-size:11.5px;font-weight:800;color:var(--mut);cursor:pointer;
+}
+.grp-btn.active{background:var(--cream2);color:var(--br)}
+
+/* SEARCH & SCANNER BAR (NO AUTO KEYBOARD POPUP!) */
 .sw{position:relative;margin-bottom:10px}
 .glass-search{
-  display:flex;align-items:center;height:54px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(248,239,228,.88));
-  border:2px solid #decbb6;
-  box-shadow:0 8px 22px rgba(59,35,20,.10),inset 0 2px 3px #fff;
-  padding:0 8px 0 18px;gap:6px;
+  display:flex;align-items:center;height:50px;border-radius:999px;
+  background:#ffffff;border:2px solid #decbb6;
+  box-shadow:0 4px 14px rgba(59,35,20,.07);
+  padding:0 6px 0 16px;gap:6px;
 }
 .glass-search:focus-within{border-color:var(--br)}
-.glass-search input{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:15px;font-weight:800;color:var(--tx);outline:none}
-.glass-search input::placeholder{color:#8c7a6b;font-weight:600;font-size:13px}
+.glass-search input{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:14.5px;font-weight:800;color:var(--tx);outline:none}
+.glass-search input::placeholder{color:#8c7a6b;font-weight:600;font-size:12.5px}
 .cam-scan-btn{
   width:38px;height:38px;border-radius:999px;border:1.5px solid #decbb6;
   background:var(--cream);color:var(--br);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
 }
 .glass-btn{
-  width:40px;height:40px;border-radius:999px;border:none;
+  width:38px;height:38px;border-radius:999px;border:none;
   background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
 }
 
+/* MULTI-COLOR VARIANT DROPDOWN (STAYS OPEN UNTIL USER CLICKS DONE OR CHANGES CODE) */
 .drop{
-  position:absolute;top:60px;left:0;right:0;background:rgba(255,255,255,.99);
-  border:1.5px solid #decbb6;border-radius:18px;
-  box-shadow:0 16px 36px rgba(59,35,20,.18);z-index:80;max-height:300px;overflow-y:auto;display:none;
+  position:absolute;top:56px;left:0;right:0;background:#ffffff;
+  border:2px solid var(--br);border-radius:18px;
+  box-shadow:0 16px 36px rgba(59,35,20,.22);z-index:85;max-height:340px;overflow-y:auto;display:none;
 }
 .drop.show{display:block}
-.it{padding:11px 14px;border-bottom:1px solid #f3ece4;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px}
-.it:hover{background:var(--cream)}
+.drop-sticky-hdr{
+  position:sticky;top:0;background:var(--cream);padding:8px 12px;border-bottom:1.5px solid #decbb6;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:5;
+}
+.drop-done-btn{
+  border:none;background:var(--br);color:var(--cream);font-size:11.5px;font-weight:800;
+  padding:5px 12px;border-radius:999px;cursor:pointer;
+}
+.it{padding:10px 14px;border-bottom:1px solid #f3ece4;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px}
+.it:active{background:var(--cream2)}
+.it.picked{background:#f0fdf4}
+
+/* LIVE CHECK STATUS BANNER (FOR LIVE HOST TO VERIFY IF DROPPED) */
+.live-verify-box{
+  display:none;background:#eff6ff;border:1.5px solid #3b82f6;border-radius:14px;
+  padding:10px 12px;margin-bottom:10px;
+}
+.live-verify-box.show{display:block}
 
 /* NOTEBOOK / RECEIPT CARD VIEW */
-.card{background:#fffdfb;border:1.8px solid #decbb6;border-radius:24px;padding:18px 16px;box-shadow:0 10px 28px rgba(59,35,20,.06)}
-.ch{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1.5px dashed #e6dcd0;gap:8px}
-.ctitle{font-size:18px;font-weight:800;color:var(--br)}
-.csub{font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px}
-.cdate{font-size:12px;font-weight:800;color:var(--br);background:var(--cream);border:1px solid #decbb6;padding:5px 10px;border-radius:10px;white-space:nowrap}
+.card{background:#fffdfb;border:1.8px solid #decbb6;border-radius:20px;padding:15px 14px;box-shadow:0 6px 20px rgba(59,35,20,.05)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1.5px dashed #e6dcd0;gap:8px}
+.ctitle{font-size:17px;font-weight:800;color:var(--br)}
+.csub{font-size:11px;font-weight:600;color:var(--mut);margin-top:2px}
+.cdate{font-size:11.5px;font-weight:800;color:var(--br);background:var(--cream);border:1px solid #decbb6;padding:4px 9px;border-radius:9px;white-space:nowrap}
 
-.item-row{display:flex;justify-content:space-between;align-items:center;padding:12px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:12px}
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:10px}
 .item-row:last-child{border-bottom:none}
 .item-row.hl{background:var(--cream)}
-.icode{font-size:18px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ivar{font-size:13px;font-weight:700;color:var(--tx);margin-top:2px}
-.imeta{font-size:11.5px;color:var(--mut);margin-top:2px}
+.icode{font-size:17px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.grp-badge{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--cream2);color:var(--br)}
+.grp-badge.acc{background:#e0f2fe;color:#0369a1}
+.ivar{font-size:12.5px;font-weight:700;color:var(--tx);margin-top:2px}
+.imeta{font-size:11px;color:var(--mut);margin-top:1px}
 .note-tag{
   display:inline-flex;align-items:center;gap:4px;margin-top:4px;
-  font-size:11px;font-weight:800;padding:2px 8px;border-radius:7px;
+  font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;
   background:#fef3c7;color:#92400e;border:1px solid #fcd34d;cursor:pointer;
 }
 .note-tag.empty{background:#f3ece4;color:var(--mut);border-color:#e6dcd0}
 
 .vr{display:flex;align-items:center;gap:6px}
-.qc{display:flex;align-items:center;gap:3px;background:var(--cream);padding:3px;border-radius:11px;border:1px solid #decbb6}
-.qb{width:31px;height:31px;border:none;border-radius:8px;background:#ffffff;color:var(--br);font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 1px 0 #d6c5b3}
+.qc{display:flex;align-items:center;gap:2px;background:var(--cream);padding:3px;border-radius:10px;border:1px solid #decbb6}
+.qb{width:30px;height:30px;border:none;border-radius:7px;background:#ffffff;color:var(--br);font-size:16px;font-weight:800;cursor:pointer}
 .qb.p{background:var(--br);color:var(--cream)}
-.qi{width:38px;border:none;background:transparent;text-align:center;font-size:17px;font-weight:800;color:var(--tx);outline:none}
+.qi{width:36px;border:none;background:transparent;text-align:center;font-size:16px;font-weight:800;color:var(--tx);outline:none}
 
-.foot{margin-top:10px;padding-top:12px;border-top:1.5px solid var(--br);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.foot-stats{font-size:13px;font-weight:700;color:var(--mut)}
-.foot-big{font-size:26px;font-weight:800;color:var(--br)}
+.foot{margin-top:8px;padding-top:10px;border-top:1.5px solid var(--br);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.foot-stats{font-size:12.5px;font-weight:700;color:var(--mut)}
+.foot-big{font-size:24px;font-weight:800;color:var(--br)}
 
-.bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:7px;margin-top:12px}
 .ab{
-  background:linear-gradient(180deg,#ffffff,var(--cream));border:1px solid #decbb6;border-radius:15px;
-  padding:11px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  cursor:pointer;font-size:11.5px;font-weight:800;color:var(--br);box-shadow:0 3px 0 #decbb6;
+  background:#ffffff;border:1.5px solid #decbb6;border-radius:13px;
+  padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  cursor:pointer;font-size:11px;font-weight:800;color:var(--br);
 }
-.ab:active{transform:translateY(2px);box-shadow:0 1px 0 #decbb6}
-.ab.tg{background:linear-gradient(180deg,#f0f9ff,#e0f2fe);border-color:#7dd3fc;color:#0369a1;box-shadow:0 3px 0 #7dd3fc}
-.ab.br{background:linear-gradient(180deg,var(--br2),var(--br));border-color:var(--br);color:var(--cream);box-shadow:0 3px 0 #23140b}
+.ab:active{transform:scale(.97)}
+.ab.tg{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
+.ab.br{background:var(--br);border-color:var(--br);color:var(--cream)}
 
 /* TAB 2: WAREHOUSE CONFIRM TABLE */
-.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.kpi-card{background:#ffffff;border:1.5px solid #e6dcd0;border-radius:16px;padding:10px 8px;text-align:center}
-.kpi-lbl{font-size:11px;font-weight:700;color:var(--mut)}
-.kpi-val{font-size:20px;font-weight:800;margin-top:2px;color:var(--br)}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+.kpi-card{background:#ffffff;border:1.5px solid #e6dcd0;border-radius:14px;padding:9px 6px;text-align:center}
+.kpi-lbl{font-size:10.5px;font-weight:700;color:var(--mut)}
+.kpi-val{font-size:19px;font-weight:800;margin-top:2px;color:var(--br)}
 .kpi-val.ok{color:var(--g)}
 .kpi-val.wait{color:var(--org)}
 
-.cloud-table-wrap{
-  background:#ffffff;border:1.5px solid #decbb6;border-radius:18px;overflow-x:auto;
-  box-shadow:0 8px 24px rgba(59,35,20,.05);
-}
-.cloud-tbl{width:100%;border-collapse:collapse;min-width:440px;font-size:12.5px}
-.cloud-tbl th{background:var(--cream);color:var(--br);font-weight:800;text-align:left;padding:10px;border-bottom:1.5px solid #decbb6;white-space:nowrap}
-.cloud-tbl td{padding:10px;border-bottom:1px solid #f4ece4;vertical-align:middle}
+.cloud-table-wrap{background:#ffffff;border:1.5px solid #decbb6;border-radius:16px;overflow-x:auto}
+.cloud-tbl{width:100%;border-collapse:collapse;min-width:430px;font-size:12.5px}
+.cloud-tbl th{background:var(--cream);color:var(--br);font-weight:800;text-align:left;padding:9px 10px;border-bottom:1.5px solid #decbb6;white-space:nowrap}
+.cloud-tbl td{padding:9px 10px;border-bottom:1px solid #f4ece4;vertical-align:middle}
 .cloud-tbl tr:last-child td{border-bottom:none}
 .cloud-tbl tr.row-done{background:#f0fdf4}
 .num-col{text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;white-space:nowrap}
 
-.cfm-btn{border:none;border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cfm-btn{border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cfm-btn.pending{background:var(--orgs);color:#b45309;border:1px solid #fcd34d}
 .cfm-btn.done{background:var(--gs);color:var(--g);border:1px solid #86efac}
 
-.restart-banner{margin-top:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.8px solid #16a34a;border-radius:18px;padding:14px;text-align:center}
+.restart-banner{margin-top:12px;background:#dcfce7;border:1.8px solid #16a34a;border-radius:16px;padding:13px;text-align:center}
 .restart-btn{
-  width:100%;margin-top:8px;padding:12px;border:none;border-radius:13px;
-  background:linear-gradient(180deg,#16a34a,#15803d);color:#ffffff;
-  font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,.28);
+  width:100%;margin-top:8px;padding:11px;border:none;border-radius:12px;
+  background:#15803d;color:#ffffff;font-size:13.5px;font-weight:800;cursor:pointer;
   display:flex;align-items:center;justify-content:center;gap:7px;
 }
 
 /* TAB 3: ARCHIVED FOLDER */
-.folder-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.folder-card{background:#ffffff;border:1.5px solid #decbb6;border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 6px 18px rgba(59,35,20,.05)}
-.folder-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px dashed #e6dcd0}
-.f-act-btn{border:none;border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.folder-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.folder-card{background:#ffffff;border:1.5px solid #decbb6;border-radius:16px;padding:13px;margin-bottom:9px}
+.folder-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px dashed #e6dcd0}
+.f-act-btn{border:none;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .f-act-btn.edit{background:var(--cream);color:var(--br);border:1px solid #decbb6}
 .f-act-btn.del{background:#fee2e2;color:var(--red)}
 
-/* TAB 4: VOICE & PHOTO TEAM CHAT */
+/* TAB 4: REAL VOICE AUDIO + PHOTO TEAM CHAT */
 .chat-shell{
-  background:#ffffff;border:1.5px solid #decbb6;border-radius:22px;overflow:hidden;
-  display:flex;flex-direction:column;height:calc(100vh - 170px);min-height:440px;max-height:660px;
-  box-shadow:0 10px 28px rgba(59,35,20,.06);
+  background:#ffffff;border:1.5px solid #decbb6;border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;height:calc(100vh - 165px);min-height:430px;max-height:660px;
 }
 .chat-top{
-  background:var(--cream);padding:9px 12px;border-bottom:1px solid #e6dcd0;
+  background:var(--cream);padding:8px 11px;border-bottom:1px solid #e6dcd0;
   display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
 }
 .role-switch{display:inline-flex;background:#e6dcd0;padding:3px;border-radius:10px;gap:3px}
@@ -282,94 +303,92 @@ main{width:100%;padding:10px 14px 48px}
 
 .chat-tools{display:flex;align-items:center;gap:5px}
 .ctool-btn{
-  border:1px solid #decbb6;background:#ffffff;color:var(--br);border-radius:9px;
+  border:1px solid #decbb6;background:#ffffff;color:var(--br);border-radius:8px;
   padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
 }
 .ctool-btn.active{background:var(--gs);color:var(--g);border-color:#86efac}
 .ctool-btn.danger{background:#fee2e2;color:var(--red);border-color:#fecaca}
 
-.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#faf6f2}
-.msg-bubble{max-width:85%;padding:9px 13px;border-radius:16px;font-size:13.5px;line-height:1.4;word-break:break-word}
+.chat-msgs{flex:1;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:9px;background:#faf6f2}
+.msg-bubble{max-width:85%;padding:9px 12px;border-radius:15px;font-size:13.5px;line-height:1.4;word-break:break-word}
 .msg-bubble.live{align-self:flex-start;background:#ffffff;border:1px solid #decbb6;color:var(--tx);border-bottom-left-radius:4px}
-.msg-bubble.stock{align-self:flex-end;background:linear-gradient(135deg,#0284c7,#0369a1);color:#ffffff;border-bottom-right-radius:4px}
+.msg-bubble.stock{align-self:flex-end;background:#0369a1;color:#ffffff;border-bottom-right-radius:4px}
 .msg-sender{font-size:10.5px;font-weight:800;margin-bottom:3px;opacity:.85;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.msg-img{max-width:100%;max-height:180px;border-radius:10px;margin-top:6px;display:block;border:1px solid rgba(0,0,0,.1)}
-.msg-actions{display:flex;gap:8px;margin-top:5px;padding-top:4px;border-top:1px dashed rgba(128,128,128,.25);font-size:10.5px;font-weight:800}
-.mact{border:none;background:transparent;color:inherit;opacity:.8;cursor:pointer;padding:1px 3px}
-.mact:hover{opacity:1;text-decoration:underline}
-
-/* QUICK REPLY & CODE CHIPS */
-.chat-quick-bar{
-  display:flex;gap:6px;overflow-x:auto;padding:7px 10px;background:var(--cream);border-top:1px solid #e6dcd0;
+.msg-img{max-width:100%;max-height:170px;border-radius:10px;margin-top:5px;display:block}
+.voice-player-box{
+  margin-top:5px;display:flex;align-items:center;gap:8px;
+  background:rgba(0,0,0,.07);padding:6px 10px;border-radius:10px;
 }
+.voice-play-btn{
+  border:none;background:#15803d;color:#ffffff;border-radius:999px;
+  padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.msg-actions{display:flex;gap:10px;margin-top:5px;padding-top:4px;border-top:1px dashed rgba(128,128,128,.25);font-size:10.5px;font-weight:800}
+.mact{border:none;background:transparent;color:inherit;opacity:.85;cursor:pointer}
+
+.chat-quick-bar{display:flex;gap:5px;overflow-x:auto;padding:6px 9px;background:var(--cream);border-top:1px solid #e6dcd0}
 .qchip{
   border:1px solid #decbb6;background:#ffffff;color:var(--br);font-size:11px;font-weight:800;
-  padding:5px 10px;border-radius:999px;white-space:nowrap;cursor:pointer;flex-shrink:0;
+  padding:5px 9px;border-radius:999px;white-space:nowrap;cursor:pointer;flex-shrink:0;
 }
 .qchip.code{background:var(--cream2)}
 
-.chat-input-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#ffffff;border-top:1px solid #e6dcd0}
-.chat-input-bar input{flex:1;min-width:0;border:1.5px solid #decbb6;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:600;outline:none}
+.chat-input-bar{display:flex;align-items:center;gap:6px;padding:8px 9px;background:#ffffff;border-top:1px solid #e6dcd0}
+.chat-input-bar input{flex:1;min-width:0;border:1.5px solid #decbb6;border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:600;outline:none}
 .cicon-btn{
   width:38px;height:38px;border-radius:999px;border:1.5px solid #decbb6;background:var(--cream);
-  color:var(--br);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+  color:var(--br);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;user-select:none;
 }
-.cicon-btn.recording{background:#ef4444;color:#ffffff;border-color:#dc2626;animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.chat-send-btn{width:40px;height:40px;border-radius:999px;border:none;background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.cicon-btn.recording{background:#ef4444;color:#ffffff;border-color:#dc2626}
+.chat-send-btn{width:39px;height:39px;border-radius:999px;border:none;background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 
-/* CAMERA BARCODE OVERLAY */
-.cam-box{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3}
-.cam-box video{width:100%;height:100%;object-fit:cover}
-.cam-laser{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#ef4444;box-shadow:0 0 10px #ef4444}
+/* CAMERA BARCODE SCANNER (HTML5-QRCODE) */
+#qrReaderBox{width:100%;border-radius:14px;overflow:hidden;background:#000}
 
 /* MODALS */
-.mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .mbg.open{display:flex}
 @media(min-width:920px){.mbg{align-items:center}.sheet{border-radius:22px !important}}
 .sheet{width:100%;max-width:540px;background:#f7f2ec;border-radius:22px 22px 0 0;padding:0 16px 30px;max-height:90vh;overflow-y:auto}
-.sh{position:sticky;top:0;z-index:10;background:rgba(247,242,236,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 4px 10px}
-.sh h3{font-size:18px;font-weight:800;color:var(--br)}
-.sh-done{border:none;background:transparent;color:var(--br);font-size:16px;font-weight:800;cursor:pointer}
+.sh{position:sticky;top:0;z-index:10;background:#f7f2ec;display:flex;justify-content:space-between;align-items:center;padding:13px 4px 9px}
+.sh h3{font-size:17px;font-weight:800;color:var(--br)}
+.sh-done{border:none;background:transparent;color:var(--br);font-size:15.5px;font-weight:800;cursor:pointer}
 .sec-hdr{font-size:12px;font-weight:700;color:var(--mut);margin:14px 0 6px 8px}
 .scard{background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e6dcd0}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #f4ece4}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid #f4ece4}
 .srow:last-child{border-bottom:none}
-.slbl{font-size:14px;font-weight:700;color:var(--tx)}
-.ssub{font-size:11.5px;color:var(--mut);margin-top:2px}
-.fbtn{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--br);border:1px solid #decbb6;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer}
-.inp{width:100%;padding:10px 12px;border:1px solid #decbb6;border-radius:10px;font-size:13.5px;font-weight:600;outline:none;background:#fff}
-.btn{width:100%;padding:11px;background:var(--br);color:var(--cream);border:none;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;margin-top:8px}
+.slbl{font-size:13.5px;font-weight:700;color:var(--tx)}
+.ssub{font-size:11px;color:var(--mut);margin-top:2px}
+.fbtn{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--br);border:1px solid #decbb6;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer}
+.inp{width:100%;padding:9px 11px;border:1px solid #decbb6;border-radius:10px;font-size:13px;font-weight:600;outline:none;background:#fff}
+.btn{width:100%;padding:11px;background:var(--br);color:var(--cream);border:none;border-radius:11px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:8px}
 .btn.rd{background:#fee2e2;color:var(--red)}
-.dropzone-box{margin:10px 14px 14px;border:2px dashed var(--br2);background:var(--cream);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer}
+.dropzone-box{margin:10px 14px 14px;border:2px dashed var(--br2);background:var(--cream);border-radius:14px;padding:15px 12px;text-align:center;cursor:pointer}
 
-#toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);padding:10px 18px;border-radius:12px;font-weight:800;font-size:13px;color:#fff;z-index:350;display:none;max-width:92%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+#toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);padding:9px 16px;border-radius:11px;font-weight:800;font-size:12.5px;color:#fff;z-index:350;display:none;max-width:92%;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 #toast.ok{background:var(--br)}#toast.err{background:var(--red)}#toast.warn{background:var(--org)}
 </style>
 </head>
 <body>
 
 <div class="app-shell">
-  <!-- =======================================================================
-       MACBOOK / PC SIDEBAR (AUTO-SHOW ON SCREENS >= 920px)
-       ======================================================================= -->
+  <!-- MACBOOK / PC SIDEBAR -->
   <aside class="mac-sidebar">
     <div class="mac-lights">
       <span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span>
     </div>
-    <div class="brand" style="margin-bottom:20px;padding:0 4px">
+    <div class="brand" style="margin-bottom:18px;padding:0 4px">
       <div class="vh-badge-logo">
-        <svg viewBox="0 0 100 100" style="width:38px;height:38px">
+        <svg viewBox="0 0 100 100" style="width:36px;height:36px">
           <rect width="100" height="100" rx="22" fill="#F8EFE4"/>
           <path d="M50 11 C71 11 84 26 84 50 C84 74 71 89 50 89 C29 89 16 74 16 50 C16 26 29 11 50 11 Z" fill="none" stroke="#3B2314" stroke-width="2.6"/>
-          <polygon points="50,5 54,11 50,17 46,11" fill="#3B2314"/>
-          <polygon points="50,83 54,89 50,95 46,89" fill="#3B2314"/>
+          <polygon points="50,5 54,11 50,17 46,11" fill="#3B2314"/><polygon points="50,83 54,89 50,95 46,89" fill="#3B2314"/>
           <text x="50" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, Georgia, serif" font-weight="800" font-size="33" fill="#3B2314" letter-spacing="-1.5">vh</text>
         </svg>
       </div>
       <div>
         <div class="btitle">VH Shop</div>
-        <div class="bsub"><span class="device-tag">MacBook / PC</span></div>
+        <div class="bsub"><span class="device-tag">MacBook / PC</span><span class="hw-pill">Scanner Ready</span></div>
       </div>
     </div>
 
@@ -382,37 +401,34 @@ main{width:100%;padding:10px 14px 48px}
       <span class="mac-pill" id="macBadgeStock">0</span>
     </button>
     <button type="button" class="mac-nav-btn" id="macTabFolder" onclick="switchTab('folder')">
-      <span>Folder ចាស់ៗ</span>
+      <span>Folder ចាស់ៗ & ឆែកថ្ងៃ</span>
       <span class="mac-pill" id="macBadgeFolder">0</span>
     </button>
 
     <div style="margin-top:auto;padding-top:14px;border-top:1px solid #e2d4c3;display:flex;flex-direction:column;gap:7px">
       <div style="font-size:11.5px;font-weight:700;color:var(--mut);padding:0 4px" id="macCatInfo">0 កូដមេ • Cloud Synced</div>
-      <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="openM('settingsModal')">Settings & File កូដមេ</button>
+      <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="openM('settingsModal')">Settings & បែងចែក Group</button>
       <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="shareAppOrReport()">Share Link VH Shop</button>
     </div>
   </aside>
 
-  <!-- =======================================================================
-       MOBILE HEADER & NAVIGATION (iOS / ANDROID STANDARD)
-       ======================================================================= -->
+  <!-- MOBILE HEADER -->
   <header class="hdr mobile-only-hdr">
     <div class="brand">
       <div class="vh-badge-logo">
-        <svg viewBox="0 0 100 100" style="width:38px;height:38px">
+        <svg viewBox="0 0 100 100" style="width:36px;height:36px">
           <rect width="100" height="100" rx="22" fill="#F8EFE4"/>
           <path d="M50 11 C71 11 84 26 84 50 C84 74 71 89 50 89 C29 89 16 74 16 50 C16 26 29 11 50 11 Z" fill="none" stroke="#3B2314" stroke-width="2.6"/>
-          <polygon points="50,5 54,11 50,17 46,11" fill="#3B2314"/>
-          <polygon points="50,83 54,89 50,95 46,89" fill="#3B2314"/>
+          <polygon points="50,5 54,11 50,17 46,11" fill="#3B2314"/><polygon points="50,83 54,89 50,95 46,89" fill="#3B2314"/>
           <text x="50" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, Georgia, serif" font-weight="800" font-size="33" fill="#3B2314" letter-spacing="-1.5">vh</text>
         </svg>
       </div>
       <div>
         <div class="btitle">VH Shop</div>
         <div class="bsub">
-          <span class="device-tag" id="deviceDetectTag">Mobile</span>
+          <span class="device-tag" id="deviceDetectTag">Android</span>
+          <span class="hw-pill">Scanner Auto</span>
           <span class="sync-pill" id="cloudSyncPill"><span class="sync-dot"></span><span id="cloudSyncTxt">Synced</span></span>
-          <span style="font-size:10.5px;font-weight:700;color:var(--mut)" id="catCountHeader">0 កូដ</span>
         </div>
       </div>
     </div>
@@ -427,6 +443,7 @@ main{width:100%;padding:10px 14px 48px}
     </div>
   </header>
 
+  <!-- MOBILE 4 TABS -->
   <div class="nav-wrap mobile-nav-wrap">
     <div class="nav-bar">
       <button type="button" class="nav-tab active" id="tabLive" onclick="switchTab('live')">
@@ -452,36 +469,49 @@ main{width:100%;padding:10px 14px 48px}
     </div>
   </div>
 
-  <!-- =======================================================================
-       WORKSPACE GRID (LEFT PANE = MAIN VIEWS, RIGHT PANE = CHAT ON MACBOOK)
-       ======================================================================= -->
+  <!-- WORKSPACE GRID -->
   <div class="workspace-grid">
     <div class="main-pane">
-      <!-- TAB 1: បន្ទប់ឡាយ -->
+      <!-- ===================================================================
+           TAB 1: បន្ទប់ឡាយ (បាញ់ម៉ាស៊ីនស្កែនភ្លាមចូលភ្លាម + កាមេរ៉ាស្កែន + រើសពណ៌ច្រើន)
+           =================================================================== -->
       <main id="secLive">
         <div class="empty-cat-banner" id="emptyCatBanner">
-          <div style="font-size:12.5px;font-weight:800;color:#92400e">មិនទាន់មាន File កូដមេពីហាងពពកទេ</div>
+          <div style="font-size:12px;font-weight:800;color:#92400e">មិនទាន់មាន File កូដមេពីហាងពពកទេ</div>
           <button type="button" class="fbtn" onclick="openM('settingsModal')">+ ទម្លាក់ File</button>
         </div>
 
+        <!-- របារបែងចែក Group: ទាំងអស់ | គ្រឿងសម្លៀកបំពាក់ | គ្រឿងសារី (បើក/បិទក្នុង Settings) -->
+        <div class="group-bar" id="liveGroupBar">
+          <button type="button" class="grp-btn active" id="grpAllBtn" onclick="setGroupFilter('all')">ទាំងអស់</button>
+          <button type="button" class="grp-btn" id="grpClothesBtn" onclick="setGroupFilter('clothes')">គ្រឿងសម្លៀកបំពាក់</button>
+          <button type="button" class="grp-btn" id="grpAccBtn" onclick="setGroupFilter('acc')">គ្រឿងសារី/កាបូប</button>
+        </div>
+
+        <!-- ប្រអប់ស្កែន & ស៊ើច (គ្មាន autofocus លោត Keyboard Auto ទេ) -->
         <div class="sw">
           <div class="glass-search">
-            <input type="text" id="liveScanInput" placeholder="ស្កែន Barcode ឬ វាយកូដទម្លាក់ (ឧ. Y158)..." autocomplete="off" autofocus>
-            <button type="button" class="cam-scan-btn" onclick="openCameraScanner('live')" title="ស្កែនតាមកាមេរ៉ាទូរស័ព្ទ">
+            <input type="text" id="liveScanInput" inputmode="text" enterkeyhint="search" placeholder="បាញ់ម៉ាស៊ីនស្កែន ឬ ចុចវាយកូដ (ឧ. Y158)..." autocomplete="off">
+            <button type="button" class="cam-scan-btn" onclick="openCameraScanner('live')" title="បើកកាមេរ៉ាស្កែន Barcode">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
             <button type="button" class="glass-btn" onclick="onLiveScanEnter()" title="បញ្ចូល">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
             </button>
           </div>
+          <!-- បញ្ជីពណ៌ (មិនបិទបាត់ទេ រហូតដល់ចុច "រួចរាល់" ឬប្តូរកូដផ្សេង) -->
           <div class="drop" id="liveDropDown"></div>
         </div>
 
+        <!-- ផ្ទាំងឆែកភ្លាមៗសម្រាប់អ្នក Live (តើកូដនេះទម្លាក់នៅ? ទម្លាក់ថ្ងៃណាខ្លះ?) -->
+        <div class="live-verify-box" id="liveVerifyBox"></div>
+
+        <!-- តារាងកត់ត្រាទម្លាក់ពីឡាយ -->
         <div class="card">
           <div class="ch">
             <div>
               <div class="ctitle">VH Shop • បញ្ជីទម្លាក់ពីឡាយ</div>
-              <div class="csub">ចុចលើប៊ូតុងកំណត់ចំណាំ ដើម្បីដាក់ Tag (បន្ទាន់ / កក់រួច)</div>
+              <div class="csub">ម៉ាស៊ីនស្កែនចាប់ Auto គ្រប់ពេល • មិនបាច់ចុច Select ប្រអប់ទេ</div>
             </div>
             <div class="cdate" id="liveCardDate">—</div>
           </div>
@@ -510,12 +540,14 @@ main{width:100%;padding:10px 14px 48px}
         </div>
       </main>
 
-      <!-- TAB 2: តារាងស្តុក (CONFIRM & RESTART) -->
+      <!-- ===================================================================
+           TAB 2: តារាងស្តុក (CONFIRM & ARCHIVE/RESTART)
+           =================================================================== -->
       <main id="secStock" style="display:none">
         <div class="sw">
           <div class="glass-search">
-            <input type="text" id="stockConfirmInput" placeholder="ស្កែន Barcode ឬ វាយកូដដើម្បី Confirm (+1)..." autocomplete="off">
-            <button type="button" class="cam-scan-btn" onclick="openCameraScanner('stock')" title="ស្កែនតាមកាមេរ៉ាទូរស័ព្ទ">
+            <input type="text" id="stockConfirmInput" inputmode="text" placeholder="បាញ់ម៉ាស៊ីនស្កែន ឬ វាយកូដដើម្បី Confirm (+1)..." autocomplete="off">
+            <button type="button" class="cam-scan-btn" onclick="openCameraScanner('stock')" title="បើកកាមេរ៉ាស្កែន Confirm">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
             <button type="button" class="glass-btn" onclick="onStockConfirmScan()" title="Confirm">
@@ -546,8 +578,8 @@ main{width:100%;padding:10px 14px 48px}
         </div>
 
         <div class="restart-banner" id="restartReadyBox" style="display:none">
-          <div style="font-size:15px;font-weight:800;color:#14532d">✓ ជោគជ័យ! ខាងស្តុកបាន Confirm គ្រប់ចំនួនទាំងអស់ហើយ</div>
-          <div style="font-size:12px;color:#166534;margin-top:3px">ចុចប៊ូតុងខាងក្រោម ដើម្បីរក្សាទុកចូល Folder ចាស់ៗ ហើយចាប់ផ្តើមថ្ងៃថ្មី</div>
+          <div style="font-size:14.5px;font-weight:800;color:#14532d">✓ ជោគជ័យ! ខាងស្តុកបាន Confirm គ្រប់ចំនួនទាំងអស់ហើយ</div>
+          <div style="font-size:11.5px;color:#166534;margin-top:3px">ចុចប៊ូតុងខាងក្រោម ដើម្បីរក្សាទុកចូល Folder ចាស់ៗ ហើយចាប់ផ្តើមថ្ងៃថ្មី</div>
           <button type="button" class="restart-btn" onclick="archiveAndRestartDay()">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             <span>រក្សាទុកចូល Folder & ចាប់ផ្តើមថ្ងៃថ្មី</span>
@@ -566,32 +598,36 @@ main{width:100%;padding:10px 14px 48px}
         </div>
       </main>
 
-      <!-- TAB 3: FOLDER ប្រវត្តិទំនិញចាស់ៗ -->
+      <!-- ===================================================================
+           TAB 3: FOLDER ចាស់ៗ & SEARCH ឆែកប្រវត្តិទម្លាក់តាមកូដ/ថ្ងៃ
+           =================================================================== -->
       <main id="secFolder" style="display:none">
         <div class="folder-top">
           <div style="font-size:15px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:6px">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <span>Folder ទំនិញដែលទទួលរួច</span>
+            <span>Folder ប្រវត្តិ & ឆែកកូដ</span>
           </div>
           <button type="button" class="f-act-btn del" id="deleteAllFolderBtn" onclick="deleteAllArchivedFolders()">
-            <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
             <span>លុបទាំងអស់ (PIN)</span>
           </button>
         </div>
 
         <div class="sw">
           <div class="glass-search" style="height:46px">
-            <input type="text" id="folderSearchInput" placeholder="ស្វែងរកកូដ ឬ ថ្ងៃក្នុង Folder ចាស់ៗ..." oninput="renderFolderView()" autocomplete="off">
+            <input type="text" id="folderSearchInput" placeholder="ស៊ើចកូដ (ឧ. Y158) ឬ ថ្ងៃទី ដើម្បីមើលថាទម្លាក់ថ្ងៃណាខ្លះ..." oninput="renderFolderView()" autocomplete="off">
           </div>
         </div>
+
+        <!-- លទ្ធផលសង្ខេបពេលអ្នក Live ស៊ើចរកកូដ -->
+        <div class="live-verify-box" id="folderCodeSummaryBox"></div>
 
         <div id="archivedFolderList"></div>
       </main>
     </div>
 
-    <!-- =======================================================================
-         TAB 4: VOICE & PHOTO TEAM CHAT (ALWAYS VISIBLE ON MACBOOK RIGHT PANE)
-         ======================================================================= -->
+    <!-- ===================================================================
+         TAB 4: TEAM CHAT WITH REAL VOICE AUDIO RECORDING & AUTO-PLAY
+         =================================================================== -->
     <main id="secChat" style="display:none">
       <div class="chat-shell">
         <div class="chat-top">
@@ -600,37 +636,34 @@ main{width:100%;padding:10px 14px 48px}
             <button type="button" class="role-btn" id="roleStockBtn" onclick="setChatRole('stock')">ខាងស្តុក</button>
           </div>
           <div class="chat-tools">
-            <button type="button" class="ctool-btn active" id="voiceAutoToggleBtn" onclick="toggleVoiceAutoRead()" title="បើក/បិទ សំឡេងអានសារថ្មី">
-              <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <span id="voiceAutoLabel">Voice: បើក</span>
+            <button type="button" class="ctool-btn active" id="voiceAutoToggleBtn" onclick="toggleVoiceAutoRead()">
+              <span id="voiceAutoLabel">សំឡេង: បើក</span>
             </button>
-            <button type="button" class="ctool-btn danger" onclick="clearOldChatMessages()" title="លុបឆាតទាំងអស់">លុបឆាត</button>
+            <button type="button" class="ctool-btn danger" onclick="clearOldChatMessages()">លុបឆាត</button>
           </div>
         </div>
 
         <div class="chat-msgs" id="chatMsgsBox"></div>
 
-        <!-- ប៊ូតុងសាររហ័ស ១ ចុច + កូដទំនិញថ្ងៃនេះ -->
-        <div class="chat-quick-bar" id="chatQuickBar">
+        <div class="chat-quick-bar">
           <button type="button" class="qchip" onclick="sendQuickReply('ស្តុកជួយឆែកកូដនេះបន្តិច នៅសល់អត់?')">ស្តុកឆែកកូដនេះ?</button>
           <button type="button" class="qchip" onclick="sendQuickReply('កំពុងរៀបចំទម្លាក់ចុះទៅហើយ')">កំពុងទម្លាក់ទៅហើយ</button>
           <button type="button" class="qchip" onclick="sendQuickReply('កូដនេះអស់ស្តុកហើយ កុំទាន់ទទួលភ្ញៀវ!')">អស់ស្តុកហើយ!</button>
           <button type="button" class="qchip" onclick="sendQuickReply('ទទួលបានគ្រប់ចំនួនហើយ')">ទទួលគ្រប់ហើយ</button>
-          <span id="chatQuickCodes" style="display:inline-flex;gap:6px"></span>
+          <span id="chatQuickCodes" style="display:inline-flex;gap:5px"></span>
         </div>
 
         <div class="chat-input-bar">
-          <!-- ប៊ូតុងថត/រើសរូបភាព -->
-          <label class="cicon-btn" title="ផ្ញើរូបភាពម៉ូដទំនិញ">
+          <label class="cicon-btn" title="ផ្ញើរូបភាព">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             <input type="file" accept="image/*" style="display:none" onchange="handleChatImageUpload(event)">
           </label>
-          <!-- ប៊ូតុងនិយាយ Voice-to-Text -->
-          <button type="button" class="cicon-btn" id="micVoiceBtn" onclick="startVoiceDictation()" title="និយាយជាសំឡេង">
+          <!-- ប៊ូតុងថតសំឡេងពិតៗ (ចុចនិយាយ ➔ ចុចផ្ញើ) -->
+          <button type="button" class="cicon-btn" id="micVoiceBtn" onclick="toggleVoiceAudioRecord()" title="ចុចថតសំឡេងនិយាយ">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
           </button>
-          <input type="text" id="chatInput" placeholder="សរសេរ ឬ ចុចមេក្រូនិយាយ..." autocomplete="off">
-          <button type="button" class="chat-send-btn" onclick="sendChatMessage()" title="ផ្ញើសារ">
+          <input type="text" id="chatInput" placeholder="សរសេរសារ ឬ ចុចមេក្រូថតសំឡេង..." autocomplete="off">
+          <button type="button" class="chat-send-btn" onclick="sendChatMessage()" title="បញ្ជូន">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
         </div>
@@ -640,7 +673,7 @@ main{width:100%;padding:10px 14px 48px}
 </div>
 
 <!-- =======================================================================
-     MODAL: PHONE CAMERA BARCODE SCANNER
+     MODAL: FAST PHONE CAMERA BARCODE SCANNER
      ======================================================================= -->
 <div class="mbg" id="cameraModal" onclick="if(event.target===this)closeCameraScanner()">
   <div class="sheet">
@@ -649,11 +682,8 @@ main{width:100%;padding:10px 14px 48px}
       <h3>ស្កែន Barcode តាមកាមេរ៉ា</h3>
       <button class="sh-done" onclick="closeCameraScanner()">បិទ</button>
     </div>
-    <div class="cam-box">
-      <video id="camVideo" autoplay playsinline muted></video>
-      <div class="cam-laser"></div>
-    </div>
-    <div style="text-align:center;font-size:12.5px;font-weight:700;color:var(--mut);margin-top:10px" id="camStatusText">ដាក់ Barcode ឱ្យចំបន្ទាត់ក្រហម…</div>
+    <div id="qrReaderBox"></div>
+    <div style="text-align:center;font-size:12px;font-weight:700;color:var(--mut);margin-top:8px" id="camStatusText">ដាក់ Barcode ឱ្យចំកាមេរ៉ា ចាប់បានភ្លាមៗ…</div>
   </div>
 </div>
 
@@ -672,7 +702,7 @@ main{width:100%;padding:10px 14px 48px}
 </div>
 
 <!-- =======================================================================
-     MODAL: SETTINGS (FILE កូដមេ + PIN LOCK + DEVICE MODE)
+     MODAL: SETTINGS (FILE កូដមេ + បែងចែក GROUP + PIN LOCK)
      ======================================================================= -->
 <div class="mbg" id="settingsModal" onclick="if(event.target===this)closeM('settingsModal')">
   <div class="sheet">
@@ -700,7 +730,18 @@ main{width:100%;padding:10px 14px 48px}
       </div>
     </div>
 
-    <div class="sec-hdr">សុវត្ថិភាព & ឧបករណ៍</div>
+    <div class="sec-hdr">បែងចែកប្រភេទទំនិញ (គ្រឿងសម្លៀកបំពាក់ vs គ្រឿងសារី)</div>
+    <div class="scard">
+      <div class="srow">
+        <div>
+          <div class="slbl">បើកមុខងារបែងចែក Group ទំនិញ</div>
+          <div class="ssub">បែងចែកស្វ័យប្រវត្តិរវាង គ្រឿងសម្លៀកបំពាក់ និង គ្រឿងសារី/កាបូប</div>
+        </div>
+        <input type="checkbox" id="groupSplitChk" style="width:22px;height:22px;accent-color:var(--br)" onchange="toggleGroupSplit(this.checked)">
+      </div>
+    </div>
+
+    <div class="sec-hdr">សុវត្ថិភាព & ការភ្ជាប់ CLOUD</div>
     <div class="scard">
       <div class="srow">
         <div>
@@ -713,12 +754,6 @@ main{width:100%;padding:10px 14px 48px}
         <div class="slbl">Firebase Realtime Database URL</div>
         <input class="inp" id="fbUrlInput" onchange="saveFbUrl(this.value)">
       </div>
-    </div>
-
-    <div class="sec-hdr">គ្រប់គ្រងទិន្នន័យ</div>
-    <div class="scard" style="padding:10px 14px">
-      <button type="button" class="btn" style="margin-top:0" onclick="shareAppOrReport()">Share Link វេបសាយ VH Shop</button>
-      <button type="button" class="btn rd" onclick="clearOldChatMessages()">សម្អាតសារឆាតទាំងអស់</button>
     </div>
   </div>
 </div>
@@ -733,7 +768,6 @@ const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const fmtShortDate=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}.${m}.${String(y).slice(-2)}`;};
 const fmtTime=ts=>{const d=new Date(ts||Date.now());return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
 
-/* DETECT PLATFORM (iOS / Android / MacBook / Windows PC) */
 function detectPlatformLabel(){
   const ua=navigator.userAgent||'';
   if(/iPhone|iPad|iPod/i.test(ua))return 'iOS';
@@ -742,7 +776,15 @@ function detectPlatformLabel(){
   return 'PC';
 }
 
-/* GENERATE CRISP PNG LOGO FOR VH SHOP */
+/* CLASSIFY GROUP: គ្រឿងសម្លៀកបំពាក់ vs គ្រឿងសារី/កាបូប */
+function detectItemGroup(shortCode,name){
+  const txt=(String(shortCode||'')+' '+String(name||'')).toLowerCase();
+  const accKeywords=['កាបូប','ស្បែកជើង','ខ្សែក្រវាត់','មួក','វ៉ែនតា','ក្រវិល','ខ្សែក','កងដៃ','នាឡិកា','bag','shoe','belt','hat','cap','sunglass','earring','necklace','bracelet','watch','acc'];
+  if(accKeywords.some(k=>txt.includes(k)))return 'acc';
+  return 'clothes';
+}
+
+/* VH SHOP LOGO PNG */
 let vhLogoPngUrl='';
 function buildVhShopLogoAsset(){
   const c=document.createElement('canvas');c.width=512;c.height=512;
@@ -759,7 +801,6 @@ function buildVhShopLogoAsset(){
   drawStar(256,51,24);drawStar(256,461,24);
   x.fillStyle='#3B2314';x.font='800 175px "Plus Jakarta Sans", Georgia, serif';
   x.textAlign='center';x.textBaseline='middle';x.fillText('vh',256,268);
-
   vhLogoPngUrl=c.toDataURL('image/png');
   if($('faviconLink'))$('faviconLink').href=vhLogoPngUrl;
   if($('appleIconLink'))$('appleIconLink').href=vhLogoPngUrl;
@@ -775,6 +816,8 @@ let state={
   activeTab:'live',
   chatRole:'live',
   voiceAutoRead:true,
+  enableGroupSplit:true,
+  groupFilter:'all',
   pinCode:'1111',
   catalogUpdatedAt:0,
   dataUpdatedAt:0,
@@ -790,7 +833,7 @@ let undoStack=[];
 let hlEntryKey='';
 let editingArchiveId=null;
 
-const LOCAL_STATE_KEY='vh_shop_state_v2';
+const LOCAL_STATE_KEY='vh_shop_state_v3';
 const LOCAL_CAT_KEY='vh_shop_cat_v1';
 const LOCAL_DATA_KEY='vh_shop_data_v1';
 
@@ -837,7 +880,6 @@ function buildCodeIndex(){
 
 function updateCatalogStatusUI(){
   const cnt=catalog.length;
-  if($('catCountHeader'))$('catCountHeader').textContent=`${cnt.toLocaleString()} កូដ`;
   if($('macCatInfo'))$('macCatInfo').textContent=`${cnt.toLocaleString()} កូដមេ • Cloud Synced`;
   if($('catStatusLbl'))$('catStatusLbl').textContent=cnt>0?`មានបញ្ជីកូដមេ ${cnt.toLocaleString()} មុខ`:'មិនទាន់មាន File កូដមេទេ';
   if($('catStatusSub'))$('catStatusSub').textContent=cnt>0?'ស្កែន Barcode ស្គាល់គ្រប់ម៉ាស៊ីន':'សូមទម្លាក់ File ហាងពពកខាងលើ';
@@ -845,41 +887,66 @@ function updateCatalogStatusUI(){
   $('settingsBtn')?.classList.toggle('need-file',cnt===0);
 }
 
-/* SOUND, VOICE TTS & TOAST */
+/* SOUND & TOAST */
 let ac, toastTimer;
 function beep(ok){
-  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=ok?'sine':'square';o.frequency.value=ok?1220:240;g.gain.value=.14;o.start();o.stop(ac.currentTime+(ok?.08:.3));}catch(_){}
-  if(navigator.vibrate)navigator.vibrate(ok?28:[100,50,100]);
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=ok?'sine':'square';o.frequency.value=ok?1240:240;g.gain.value=.14;o.start();o.stop(ac.currentTime+(ok?.07:.28));}catch(_){}
+  if(navigator.vibrate)navigator.vibrate(ok?25:[90,40,90]);
 }
 function playChatDing(){
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='triangle';o.frequency.setValueAtTime(880,ac.currentTime);o.frequency.setValueAtTime(1174,ac.currentTime+.09);g.gain.value=.16;o.start();o.stop(ac.currentTime+.22);}catch(_){}
 }
-function speakText(text){
-  if(!text || !('speechSynthesis' in window))return;
-  try{
-    window.speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang=/[\u1780-\u17FF]/.test(text)?'km-KH':'en-US';
-    u.rate=1.02;
-    window.speechSynthesis.speak(u);
-  }catch(_){}
-}
 function toast(msg,type='ok'){
   const t=$('toast');t.textContent=msg;t.className=type;t.style.display='block';
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600);
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2400);
 }
+
+/* =========================================================================
+   GLOBAL BACKGROUND HARDWARE BARCODE SCANNER LISTENER
+   (NO NEED TO TAP INPUT BOX OR POP UP ANDROID KEYBOARD!)
+   ========================================================================= */
+let hwScanBuf='', hwScanLastTs=0;
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const tag=(document.activeElement?.tagName||'').toUpperCase();
+  // បើអ្នកប្រើកំពុងវាយអក្សរក្នុង Input/Textarea ទុកឱ្យ Input ធ្វើការធម្មតា
+  if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT')return;
+
+  const now=Date.now();
+  if(now - hwScanLastTs > 90)hwScanBuf=''; // Reset if human slow typing
+  hwScanLastTs=now;
+
+  if(e.key==='Enter' && hwScanBuf.length>=2){
+    e.preventDefault();
+    const scanned=hwScanBuf;
+    hwScanBuf='';
+    const targetMode=state.activeTab==='stock'?'stock':'live';
+    processScannedBarcode(scanned,targetMode);
+    return;
+  }
+  if(e.key.length===1){
+    hwScanBuf+=e.key;
+  }
+});
 
 /* FIREBASE REALTIME SYNC */
 function getFb(){return (state.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');}
 function saveFbUrl(v){state.fbUrl=(v||'').trim().replace(/\/+$/,'')||DEFAULT_FB_URL;saveLocal();syncAllFromCloud(true);}
 function savePinCode(v){const p=String(v||'').trim();if(p.length>=4){state.pinCode=p;saveLocal();toast('✓ បានប្តូរលេខកូដ PIN ថ្មី');}}
+function toggleGroupSplit(enabled){
+  state.enableGroupSplit=!!enabled;
+  if(!state.enableGroupSplit)state.groupFilter='all';
+  saveLocal();renderAll();
+}
+function setGroupFilter(grp){
+  state.groupFilter=grp;saveLocal();renderAll();
+}
 
 let pushTimer=null;
-function scheduleDataPush(){clearTimeout(pushTimer);pushTimer=setTimeout(()=>pushDataToCloud(),450);}
+function scheduleDataPush(){clearTimeout(pushTimer);pushTimer=setTimeout(()=>pushDataToCloud(),400);}
 
 async function pushCatalogToCloud(notify=false){
   try{
-    setSyncUI('កំពុង Save...',true);
     state.catalogUpdatedAt=Date.now();saveLocal();
     const res=await fetch(`${getFb()}/${NODE_ROOT}/catalogData.json`,{
       method:'PUT',headers:{'Content-Type':'application/json'},
@@ -940,9 +1007,8 @@ async function syncAllFromCloud(notify=false){
       const newLatest=chatMessages.length?chatMessages[chatMessages.length-1]:null;
       if(newLatest && (newLatest.ts||0)>prevMaxTs && newLatest.role!==state.chatRole){
         playChatDing();
-        if(state.voiceAutoRead && newLatest.text){
-          const who=newLatest.role==='stock'?'ខាងស្តុក':'បន្ទប់ឡាយ';
-          speakText(`${who}: ${newLatest.text}`);
+        if(state.voiceAutoRead && newLatest.audio){
+          try{const au=new Audio(newLatest.audio);au.play().catch(()=>{});}catch(_){}
         }
       }
       renderChat();
@@ -1031,8 +1097,12 @@ function handleMasterFileUpload(ev){
   rd.readAsArrayBuffer(file);
 }
 
-/* TAB SWITCHING (SYNCED ACROSS MOBILE & MACBOOK SIDEBAR) */
+/* TAB SWITCHING (NO AUTO-FOCUS ON MOBILE SO KEYBOARD NEVER POPS UP AUTOMATICALLY!) */
 function switchTab(tab){
+  // Blur any active input so Android/iOS keyboard stays closed cleanly
+  if(document.activeElement && document.activeElement.blur)document.activeElement.blur();
+  $('liveDropDown')?.classList.remove('show');
+
   state.activeTab=tab;saveLocal();
   ['live','stock','folder','chat'].forEach(t=>{
     const cap=t.charAt(0).toUpperCase()+t.slice(1);
@@ -1043,17 +1113,17 @@ function switchTab(tab){
   if(window.innerWidth<920 && $('secChat')){
     $('secChat').style.display=tab==='chat'?'block':'none';
   }
-  if(tab==='live'){renderLiveView();setTimeout(()=>$('liveScanInput')?.focus(),50);}
-  if(tab==='stock'){renderStockConfirmView();setTimeout(()=>$('stockConfirmInput')?.focus(),50);}
-  if(tab==='folder'){renderFolderView();}
+  if(tab==='live')renderLiveView();
+  if(tab==='stock')renderStockConfirmView();
+  if(tab==='folder')renderFolderView();
   if(tab==='chat' || window.innerWidth>=920){
     const latestTs=chatMessages.length?(chatMessages[chatMessages.length-1].ts||0):0;
     state.lastSeenChatTs=latestTs;saveLocal();renderChat();
-    if(tab==='chat')setTimeout(()=>{const box=$('chatMsgsBox');if(box)box.scrollTop=box.scrollHeight;$('chatInput')?.focus();},50);
+    if(tab==='chat')setTimeout(()=>{const box=$('chatMsgsBox');if(box)box.scrollTop=box.scrollHeight;},40);
   }
 }
 
-/* TAB 1: LIVE DROP SCANNER + ITEM NOTE TAGS */
+/* TAB 1: LIVE DROP SCANNER + MULTI-COLOR PERSISTENT DROPDOWN + LIVE HISTORY CHECK */
 function addLiveDropItem(p,v,delta){
   if(!currentBatch.date)currentBatch.date=todayIso();
   const items=currentBatch.items;
@@ -1064,6 +1134,7 @@ function addLiveDropItem(p,v,delta){
     shortCode:p.shortCode,name:p.name||p.shortCode,
     color:(v.color&&v.color!=='-')?v.color:'',
     pCode:v.pCode||'',barcode:v.barcode||'',
+    group:detectItemGroup(p.shortCode,p.name),
     note:'',qty:0,confirmedQty:0,t:Date.now()
   };
 
@@ -1088,7 +1159,7 @@ function editItemNoteTag(eKey){
   if(curIdx>=0 && curIdx<choices.length-1){
     it.note=choices[curIdx+1];
   }else{
-    const custom=prompt(`សរសេរចំណាំសម្រាប់ ${it.shortCode} (ទុកទទេដើម្បីលុប):`,it.note||'');
+    const custom=prompt(`សរសេរចំណាំសម្រាប់ ${it.shortCode}:`,it.note||'');
     if(custom===null)return;
     it.note=custom.trim();
   }
@@ -1118,9 +1189,11 @@ function processScannedBarcode(raw,mode){
   }
   if(hit){
     addLiveDropItem(hit.p,hit.v,1);beep(true);
+    showLiveCodeVerify(hit.p.shortCode);
     toast(`✓ ទម្លាក់ ${hit.p.shortCode}${hit.v.color&&hit.v.color!=='-'?' ('+hit.v.color+')':''}`);
   }else{
     addLiveDropItem({shortCode:q,name:q},{pCode:'',barcode:'',color:'-'},1);beep(true);
+    showLiveCodeVerify(q);
     toast(`✓ ទម្លាក់ ${q}`);
   }
 }
@@ -1129,74 +1202,136 @@ function onLiveScanEnter(){
   const inp=$('liveScanInput'), raw=(inp?.value||'').trim();
   if(!raw)return;
   inp.value='';$('liveDropDown')?.classList.remove('show');
+  if(document.activeElement)document.activeElement.blur();
   processScannedBarcode(raw,'live');
+}
+
+function showLiveCodeVerify(code){
+  const q=normCode(code), box=$('liveVerifyBox');
+  if(!q || !box){box?.classList.remove('show');return;}
+
+  const todayList=Object.values(currentBatch.items||{}).filter(it=>normCode(it.shortCode)===q || normCode(it.shortCode).includes(q));
+  const todayQty=todayList.reduce((s,x)=>s+(x.qty||0),0);
+
+  const pastHits=[];
+  archivedBatches.forEach(b=>{
+    const items=Object.values(b.items||{}).filter(it=>normCode(it.shortCode)===q || normCode(it.shortCode).includes(q));
+    if(items.length){
+      pastHits.push({date:b.date,qty:items.reduce((s,x)=>s+(x.qty||0),0)});
+    }
+  });
+
+  if(!todayQty && !pastHits.length){
+    box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;font-weight:800;color:#1e40af">កូដ ${esc(q)}៖ មិនទាន់មានប្រវត្តិទម្លាក់ទេ</span>
+      <button type="button" onclick="$('liveVerifyBox').classList.remove('show')" style="border:none;background:transparent;font-weight:800;color:#1e40af">×</button>
+    </div>`;
+    box.classList.add('show');
+    return;
+  }
+
+  const pastTxt=pastHits.length?pastHits.map(h=>`ថ្ងៃ ${fmtShortDate(h.date)} (${h.qty})`).join(', '):'គ្មាន';
+  box.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+      <strong style="font-size:12.5px;color:#1e3a8a">ឆែកកូដ ${esc(q)}៖ ${todayQty>0?`ថ្ងៃនេះទម្លាក់រួច (${todayQty})`:'ថ្ងៃនេះមិនទាន់ទម្លាក់'}</strong>
+      <button type="button" onclick="$('liveVerifyBox').classList.remove('show')" style="border:none;background:transparent;font-weight:800;color:#1e3a8a;font-size:15px">×</button>
+    </div>
+    <div style="font-size:11.5px;font-weight:700;color:#1d4ed8">ប្រវត្តិទម្លាក់ថ្ងៃមុនៗ៖ ${esc(pastTxt)}</div>
+  `;
+  box.classList.add('show');
 }
 
 function onLiveSearchTyping(){
   const raw=($('liveScanInput')?.value||'').trim(), q=normCode(raw).toLowerCase(), d=$('liveDropDown');
-  if(!q){d?.classList.remove('show');return;}
+  if(!q){d?.classList.remove('show');$('liveVerifyBox')?.classList.remove('show');return;}
+
+  showLiveCodeVerify(raw);
 
   const matches=[];
   catalog.forEach(p=>{
     const mHead=normCode(p.shortCode).toLowerCase().includes(q) || (p.name||'').toLowerCase().includes(q);
     (p.variants||[]).forEach((v,idx)=>{
-      if((mHead || normCode(v.barcode||'').toLowerCase().includes(q) || (v.color||'').toLowerCase().includes(q)) && matches.length<40){
+      if((mHead || normCode(v.barcode||'').toLowerCase().includes(q) || (v.color||'').toLowerCase().includes(q)) && matches.length<45){
         matches.push({p,v,idx});
       }
     });
   });
 
-  d.innerHTML=matches.length?matches.map(({p,v,idx})=>`
-    <div class="it" onclick="pickLiveVariant('${esc(p.shortCode)}',${idx})">
-      <div>
-        <strong style="color:var(--br);font-size:15px">${esc(p.shortCode)}</strong>
-        ${v.color&&v.color!=='-'?` • <span style="color:#0369a1;font-weight:800">${esc(v.color)}</span>`:''}
-        <div style="font-size:12px;color:var(--mut)">${esc(p.name)}</div>
-      </div>
-      <span style="background:var(--cream);color:var(--br);border:1px solid #decbb6;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px">+ ទម្លាក់</span>
+  if(!matches.length){
+    d.innerHTML=`<div class="it" onclick="onLiveScanEnter()"><strong>+ ទម្លាក់ "${esc(normCode(raw))}"</strong><span>បញ្ចូល ➔</span></div>`;
+    d.classList.add('show');
+    return;
+  }
+
+  const headerHtml=`
+    <div class="drop-sticky-hdr">
+      <span style="font-size:11.5px;font-weight:800;color:var(--br)">ចុចរើសពណ៌បានច្រើន (មិនបិទទេ)</span>
+      <button type="button" class="drop-done-btn" onclick="closeLiveVariantDropdown()">រួចរាល់ ✓</button>
     </div>
-  `).join(''):`<div class="it" onclick="onLiveScanEnter()"><strong>+ ទម្លាក់ "${esc(normCode(raw))}"</strong><span>Enter ➔</span></div>`;
+  `;
+
+  d.innerHTML=headerHtml + matches.map(({p,v,idx})=>{
+    const eKey=v.pCode?('p:'+v.pCode):('c:'+p.shortCode+'__'+(v.color||'-'));
+    const curQty=currentBatch.items?.[eKey]?.qty||0;
+    return `
+      <div class="it ${curQty>0?'picked':''}" onclick="pickLiveVariantKeepOpen('${esc(p.shortCode)}',${idx})">
+        <div>
+          <strong style="color:var(--br);font-size:15px">${esc(p.shortCode)}</strong>
+          ${v.color&&v.color!=='-'?` • <span style="color:#0369a1;font-weight:800">${esc(v.color)}</span>`:''}
+          <div style="font-size:11.5px;color:var(--mut)">${esc(p.name)}</div>
+        </div>
+        <span style="background:${curQty>0?'#15803d':'var(--cream)'};color:${curQty>0?'#fff':'var(--br)'};border:1px solid #decbb6;font-size:12px;font-weight:800;padding:5px 10px;border-radius:9px">
+          ${curQty>0?`✓ បាន ${curQty} (+1)`:'+ ទម្លាក់'}
+        </span>
+      </div>
+    `;
+  }).join('');
   d.classList.add('show');
 }
 
-function pickLiveVariant(sc,idx){
+function pickLiveVariantKeepOpen(sc,idx){
   const p=catalog.find(x=>x.shortCode===sc);if(!p)return;
   const v=p.variants[idx]||p.variants[0]||{pCode:'',barcode:'',color:'-'};
-  $('liveScanInput').value='';$('liveDropDown')?.classList.remove('show');
   addLiveDropItem(p,v,1);beep(true);
+  // Keep dropdown open so user can pick multiple colors continuously!
+  onLiveSearchTyping();
 }
 
-/* BUILT-IN PHONE CAMERA BARCODE SCANNER (iOS / ANDROID) */
-let camStream=null, camTimer=null, camTargetMode='live';
+function closeLiveVariantDropdown(){
+  $('liveDropDown')?.classList.remove('show');
+  if($('liveScanInput'))$('liveScanInput').value='';
+  if(document.activeElement)document.activeElement.blur();
+}
+
+/* FAST CAMERA BARCODE SCANNER (HTML5-QRCODE) */
+let html5QrScanner=null, camTargetMode='live';
 async function openCameraScanner(mode){
   camTargetMode=mode;
   openM('cameraModal');
+  $('camStatusText').textContent='កំពុងបើកកាមេរ៉ា…';
   try{
-    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-    const vid=$('camVideo');vid.srcObject=camStream;
-    if('BarcodeDetector' in window){
-      const detector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','qr_code','upc_a']});
-      camTimer=setInterval(async()=>{
-        if(!camStream || vid.readyState<2)return;
-        try{
-          const codes=await detector.detect(vid);
-          if(codes && codes.length && codes[0].rawValue){
-            const val=codes[0].rawValue;
-            closeCameraScanner();
-            processScannedBarcode(val,camTargetMode);
-          }
-        }catch(_){}
-      },450);
-    }else{
-      $('camStatusText').textContent='ឧបករណ៍នេះមិនគាំទ្រ Auto-Barcode ក្នុង Browser ទេ — សូមប្រើម៉ាស៊ីនស្កែន ឬវាយកូដផ្ទាល់';
-    }
+    if(html5QrScanner){try{await html5QrScanner.stop();}catch(_){}}
+    html5QrScanner=new Html5Qrcode('qrReaderBox');
+    await html5QrScanner.start(
+      {facingMode:'environment'},
+      {fps:20,qrbox:{width:260,height:140},aspectRatio:1.333},
+      decodedText=>{
+        if(!decodedText)return;
+        closeCameraScanner();
+        processScannedBarcode(decodedText,camTargetMode);
+      },
+      ()=>{}
+    );
+    $('camStatusText').textContent='ដាក់ Barcode ឱ្យចំប្រអប់ ចាប់បានលឿនភ្លាមៗ!';
   }catch(_){
-    $('camStatusText').textContent='មិនអាចបើកកាមេរ៉ាបានទេ (សូមអនុញ្ញាត Camera Permission)';
+    $('camStatusText').textContent='មិនអាចបើកកាមេរ៉ាបានទេ (សូមបើកលើ HTTPS និងអនុញ្ញាត Camera)';
   }
 }
-function closeCameraScanner(){
-  clearInterval(camTimer);camTimer=null;
-  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+async function closeCameraScanner(){
+  if(html5QrScanner){
+    try{await html5QrScanner.stop();html5QrScanner.clear();}catch(_){}
+    html5QrScanner=null;
+  }
   closeM('cameraModal');
 }
 
@@ -1205,6 +1340,7 @@ function onStockConfirmScan(){
   const inp=$('stockConfirmInput'), raw=(inp?.value||'').trim();
   if(!raw)return;
   inp.value='';
+  if(document.activeElement)document.activeElement.blur();
   const q=normCode(raw);
 
   const entries=Object.entries(currentBatch.items||{});
@@ -1236,7 +1372,7 @@ function confirmItemStep(eKey){
 function archiveAndRestartDay(){
   const entries=Object.values(currentBatch.items||{});
   if(!entries.length)return toast('មិនទាន់មានទំនិញត្រូវរក្សាទុកទេ','warn');
-  if(!confirm('Confirm រួចរាល់! តើបងចង់រក្សាទុកកញ្ចប់នេះចូល Folder ចាស់ៗ ហើយចាប់ផ្តើមថ្ងៃថ្មីមែនទេ?'))return;
+  if(!confirm('Confirm រួចរាល់! រក្សាទុកចូល Folder ចាស់ៗ ហើយចាប់ផ្តើមថ្ងៃថ្មីមែនទេ?'))return;
 
   archivedBatches.unshift({
     id:'arc_'+Date.now(),
@@ -1251,12 +1387,35 @@ function archiveAndRestartDay(){
   toast('✓ រក្សាទុកចូល Folder រួចរាល់ & ចាប់ផ្តើមថ្ងៃថ្មី!');
 }
 
-/* TAB 3: ARCHIVED HISTORY FOLDER WITH PIN PROTECTION */
+/* TAB 3: ARCHIVED FOLDER + LIVE HOST CODE SEARCH */
 function renderFolderView(){
   const q=normCode($('folderSearchInput')?.value||'').toLowerCase();
   const box=$('archivedFolderList');if(!box)return;
   const delAllBtn=$('deleteAllFolderBtn');
   if(delAllBtn)delAllBtn.style.display=archivedBatches.length?'inline-flex':'none';
+
+  // Summary box when searching a code
+  const sumBox=$('folderCodeSummaryBox');
+  if(q && sumBox){
+    const matchedDays=[];
+    archivedBatches.forEach(b=>{
+      const mItems=Object.values(b.items||{}).filter(it=>normCode(it.shortCode).toLowerCase().includes(q) || (it.name||'').toLowerCase().includes(q));
+      if(mItems.length)matchedDays.push({date:b.date,qty:mItems.reduce((s,x)=>s+(x.qty||0),0)});
+    });
+    const todayMatch=Object.values(currentBatch.items||{}).filter(it=>normCode(it.shortCode).toLowerCase().includes(q));
+    const todayQty=todayMatch.reduce((s,x)=>s+(x.qty||0),0);
+
+    sumBox.innerHTML=`
+      <div style="font-size:12.5px;font-weight:800;color:#1e3a8a">លទ្ធផលស្វែងរក "${esc(q.toUpperCase())}"៖</div>
+      <div style="font-size:12px;font-weight:700;color:#1d4ed8;margin-top:2px">
+        • កញ្ចប់ថ្ងៃនេះ: <strong>${todayQty>0?`ទម្លាក់រួច (${todayQty})`:'មិនទាន់ទម្លាក់'}</strong><br>
+        • ថ្ងៃចាស់ៗក្នុង Folder: <strong>${matchedDays.length?matchedDays.map(d=>`${fmtShortDate(d.date)} (${d.qty})`).join(', '):'គ្មាន'}</strong>
+      </div>
+    `;
+    sumBox.classList.add('show');
+  }else if(sumBox){
+    sumBox.classList.remove('show');
+  }
 
   const list=archivedBatches.filter(b=>{
     if(!q)return true;
@@ -1265,7 +1424,7 @@ function renderFolderView(){
   });
 
   if(!list.length){
-    box.innerHTML=`<div style="background:#fff;border:1.5px dashed #decbb6;border-radius:18px;padding:28px 16px;text-align:center;color:var(--mut);font-size:13px;font-weight:600">មិនទាន់មានកញ្ចប់ទំនិញចាស់ៗក្នុង Folder ទេ</div>`;
+    box.innerHTML=`<div style="background:#fff;border:1.5px dashed #decbb6;border-radius:16px;padding:24px 14px;text-align:center;color:var(--mut);font-size:12.5px;font-weight:600">មិនទាន់មានកញ្ចប់ទំនិញចាស់ៗក្នុង Folder ទេ</div>`;
     return;
   }
 
@@ -1273,7 +1432,7 @@ function renderFolderView(){
     const items=Object.values(b.items||{});
     const totQty=items.reduce((s,x)=>s+(x.qty||0),0);
     const previewRows=items.map(it=>`
-      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f4ece4;font-size:12.5px">
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f4ece4;font-size:12px">
         <div><strong style="color:var(--br)">${esc(it.shortCode)}</strong> ${it.color?`(${esc(it.color)})`:''} — <span style="color:var(--mut)">${esc(it.name)}</span></div>
         <div style="font-weight:800;color:var(--g)">✓ ${it.confirmedQty||it.qty}/${it.qty}</div>
       </div>
@@ -1282,16 +1441,16 @@ function renderFolderView(){
     return `<div class="folder-card">
       <div class="folder-hdr">
         <div>
-          <div style="font-size:15px;font-weight:800;color:var(--br)">ថ្ងៃ ${fmtShortDate(b.date)} <span style="font-size:11.5px;color:var(--mut)">(${fmtTime(b.completedAt)})</span></div>
-          <div style="font-size:12px;font-weight:700;color:var(--g)">✓ ទទួលគ្រប់ ${totQty} (${items.length} មុខ)</div>
+          <div style="font-size:14.5px;font-weight:800;color:var(--br)">ថ្ងៃ ${fmtShortDate(b.date)} <span style="font-size:11px;color:var(--mut)">(${fmtTime(b.completedAt)})</span></div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--g)">✓ ទទួលគ្រប់ ${totQty} (${items.length} មុខ)</div>
         </div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+        <div style="display:flex;gap:5px">
           <button type="button" class="f-act-btn edit" onclick="exportBrandedReportImageById('${b.id}')">រូប VH</button>
           <button type="button" class="f-act-btn edit" onclick="openEditArchive('${b.id}')">កែ</button>
           <button type="button" class="f-act-btn del" onclick="deleteArchivedBatch('${b.id}')">លុប</button>
         </div>
       </div>
-      <div style="margin-top:6px">${previewRows}</div>
+      <div style="margin-top:5px">${previewRows}</div>
     </div>`;
   }).join('');
 }
@@ -1348,13 +1507,10 @@ function deleteArchivedBatch(id,silent=false){
 
 function deleteAllArchivedFolders(){
   if(!archivedBatches.length)return;
-  const entered=prompt(`សូមបញ្ចូលលេខកូដ PIN ដើម្បីលុប Folder ចាស់ៗទាំង ${archivedBatches.length} កញ្ចប់៖`);
+  const entered=prompt(`បញ្ចូលលេខកូដ PIN ដើម្បីលុប Folder ចាស់ៗទាំង ${archivedBatches.length} កញ្ចប់៖`);
   if(entered===null)return;
-  if(entered.trim()!==state.pinCode){
-    beep(false);return toast('លេខកូដ PIN មិនត្រឹមត្រូវទេ!','err');
-  }
-  archivedBatches=[];
-  saveLocal();scheduleDataPush();renderAll();beep(true);
+  if(entered.trim()!==state.pinCode){beep(false);return toast('លេខកូដ PIN មិនត្រឹមត្រូវទេ!','err');}
+  archivedBatches=[];saveLocal();scheduleDataPush();renderAll();beep(true);
   toast('✓ បានលុប Folder ចាស់ៗទាំងអស់រួចរាល់');
 }
 
@@ -1382,7 +1538,19 @@ function updateBadges(){
 }
 
 function renderLiveView(){
-  const entries=Object.entries(currentBatch.items||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+  const gBar=$('liveGroupBar');
+  if(gBar){
+    gBar.classList.toggle('show',!!state.enableGroupSplit);
+    $('grpAllBtn')?.classList.toggle('active',state.groupFilter==='all');
+    $('grpClothesBtn')?.classList.toggle('active',state.groupFilter==='clothes');
+    $('grpAccBtn')?.classList.toggle('active',state.groupFilter==='acc');
+  }
+
+  let entries=Object.entries(currentBatch.items||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+  if(state.enableGroupSplit && state.groupFilter!=='all'){
+    entries=entries.filter(([,it])=>(it.group||detectItemGroup(it.shortCode,it.name))===state.groupFilter);
+  }
+
   $('liveCardDate').textContent=fmtShortDate(currentBatch.date||todayIso());
   const totQty=entries.reduce((s,[,x])=>s+(x.qty||0),0);
   $('liveFootStats').textContent=`ចំនួនមុខទំនិញ: ${entries.length} មុខ`;
@@ -1390,28 +1558,32 @@ function renderLiveView(){
 
   const box=$('liveReceiptList');
   if(!entries.length){
-    box.innerHTML=`<div style="padding:24px 8px;text-align:center;color:var(--mut);font-size:13px;font-weight:600">មិនទាន់មានទំនិញស្កែនទម្លាក់ទេ</div>`;
+    box.innerHTML=`<div style="padding:22px 8px;text-align:center;color:var(--mut);font-size:12.5px;font-weight:600">មិនទាន់មានទំនិញស្កែនទម្លាក់ទេ</div>`;
     return;
   }
-  box.innerHTML=entries.map(([eKey,it])=>`
-    <div class="item-row ${hlEntryKey===eKey?'hl':''}">
-      <div style="min-width:0;flex:1">
-        <div class="icode">${esc(it.shortCode)}</div>
-        ${it.color?`<div class="ivar">ពណ៌/Size: ${esc(it.color)}</div>`:''}
-        <div class="imeta">${esc(it.name)}</div>
-        <button type="button" class="note-tag ${it.note?'':'empty'}" onclick="editItemNoteTag('${esc(eKey)}')">
-          ${it.note?`★ ${esc(it.note)}`:'+ ដាក់ចំណាំ'}
-        </button>
-      </div>
-      <div class="vr">
-        <div class="qc">
-          <button type="button" class="qb" onclick="adjustLiveEntry('${esc(eKey)}',-1)">−</button>
-          <input type="number" class="qi" value="${it.qty}" readonly>
-          <button type="button" class="qb p" onclick="adjustLiveEntry('${esc(eKey)}',1)">+</button>
+  box.innerHTML=entries.map(([eKey,it])=>{
+    const grp=it.group||detectItemGroup(it.shortCode,it.name);
+    const grpTag=state.enableGroupSplit?`<span class="grp-badge ${grp==='acc'?'acc':''}">${grp==='acc'?'គ្រឿងសារី':'សម្លៀកបំពាក់'}</span>`:'';
+    return `
+      <div class="item-row ${hlEntryKey===eKey?'hl':''}">
+        <div style="min-width:0;flex:1">
+          <div class="icode">${esc(it.shortCode)} ${grpTag}</div>
+          ${it.color?`<div class="ivar">ពណ៌/Size: ${esc(it.color)}</div>`:''}
+          <div class="imeta">${esc(it.name)}</div>
+          <button type="button" class="note-tag ${it.note?'':'empty'}" onclick="editItemNoteTag('${esc(eKey)}')">
+            ${it.note?`★ ${esc(it.note)}`:'+ ដាក់ចំណាំ'}
+          </button>
+        </div>
+        <div class="vr">
+          <div class="qc">
+            <button type="button" class="qb" onclick="adjustLiveEntry('${esc(eKey)}',-1)">−</button>
+            <input type="number" class="qi" value="${it.qty}" readonly>
+            <button type="button" class="qb p" onclick="adjustLiveEntry('${esc(eKey)}',1)">+</button>
+          </div>
         </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function adjustLiveEntry(eKey,delta){
@@ -1420,7 +1592,11 @@ function adjustLiveEntry(eKey,delta){
 }
 
 function renderStockConfirmView(){
-  const entries=Object.entries(currentBatch.items||{}).sort((a,b)=>(a[1].shortCode||'').localeCompare(b[1].shortCode||'',undefined,{numeric:true}));
+  let entries=Object.entries(currentBatch.items||{}).sort((a,b)=>(a[1].shortCode||'').localeCompare(b[1].shortCode||'',undefined,{numeric:true}));
+  if(state.enableGroupSplit && state.groupFilter!=='all'){
+    entries=entries.filter(([,it])=>(it.group||detectItemGroup(it.shortCode,it.name))===state.groupFilter);
+  }
+
   let totDrop=0, totCfm=0;
   entries.forEach(([,it])=>{totDrop+=(it.qty||0);totCfm+=(it.confirmedQty||0);});
   const rem=Math.max(0,totDrop-totCfm);
@@ -1431,7 +1607,7 @@ function renderStockConfirmView(){
 
   const tbody=$('stockConfirmTbody');
   if(!entries.length){
-    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:22px;color:var(--mut);font-weight:600">មិនទាន់មានទំនិញទម្លាក់ពីបន្ទប់ឡាយទេ</td></tr>`;
+    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--mut);font-weight:600">មិនទាន់មានទំនិញទម្លាក់ពីបន្ទប់ឡាយទេ</td></tr>`;
     $('restartReadyBox').style.display='none';
     return;
   }
@@ -1458,7 +1634,7 @@ function renderStockConfirmView(){
   $('restartReadyBox').style.display=(totDrop>0 && rem===0)?'block':'none';
 }
 
-/* BRANDED REPORT IMAGE & SHARE LINK WITH VH SHOP LOGO */
+/* BRANDED REPORT IMAGE & SHARE LINK */
 function exportBrandedReportImageById(id){
   const b=archivedBatches.find(x=>x.id===id);
   if(b)exportBrandedReportImage(b,'បញ្ជីទទួលស្តុករួចរាល់');
@@ -1556,15 +1732,15 @@ function copyTelegramReport(){
 function exportBatchExcel(batchObj,prefix){
   const entries=Object.values(batchObj?.items||{});
   if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Export ទេ','warn');
-  const rows=[['Shop','Date','Short Code','Product Name','Color/Size','Note','Barcode','Dropped Qty','Confirmed Qty']];
-  entries.forEach(it=>rows.push(['VH Shop',batchObj.date||todayIso(),it.shortCode,it.name,it.color||'-',it.note||'',it.barcode||'',it.qty||0,it.confirmedQty||0]));
+  const rows=[['Shop','Date','Group','Short Code','Product Name','Color/Size','Note','Barcode','Dropped Qty','Confirmed Qty']];
+  entries.forEach(it=>rows.push(['VH Shop',batchObj.date||todayIso(),it.group||'clothes',it.shortCode,it.name,it.color||'-',it.note||'',it.barcode||'',it.qty||0,it.confirmedQty||0]));
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'VH_Shop');
   XLSX.writeFile(wb,`${prefix}_${batchObj.date||todayIso()}.xlsx`);
 }
 
 /* =========================================================================
-   TAB 4: VOICE SOUND, PHOTO, QUICK REPLY, COPY & DELETE TEAM CHAT
+   REAL VOICE AUDIO RECORDER & PLAYBACK IN TEAM CHAT (WORKS ON ALL ANDROID/iOS)
    ========================================================================= */
 function setChatRole(r){
   state.chatRole=r==='stock'?'stock':'live';saveLocal();
@@ -1576,27 +1752,49 @@ function toggleVoiceAutoRead(){
   state.voiceAutoRead=!state.voiceAutoRead;saveLocal();
   const btn=$('voiceAutoToggleBtn'), lbl=$('voiceAutoLabel');
   if(btn)btn.classList.toggle('active',state.voiceAutoRead);
-  if(lbl)lbl.textContent=state.voiceAutoRead?'Voice: បើក':'Voice: បិទ';
-  if(state.voiceAutoRead)speakText('បើកសំឡេងឆាតរួចរាល់');
+  if(lbl)lbl.textContent=state.voiceAutoRead?'សំឡេង: បើក':'សំឡេង: បិទ';
+  playChatDing();
 }
 
-function startVoiceDictation(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return toast('Browser នេះមិនគាំទ្រការនិយាយ Voice-to-Text ទេ','warn');
-  const rec=new SR();
-  rec.lang='km-KH';
-  rec.interimResults=false;
+let mediaRecorder=null, audioChunks=[], isRecordingAudio=false;
+async function toggleVoiceAudioRecord(){
   const btn=$('micVoiceBtn');
-  btn?.classList.add('recording');
-  toast('កំពុងស្តាប់សំឡេង… សូមនិយាយ');
-  rec.onresult=e=>{
-    const transcript=e.results[0][0].transcript;
-    const inp=$('chatInput');
-    if(inp)inp.value=(inp.value?inp.value+' ':'')+transcript;
-  };
-  rec.onerror=()=>toast('ស្តាប់សំឡេងមិនច្បាស់ សូមសាកម្តងទៀត','warn');
-  rec.onend=()=>btn?.classList.remove('recording');
-  rec.start();
+  if(isRecordingAudio && mediaRecorder){
+    isRecordingAudio=false;
+    btn?.classList.remove('recording');
+    mediaRecorder.stop();
+    return;
+  }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>{if(e.data.size>0)audioChunks.push(e.data);};
+    mediaRecorder.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      const blob=new Blob(audioChunks,{type:'audio/webm'});
+      const r=new FileReader();
+      r.onload=async()=>{
+        await postChatPayload('សារសំឡេង (Voice Message)','',r.result);
+        toast('✓ បានផ្ញើសារសំឡេងរួចរាល់');
+      };
+      r.readAsDataURL(blob);
+    };
+    mediaRecorder.start();
+    isRecordingAudio=true;
+    btn?.classList.add('recording');
+    toast('កំពុងថតសំឡេង… ចុចមេក្រូម្តងទៀតដើម្បីផ្ញើ');
+  }catch(_){
+    toast('សូមអនុញ្ញាត Microphone ដើម្បីថតសំឡេង','err');
+  }
+}
+
+function playVoiceAudio(idx){
+  const m=chatMessages[idx];if(!m || !m.audio)return;
+  try{
+    const au=new Audio(m.audio);
+    au.play().catch(()=>toast('មិនអាចចាក់សំឡេងបានទេ','err'));
+  }catch(_){}
 }
 
 function handleChatImageUpload(ev){
@@ -1610,7 +1808,7 @@ function handleChatImageUpload(ev){
       c.width=img.width*scale;c.height=img.height*scale;
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
       const dataUrl=c.toDataURL('image/jpeg',0.65);
-      await postChatPayload('រូបភាពទំនិញ',dataUrl);
+      await postChatPayload('រូបភាពទំនិញ',dataUrl,'');
     };
     img.src=r.result;
   };
@@ -1618,22 +1816,19 @@ function handleChatImageUpload(ev){
   ev.target.value='';
 }
 
-function sendQuickReply(txt){
-  $('chatInput').value=txt;
-  sendChatMessage();
-}
-
-function insertCodeToChat(c){const inp=$('chatInput');if(!inp)return;inp.value=(inp.value?inp.value+' ':'')+`កូដ ${c} `;inp.focus();}
+function sendQuickReply(txt){$('chatInput').value=txt;sendChatMessage();}
+function insertCodeToChat(c){const inp=$('chatInput');if(!inp)return;inp.value=(inp.value?inp.value+' ':'')+`កូដ ${c} `;}
 
 async function sendChatMessage(){
   const inp=$('chatInput'), text=(inp?.value||'').trim();
   if(!text)return;
   inp.value='';
-  await postChatPayload(text,'');
+  if(document.activeElement)document.activeElement.blur();
+  await postChatPayload(text,'','');
 }
 
-async function postChatPayload(text,imgData){
-  const msg={role:state.chatRole,text,img:imgData||'',ts:Date.now()};
+async function postChatPayload(text,imgData,audioData){
+  const msg={role:state.chatRole,text,img:imgData||'',audio:audioData||'',ts:Date.now()};
   chatMessages.push({id:'local_'+msg.ts,...msg});
   state.lastSeenChatTs=msg.ts;saveLocal();renderChat();
   try{
@@ -1667,22 +1862,27 @@ async function clearOldChatMessages(){
 function renderChat(){
   setChatRole(state.chatRole);
   if($('voiceAutoToggleBtn'))$('voiceAutoToggleBtn').classList.toggle('active',!!state.voiceAutoRead);
-  if($('voiceAutoLabel'))$('voiceAutoLabel').textContent=state.voiceAutoRead?'Voice: បើក':'Voice: បិទ';
+  if($('voiceAutoLabel'))$('voiceAutoLabel').textContent=state.voiceAutoRead?'សំឡេង: បើក':'សំឡេង: បិទ';
 
   const box=$('chatMsgsBox');if(!box)return;
   box.innerHTML=chatMessages.length?chatMessages.map((m,idx)=>{
     const isStock=m.role==='stock';
+    const audioBox=m.audio?`
+      <div class="voice-player-box">
+        <button type="button" class="voice-play-btn" onclick="playVoiceAudio(${idx})">▶ ស្តាប់សំឡេង</button>
+        <span style="font-size:11px;font-weight:700">Voice Audio</span>
+      </div>`:'';
     return `<div class="msg-bubble ${isStock?'stock':'live'}">
       <div class="msg-sender"><span>${isStock?'ខាងស្តុក':'បន្ទប់ឡាយ'}</span><span>${fmtTime(m.ts)}</span></div>
       <div>${esc(m.text)}</div>
+      ${audioBox}
       ${m.img?`<img class="msg-img" src="${m.img}" alt="photo">`:''}
       <div class="msg-actions">
-        <button type="button" class="mact" onclick="speakText('${esc(m.text)}')">ស្តាប់ Voice</button>
         <button type="button" class="mact" onclick="copySingleChatMsg(${idx})">Copy</button>
         <button type="button" class="mact" onclick="deleteSingleChatMsg('${esc(m.id)}')">លុប</button>
       </div>
     </div>`;
-  }).join(''):`<div style="text-align:center;color:var(--mut);font-size:12.5px;font-weight:600;margin:auto 0">សួរឆ្លើយឆ្លងរវាង បន្ទប់ឡាយ និង ខាងស្តុក (គាំទ្រ Voice & រូបភាព)</div>`;
+  }).join(''):`<div style="text-align:center;color:var(--mut);font-size:12px;font-weight:600;margin:auto 0">សួរឆ្លើយឆ្លងរវាង បន្ទប់ឡាយ និង ខាងស្តុក (គាំទ្រថតសំឡេង Voice & រូបភាព)</div>`;
   box.scrollTop=box.scrollHeight;
 
   const codes=[...new Set(Object.values(currentBatch.items||{}).map(x=>x.shortCode))].slice(0,10);
@@ -1697,6 +1897,7 @@ function openM(id){
   if(id==='settingsModal'){
     if($('fbUrlInput'))$('fbUrlInput').value=getFb();
     if($('pinCodeInput'))$('pinCodeInput').value=state.pinCode||'1111';
+    if($('groupSplitChk'))$('groupSplitChk').checked=!!state.enableGroupSplit;
     updateCatalogStatusUI();
   }
   $(id)?.classList.add('open');
@@ -1717,7 +1918,7 @@ window.addEventListener('resize',()=>switchTab(state.activeTab));
   renderAll();
   renderChat();
   syncAllFromCloud(false);
-  setInterval(()=>{if(!document.hidden)syncAllFromCloud(false);},5000);
+  setInterval(()=>{if(!document.hidden)syncAllFromCloud(false);},4500);
 })();
 </script>
 </body>
