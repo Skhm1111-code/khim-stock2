@@ -25,7 +25,6 @@
   --br2:#5c3822;
   --cream:#f8efe4;
   --cream2:#efe2d1;
-  --br-rgb:59,35,20;
   --g:#15803d;
   --gs:#dcfce7;
   --org:#d97706;
@@ -41,14 +40,11 @@ html,body{
   width:100%;min-height:100vh;
   background:var(--bg);
   color:var(--tx);overflow-x:hidden;
-  scroll-behavior:smooth;
 }
 button,input,select,textarea,label{touch-action:manipulation}
 .ico{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex-shrink:0}
 
-/* =========================================================================
-   SMOOTH GPU-ACCELERATED SHELL (MOBILE STANDARD vs MACBOOK DESKTOP)
-   ========================================================================= */
+/* ADAPTIVE SHELL: MOBILE STANDARD vs MACBOOK DESKTOP */
 .app-shell{width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center}
 .mac-sidebar{display:none}
 .workspace-grid{width:100%;max-width:560px;display:flex;flex-direction:column}
@@ -92,7 +88,7 @@ button,input,select,textarea,label{touch-action:manipulation}
   #secChat .chat-shell{height:100%;max-height:none}
 }
 
-/* FAST SOLID HEADER (NO HEAVY BLUR LAG ON ANDROID) */
+/* FAST SOLID HEADER */
 .hdr{
   width:100%;max-width:560px;background:#ffffff;
   padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -132,7 +128,6 @@ button,input,select,textarea,label{touch-action:manipulation}
   border:none;background:transparent;border-radius:12px;padding:7px 4px;
   font-size:11.5px;font-weight:800;color:var(--mut);cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;
-  transition:background .12s ease,color .12s ease;
 }
 .nav-tab.active{background:var(--br);color:var(--cream)}
 .nav-pill-cnt{
@@ -152,7 +147,7 @@ main{width:100%;padding:10px 12px 48px}
 }
 .empty-cat-banner.show{display:flex}
 
-/* GROUP FILTER BAR (គ្រឿងសម្លៀកបំពាក់ vs គ្រឿងសារី) */
+/* GROUP FILTER BAR */
 .group-bar{
   display:none;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px;
   background:#ffffff;padding:4px;border-radius:13px;border:1.5px solid #decbb6;
@@ -164,16 +159,16 @@ main{width:100%;padding:10px 12px 48px}
 }
 .grp-btn.active{background:var(--cream2);color:var(--br)}
 
-/* SEARCH & SCANNER BAR (NO AUTO KEYBOARD POPUP!) */
+/* SEARCH & SCANNER BAR */
 .sw{position:relative;margin-bottom:10px}
 .glass-search{
-  display:flex;align-items:center;height:50px;border-radius:999px;
+  display:flex;align-items:center;height:52px;border-radius:999px;
   background:#ffffff;border:2px solid #decbb6;
   box-shadow:0 4px 14px rgba(59,35,20,.07);
-  padding:0 6px 0 16px;gap:6px;
+  padding:0 6px 0 16px;gap:5px;
 }
-.glass-search:focus-within{border-color:var(--br)}
-.glass-search input{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:14.5px;font-weight:800;color:var(--tx);outline:none}
+.glass-search:focus-within{border-color:var(--br);box-shadow:0 0 0 3px rgba(59,35,20,.12)}
+.glass-search input{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:15px;font-weight:800;color:var(--tx);outline:none}
 .glass-search input::placeholder{color:#8c7a6b;font-weight:600;font-size:12.5px}
 .cam-scan-btn{
   width:38px;height:38px;border-radius:999px;border:1.5px solid #decbb6;
@@ -184,9 +179,9 @@ main{width:100%;padding:10px 12px 48px}
   background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
 }
 
-/* MULTI-COLOR VARIANT DROPDOWN (STAYS OPEN UNTIL USER CLICKS DONE OR CHANGES CODE) */
+/* MULTI-COLOR VARIANT DROPDOWN */
 .drop{
-  position:absolute;top:56px;left:0;right:0;background:#ffffff;
+  position:absolute;top:58px;left:0;right:0;background:#ffffff;
   border:2px solid var(--br);border-radius:18px;
   box-shadow:0 16px 36px rgba(59,35,20,.22);z-index:85;max-height:340px;overflow-y:auto;display:none;
 }
@@ -203,7 +198,7 @@ main{width:100%;padding:10px 12px 48px}
 .it:active{background:var(--cream2)}
 .it.picked{background:#f0fdf4}
 
-/* LIVE CHECK STATUS BANNER (FOR LIVE HOST TO VERIFY IF DROPPED) */
+/* LIVE VERIFY BANNER */
 .live-verify-box{
   display:none;background:#eff6ff;border:1.5px solid #3b82f6;border-radius:14px;
   padding:10px 12px;margin-bottom:10px;
@@ -217,13 +212,13 @@ main{width:100%;padding:10px 12px 48px}
 .csub{font-size:11px;font-weight:600;color:var(--mut);margin-top:2px}
 .cdate{font-size:11.5px;font-weight:800;color:var(--br);background:var(--cream);border:1px solid #decbb6;padding:4px 9px;border-radius:9px;white-space:nowrap}
 
-.item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:10px}
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:10px;transition:background .15s}
 .item-row:last-child{border-bottom:none}
 .item-row.hl{background:var(--cream)}
 .icode{font-size:17px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .grp-badge{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--cream2);color:var(--br)}
 .grp-badge.acc{background:#e0f2fe;color:#0369a1}
-.ivar{font-size:12.5px;font-weight:700;color:var(--tx);margin-top:2px}
+.ivar{font-size:13px;font-weight:800;color:#0369a1;margin-top:2px}
 .imeta{font-size:11px;color:var(--mut);margin-top:1px}
 .note-tag{
   display:inline-flex;align-items:center;gap:4px;margin-top:4px;
@@ -342,7 +337,7 @@ main{width:100%;padding:10px 12px 48px}
 .cicon-btn.recording{background:#ef4444;color:#ffffff;border-color:#dc2626}
 .chat-send-btn{width:39px;height:39px;border-radius:999px;border:none;background:var(--br);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 
-/* CAMERA BARCODE SCANNER (HTML5-QRCODE) */
+/* CAMERA BARCODE SCANNER */
 #qrReaderBox{width:100%;border-radius:14px;overflow:hidden;background:#000}
 
 /* MODALS */
@@ -472,26 +467,26 @@ main{width:100%;padding:10px 12px 48px}
   <!-- WORKSPACE GRID -->
   <div class="workspace-grid">
     <div class="main-pane">
-      <!-- ===================================================================
-           TAB 1: បន្ទប់ឡាយ (បាញ់ម៉ាស៊ីនស្កែនភ្លាមចូលភ្លាម + កាមេរ៉ាស្កែន + រើសពណ៌ច្រើន)
-           =================================================================== -->
+      <!-- TAB 1: បន្ទប់ឡាយ -->
       <main id="secLive">
         <div class="empty-cat-banner" id="emptyCatBanner">
           <div style="font-size:12px;font-weight:800;color:#92400e">មិនទាន់មាន File កូដមេពីហាងពពកទេ</div>
           <button type="button" class="fbtn" onclick="openM('settingsModal')">+ ទម្លាក់ File</button>
         </div>
 
-        <!-- របារបែងចែក Group: ទាំងអស់ | គ្រឿងសម្លៀកបំពាក់ | គ្រឿងសារី (បើក/បិទក្នុង Settings) -->
         <div class="group-bar" id="liveGroupBar">
           <button type="button" class="grp-btn active" id="grpAllBtn" onclick="setGroupFilter('all')">ទាំងអស់</button>
           <button type="button" class="grp-btn" id="grpClothesBtn" onclick="setGroupFilter('clothes')">គ្រឿងសម្លៀកបំពាក់</button>
           <button type="button" class="grp-btn" id="grpAccBtn" onclick="setGroupFilter('acc')">គ្រឿងសារី/កាបូប</button>
         </div>
 
-        <!-- ប្រអប់ស្កែន & ស៊ើច (គ្មាន autofocus លោត Keyboard Auto ទេ) -->
+        <!-- ប្រអប់ស្កែន & ស៊ើច (ចុចលើប្រអប់ ឬរូប Keyboard ដើម្បីវាយអក្សរ • ឬបាញ់ម៉ាស៊ីនស្កែនភ្លាមៗដោយមិនបាច់ចុច) -->
         <div class="sw">
           <div class="glass-search">
-            <input type="text" id="liveScanInput" inputmode="text" enterkeyhint="search" placeholder="បាញ់ម៉ាស៊ីនស្កែន ឬ ចុចវាយកូដ (ឧ. Y158)..." autocomplete="off">
+            <input type="text" id="liveScanInput" inputmode="text" enterkeyhint="search" placeholder="បាញ់ម៉ាស៊ីនស្កែន Auto ឬ ចុចទីនេះវាយកូដ..." autocomplete="off">
+            <button type="button" class="cam-scan-btn" onclick="focusInputForTyping('liveScanInput')" title="បើកក្តារចុចវាយអក្សរ">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="10" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="14" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
+            </button>
             <button type="button" class="cam-scan-btn" onclick="openCameraScanner('live')" title="បើកកាមេរ៉ាស្កែន Barcode">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
@@ -499,19 +494,16 @@ main{width:100%;padding:10px 12px 48px}
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
             </button>
           </div>
-          <!-- បញ្ជីពណ៌ (មិនបិទបាត់ទេ រហូតដល់ចុច "រួចរាល់" ឬប្តូរកូដផ្សេង) -->
           <div class="drop" id="liveDropDown"></div>
         </div>
 
-        <!-- ផ្ទាំងឆែកភ្លាមៗសម្រាប់អ្នក Live (តើកូដនេះទម្លាក់នៅ? ទម្លាក់ថ្ងៃណាខ្លះ?) -->
         <div class="live-verify-box" id="liveVerifyBox"></div>
 
-        <!-- តារាងកត់ត្រាទម្លាក់ពីឡាយ -->
         <div class="card">
           <div class="ch">
             <div>
               <div class="ctitle">VH Shop • បញ្ជីទម្លាក់ពីឡាយ</div>
-              <div class="csub">ម៉ាស៊ីនស្កែនចាប់ Auto គ្រប់ពេល • មិនបាច់ចុច Select ប្រអប់ទេ</div>
+              <div class="csub">ស្កែនចំ Barcode ណា ចូលពណ៌នោះ Auto • ស្កែន ២ ដងបូក +2</div>
             </div>
             <div class="cdate" id="liveCardDate">—</div>
           </div>
@@ -540,13 +532,14 @@ main{width:100%;padding:10px 12px 48px}
         </div>
       </main>
 
-      <!-- ===================================================================
-           TAB 2: តារាងស្តុក (CONFIRM & ARCHIVE/RESTART)
-           =================================================================== -->
+      <!-- TAB 2: តារាងស្តុក -->
       <main id="secStock" style="display:none">
         <div class="sw">
           <div class="glass-search">
-            <input type="text" id="stockConfirmInput" inputmode="text" placeholder="បាញ់ម៉ាស៊ីនស្កែន ឬ វាយកូដដើម្បី Confirm (+1)..." autocomplete="off">
+            <input type="text" id="stockConfirmInput" inputmode="text" placeholder="បាញ់ម៉ាស៊ីនស្កែន ឬ ចុចវាយកូដដើម្បី Confirm (+1)..." autocomplete="off">
+            <button type="button" class="cam-scan-btn" onclick="focusInputForTyping('stockConfirmInput')" title="បើកក្តារចុចវាយអក្សរ">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
+            </button>
             <button type="button" class="cam-scan-btn" onclick="openCameraScanner('stock')" title="បើកកាមេរ៉ាស្កែន Confirm">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
@@ -598,9 +591,7 @@ main{width:100%;padding:10px 12px 48px}
         </div>
       </main>
 
-      <!-- ===================================================================
-           TAB 3: FOLDER ចាស់ៗ & SEARCH ឆែកប្រវត្តិទម្លាក់តាមកូដ/ថ្ងៃ
-           =================================================================== -->
+      <!-- TAB 3: FOLDER ចាស់ៗ -->
       <main id="secFolder" style="display:none">
         <div class="folder-top">
           <div style="font-size:15px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:6px">
@@ -618,16 +609,12 @@ main{width:100%;padding:10px 12px 48px}
           </div>
         </div>
 
-        <!-- លទ្ធផលសង្ខេបពេលអ្នក Live ស៊ើចរកកូដ -->
         <div class="live-verify-box" id="folderCodeSummaryBox"></div>
-
         <div id="archivedFolderList"></div>
       </main>
     </div>
 
-    <!-- ===================================================================
-         TAB 4: TEAM CHAT WITH REAL VOICE AUDIO RECORDING & AUTO-PLAY
-         =================================================================== -->
+    <!-- TAB 4: TEAM CHAT -->
     <main id="secChat" style="display:none">
       <div class="chat-shell">
         <div class="chat-top">
@@ -658,7 +645,6 @@ main{width:100%;padding:10px 12px 48px}
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             <input type="file" accept="image/*" style="display:none" onchange="handleChatImageUpload(event)">
           </label>
-          <!-- ប៊ូតុងថតសំឡេងពិតៗ (ចុចនិយាយ ➔ ចុចផ្ញើ) -->
           <button type="button" class="cicon-btn" id="micVoiceBtn" onclick="toggleVoiceAudioRecord()" title="ចុចថតសំឡេងនិយាយ">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
           </button>
@@ -672,9 +658,7 @@ main{width:100%;padding:10px 12px 48px}
   </div>
 </div>
 
-<!-- =======================================================================
-     MODAL: FAST PHONE CAMERA BARCODE SCANNER
-     ======================================================================= -->
+<!-- MODAL: CAMERA BARCODE SCANNER -->
 <div class="mbg" id="cameraModal" onclick="if(event.target===this)closeCameraScanner()">
   <div class="sheet">
     <div class="sh">
@@ -687,9 +671,7 @@ main{width:100%;padding:10px 12px 48px}
   </div>
 </div>
 
-<!-- =======================================================================
-     MODAL: កែសម្រួលកញ្ចប់ក្នុង FOLDER ចាស់ៗ
-     ======================================================================= -->
+<!-- MODAL: កែសម្រួលកញ្ចប់ក្នុង FOLDER ចាស់ៗ -->
 <div class="mbg" id="editArchiveModal" onclick="if(event.target===this)closeM('editArchiveModal')">
   <div class="sheet">
     <div class="sh">
@@ -701,9 +683,7 @@ main{width:100%;padding:10px 12px 48px}
   </div>
 </div>
 
-<!-- =======================================================================
-     MODAL: SETTINGS (FILE កូដមេ + បែងចែក GROUP + PIN LOCK)
-     ======================================================================= -->
+<!-- MODAL: SETTINGS -->
 <div class="mbg" id="settingsModal" onclick="if(event.target===this)closeM('settingsModal')">
   <div class="sheet">
     <div class="sh">
@@ -758,12 +738,14 @@ main{width:100%;padding:10px 12px 48px}
   </div>
 </div>
 
+<div id="toast"></div>
+
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KH_DIGITS={'០':'0','១':'1','២':'2','៣':'3','៤':'4','៥':'5','៦':'6','៧':'7','៨':'8','៩':'9'};
 const normDigits=s=>String(s||'').replace(/[០-៩]/g,d=>KH_DIGITS[d]||d);
-const normCode=s=>normDigits(s).trim().toUpperCase().replace(/\s+/g,'');
+const normCode=s=>normDigits(s).trim().toUpperCase().replace(/[^A-Z0-9\-_]/g,'');
 const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const fmtShortDate=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}.${m}.${String(y).slice(-2)}`;};
 const fmtTime=ts=>{const d=new Date(ts||Date.now());return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
@@ -776,7 +758,14 @@ function detectPlatformLabel(){
   return 'PC';
 }
 
-/* CLASSIFY GROUP: គ្រឿងសម្លៀកបំពាក់ vs គ្រឿងសារី/កាបូប */
+function focusInputForTyping(id){
+  const el=$(id);if(!el)return;
+  el.removeAttribute('readonly');
+  el.focus();
+  el.click();
+}
+
+/* CLASSIFY GROUP */
 function detectItemGroup(shortCode,name){
   const txt=(String(shortCode||'')+' '+String(name||'')).toLowerCase();
   const accKeywords=['កាបូប','ស្បែកជើង','ខ្សែក្រវាត់','មួក','វ៉ែនតា','ក្រវិល','ខ្សែក','កងដៃ','នាឡិកា','bag','shoe','belt','hat','cap','sunglass','earring','necklace','bracelet','watch','acc'];
@@ -825,7 +814,8 @@ let state={
 };
 
 let catalog=[];
-let codeIndex=new Map();
+let barcodeExactMap=new Map(); // Exact barcode / P-code -> {p, v} (exact color/size!)
+let shortCodeMap=new Map();    // ShortCode -> {p, v}
 let currentBatch={date:todayIso(),items:{}};
 let archivedBatches=[];
 let chatMessages=[];
@@ -833,7 +823,7 @@ let undoStack=[];
 let hlEntryKey='';
 let editingArchiveId=null;
 
-const LOCAL_STATE_KEY='vh_shop_state_v3';
+const LOCAL_STATE_KEY='vh_shop_state_v4';
 const LOCAL_CAT_KEY='vh_shop_cat_v1';
 const LOCAL_DATA_KEY='vh_shop_data_v1';
 
@@ -864,14 +854,15 @@ function saveLocal(){
 function saveCatalogLocal(){try{localStorage.setItem(LOCAL_CAT_KEY,JSON.stringify(catalog));}catch(_){}}
 
 function buildCodeIndex(){
-  codeIndex=new Map();
+  barcodeExactMap=new Map();
+  shortCodeMap=new Map();
   catalog.forEach(p=>{
     const sc=normCode(p.shortCode);
-    if(sc && !codeIndex.has(sc))codeIndex.set(sc,{p,v:p.variants[0]||{pCode:'',barcode:'',color:'-'}});
+    if(sc && !shortCodeMap.has(sc))shortCodeMap.set(sc,{p,v:p.variants[0]||{pCode:'',barcode:'',color:'-'}});
     (p.variants||[]).forEach(v=>{
       [v.barcode,v.pCode].forEach(k=>{
         const nk=normCode(k);
-        if(nk)codeIndex.set(nk,{p,v});
+        if(nk)barcodeExactMap.set(nk,{p,v});
       });
     });
   });
@@ -882,7 +873,7 @@ function updateCatalogStatusUI(){
   const cnt=catalog.length;
   if($('macCatInfo'))$('macCatInfo').textContent=`${cnt.toLocaleString()} កូដមេ • Cloud Synced`;
   if($('catStatusLbl'))$('catStatusLbl').textContent=cnt>0?`មានបញ្ជីកូដមេ ${cnt.toLocaleString()} មុខ`:'មិនទាន់មាន File កូដមេទេ';
-  if($('catStatusSub'))$('catStatusSub').textContent=cnt>0?'ស្កែន Barcode ស្គាល់គ្រប់ម៉ាស៊ីន':'សូមទម្លាក់ File ហាងពពកខាងលើ';
+  if($('catStatusSub'))$('catStatusSub').textContent=cnt>0?'ស្កែន Barcode ស្គាល់ពណ៌/Size គ្រប់ម៉ាស៊ីន':'សូមទម្លាក់ File ហាងពពកខាងលើ';
   $('emptyCatBanner')?.classList.toggle('show',cnt===0);
   $('settingsBtn')?.classList.toggle('need-file',cnt===0);
 }
@@ -890,44 +881,64 @@ function updateCatalogStatusUI(){
 /* SOUND & TOAST */
 let ac, toastTimer;
 function beep(ok){
-  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=ok?'sine':'square';o.frequency.value=ok?1240:240;g.gain.value=.14;o.start();o.stop(ac.currentTime+(ok?.07:.28));}catch(_){}
-  if(navigator.vibrate)navigator.vibrate(ok?25:[90,40,90]);
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=ok?'sine':'square';o.frequency.value=ok?1260:240;g.gain.value=.14;o.start();o.stop(ac.currentTime+(ok?.06:.26));}catch(_){}
+  if(navigator.vibrate)navigator.vibrate(ok?22:[80,40,80]);
 }
 function playChatDing(){
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='triangle';o.frequency.setValueAtTime(880,ac.currentTime);o.frequency.setValueAtTime(1174,ac.currentTime+.09);g.gain.value=.16;o.start();o.stop(ac.currentTime+.22);}catch(_){}
 }
 function toast(msg,type='ok'){
   const t=$('toast');t.textContent=msg;t.className=type;t.style.display='block';
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2400);
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2200);
 }
 
 /* =========================================================================
-   GLOBAL BACKGROUND HARDWARE BARCODE SCANNER LISTENER
-   (NO NEED TO TAP INPUT BOX OR POP UP ANDROID KEYBOARD!)
+   ULTRA-SMOOTH HARDWARE BARCODE SCANNER ENGINE (ANTI-COLLISION + FAST RAPID FIRE)
    ========================================================================= */
-let hwScanBuf='', hwScanLastTs=0;
+let hwScanBuf='';
+let hwScanTimer=null;
+
+function flushHwScannerBuffer(){
+  const raw=hwScanBuf;
+  hwScanBuf='';
+  clearTimeout(hwScanTimer);
+  hwScanTimer=null;
+  const clean=normCode(raw);
+  if(clean.length>=2){
+    const targetMode=state.activeTab==='stock'?'stock':'live';
+    processScannedBarcode(clean,targetMode);
+  }
+}
+
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  const tag=(document.activeElement?.tagName||'').toUpperCase();
-  // បើអ្នកប្រើកំពុងវាយអក្សរក្នុង Input/Textarea ទុកឱ្យ Input ធ្វើការធម្មតា
+  const activeEl=document.activeElement;
+  const tag=(activeEl?.tagName||'').toUpperCase();
+  // បើអ្នកប្រើកំពុងចុច Select លើ Input ដោយផ្ទាល់ ទុកឱ្យ Input ទទួលតួអក្សរតាមធម្មតា
   if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT')return;
 
-  const now=Date.now();
-  if(now - hwScanLastTs > 90)hwScanBuf=''; // Reset if human slow typing
-  hwScanLastTs=now;
-
-  if(e.key==='Enter' && hwScanBuf.length>=2){
-    e.preventDefault();
-    const scanned=hwScanBuf;
-    hwScanBuf='';
-    const targetMode=state.activeTab==='stock'?'stock':'live';
-    processScannedBarcode(scanned,targetMode);
+  if(e.key==='Enter' || e.key==='Tab'){
+    if(hwScanBuf.length>=2){
+      e.preventDefault();
+      e.stopPropagation();
+      flushHwScannerBuffer();
+    }else{
+      hwScanBuf='';
+    }
     return;
   }
+
   if(e.key.length===1){
+    e.preventDefault();
     hwScanBuf+=e.key;
+    clearTimeout(hwScanTimer);
+    // Auto-flush ប្រសិនបើម៉ាស៊ីនស្កែនខ្លះមិនផ្ញើ Enter មកជាមួយ (140ms ក្រោយតួអក្សរចុងក្រោយ)
+    hwScanTimer=setTimeout(()=>{
+      if(hwScanBuf.length>=3)flushHwScannerBuffer();
+      else hwScanBuf='';
+    },140);
   }
-});
+},true);
 
 /* FIREBASE REALTIME SYNC */
 function getFb(){return (state.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');}
@@ -938,12 +949,10 @@ function toggleGroupSplit(enabled){
   if(!state.enableGroupSplit)state.groupFilter='all';
   saveLocal();renderAll();
 }
-function setGroupFilter(grp){
-  state.groupFilter=grp;saveLocal();renderAll();
-}
+function setGroupFilter(grp){state.groupFilter=grp;saveLocal();renderAll();}
 
 let pushTimer=null;
-function scheduleDataPush(){clearTimeout(pushTimer);pushTimer=setTimeout(()=>pushDataToCloud(),400);}
+function scheduleDataPush(){clearTimeout(pushTimer);pushTimer=setTimeout(()=>pushDataToCloud(),350);}
 
 async function pushCatalogToCloud(notify=false){
   try{
@@ -1097,12 +1106,9 @@ function handleMasterFileUpload(ev){
   rd.readAsArrayBuffer(file);
 }
 
-/* TAB SWITCHING (NO AUTO-FOCUS ON MOBILE SO KEYBOARD NEVER POPS UP AUTOMATICALLY!) */
+/* TAB SWITCHING */
 function switchTab(tab){
-  // Blur any active input so Android/iOS keyboard stays closed cleanly
-  if(document.activeElement && document.activeElement.blur)document.activeElement.blur();
   $('liveDropDown')?.classList.remove('show');
-
   state.activeTab=tab;saveLocal();
   ['live','stock','folder','chat'].forEach(t=>{
     const cap=t.charAt(0).toUpperCase()+t.slice(1);
@@ -1123,16 +1129,17 @@ function switchTab(tab){
   }
 }
 
-/* TAB 1: LIVE DROP SCANNER + MULTI-COLOR PERSISTENT DROPDOWN + LIVE HISTORY CHECK */
+/* TAB 1: EXACT VARIANT MATCHING & +1 AUTO-ACCUMULATION */
 function addLiveDropItem(p,v,delta){
   if(!currentBatch.date)currentBatch.date=todayIso();
   const items=currentBatch.items;
-  const eKey=v.pCode?('p:'+v.pCode):('c:'+p.shortCode+'__'+(v.color||'-'));
+  const cleanColor=(v.color&&v.color!=='-')?String(v.color).trim():'';
+  const eKey=v.pCode?('p:'+normCode(v.pCode)):('c:'+normCode(p.shortCode)+'__'+(cleanColor||'-'));
   const prev=items[eKey]?{...items[eKey]}:null;
 
   const cur=items[eKey]||{
     shortCode:p.shortCode,name:p.name||p.shortCode,
-    color:(v.color&&v.color!=='-')?v.color:'',
+    color:cleanColor,
     pCode:v.pCode||'',barcode:v.barcode||'',
     group:detectItemGroup(p.shortCode,p.name),
     note:'',qty:0,confirmedQty:0,t:Date.now()
@@ -1150,6 +1157,7 @@ function addLiveDropItem(p,v,delta){
 
   hlEntryKey=eKey;
   saveLocal();scheduleDataPush();renderAll();
+  return cur.qty;
 }
 
 function editItemNoteTag(eKey){
@@ -1182,19 +1190,21 @@ function processScannedBarcode(raw,mode){
     onStockConfirmScan();
     return;
   }
-  let hit=codeIndex.get(q);
-  if(!hit){
-    const p=catalog.find(x=>normCode(x.shortCode)===q);
-    if(p)hit={p,v:p.variants[0]||{pCode:'',barcode:'',color:'-'}};
-  }
+
+  // 1. Priority: Exact Barcode or Exact P-Code match (gets exact Color/Size!)
+  let hit=barcodeExactMap.get(q);
+  // 2. Fallback: Exact ShortCode match
+  if(!hit)hit=shortCodeMap.get(q);
+
   if(hit){
-    addLiveDropItem(hit.p,hit.v,1);beep(true);
+    const newQty=addLiveDropItem(hit.p,hit.v,1);beep(true);
     showLiveCodeVerify(hit.p.shortCode);
-    toast(`✓ ទម្លាក់ ${hit.p.shortCode}${hit.v.color&&hit.v.color!=='-'?' ('+hit.v.color+')':''}`);
+    const colTxt=(hit.v.color&&hit.v.color!=='-')?` [${hit.v.color}]`:'';
+    toast(`✓ ${hit.p.shortCode}${colTxt} ➔ = ${newQty}`);
   }else{
-    addLiveDropItem({shortCode:q,name:q},{pCode:'',barcode:'',color:'-'},1);beep(true);
+    const newQty=addLiveDropItem({shortCode:q,name:q},{pCode:'',barcode:q,color:'-'},1);beep(true);
     showLiveCodeVerify(q);
-    toast(`✓ ទម្លាក់ ${q}`);
+    toast(`✓ ${q} ➔ = ${newQty}`);
   }
 }
 
@@ -1202,7 +1212,6 @@ function onLiveScanEnter(){
   const inp=$('liveScanInput'), raw=(inp?.value||'').trim();
   if(!raw)return;
   inp.value='';$('liveDropDown')?.classList.remove('show');
-  if(document.activeElement)document.activeElement.blur();
   processScannedBarcode(raw,'live');
 }
 
@@ -1271,13 +1280,14 @@ function onLiveSearchTyping(){
   `;
 
   d.innerHTML=headerHtml + matches.map(({p,v,idx})=>{
-    const eKey=v.pCode?('p:'+v.pCode):('c:'+p.shortCode+'__'+(v.color||'-'));
+    const cleanColor=(v.color&&v.color!=='-')?String(v.color).trim():'';
+    const eKey=v.pCode?('p:'+normCode(v.pCode)):('c:'+normCode(p.shortCode)+'__'+(cleanColor||'-'));
     const curQty=currentBatch.items?.[eKey]?.qty||0;
     return `
       <div class="it ${curQty>0?'picked':''}" onclick="pickLiveVariantKeepOpen('${esc(p.shortCode)}',${idx})">
         <div>
           <strong style="color:var(--br);font-size:15px">${esc(p.shortCode)}</strong>
-          ${v.color&&v.color!=='-'?` • <span style="color:#0369a1;font-weight:800">${esc(v.color)}</span>`:''}
+          ${cleanColor?` • <span style="color:#0369a1;font-weight:800">${esc(cleanColor)}</span>`:''}
           <div style="font-size:11.5px;color:var(--mut)">${esc(p.name)}</div>
         </div>
         <span style="background:${curQty>0?'#15803d':'var(--cream)'};color:${curQty>0?'#fff':'var(--br)'};border:1px solid #decbb6;font-size:12px;font-weight:800;padding:5px 10px;border-radius:9px">
@@ -1293,17 +1303,15 @@ function pickLiveVariantKeepOpen(sc,idx){
   const p=catalog.find(x=>x.shortCode===sc);if(!p)return;
   const v=p.variants[idx]||p.variants[0]||{pCode:'',barcode:'',color:'-'};
   addLiveDropItem(p,v,1);beep(true);
-  // Keep dropdown open so user can pick multiple colors continuously!
   onLiveSearchTyping();
 }
 
 function closeLiveVariantDropdown(){
   $('liveDropDown')?.classList.remove('show');
   if($('liveScanInput'))$('liveScanInput').value='';
-  if(document.activeElement)document.activeElement.blur();
 }
 
-/* FAST CAMERA BARCODE SCANNER (HTML5-QRCODE) */
+/* FAST CAMERA BARCODE SCANNER */
 let html5QrScanner=null, camTargetMode='live';
 async function openCameraScanner(mode){
   camTargetMode=mode;
@@ -1340,7 +1348,6 @@ function onStockConfirmScan(){
   const inp=$('stockConfirmInput'), raw=(inp?.value||'').trim();
   if(!raw)return;
   inp.value='';
-  if(document.activeElement)document.activeElement.blur();
   const q=normCode(raw);
 
   const entries=Object.entries(currentBatch.items||{});
@@ -1360,7 +1367,7 @@ function onStockConfirmScan(){
 
   it.confirmedQty=(it.confirmedQty||0)+1;
   saveLocal();scheduleDataPush();renderAll();beep(true);
-  toast(`✓ Confirm ${it.shortCode} (${it.confirmedQty}/${it.qty})`);
+  toast(`✓ Confirm ${it.shortCode}${it.color?' ['+it.color+']':''} (${it.confirmedQty}/${it.qty})`);
 }
 
 function confirmItemStep(eKey){
@@ -1394,7 +1401,6 @@ function renderFolderView(){
   const delAllBtn=$('deleteAllFolderBtn');
   if(delAllBtn)delAllBtn.style.display=archivedBatches.length?'inline-flex':'none';
 
-  // Summary box when searching a code
   const sumBox=$('folderCodeSummaryBox');
   if(q && sumBox){
     const matchedDays=[];
@@ -1739,9 +1745,7 @@ function exportBatchExcel(batchObj,prefix){
   XLSX.writeFile(wb,`${prefix}_${batchObj.date||todayIso()}.xlsx`);
 }
 
-/* =========================================================================
-   REAL VOICE AUDIO RECORDER & PLAYBACK IN TEAM CHAT (WORKS ON ALL ANDROID/iOS)
-   ========================================================================= */
+/* REAL VOICE AUDIO RECORDER & PLAYBACK IN TEAM CHAT */
 function setChatRole(r){
   state.chatRole=r==='stock'?'stock':'live';saveLocal();
   $('roleLiveBtn')?.classList.toggle('active',state.chatRole==='live');
@@ -1823,7 +1827,6 @@ async function sendChatMessage(){
   const inp=$('chatInput'), text=(inp?.value||'').trim();
   if(!text)return;
   inp.value='';
-  if(document.activeElement)document.activeElement.blur();
   await postChatPayload(text,'','');
 }
 
