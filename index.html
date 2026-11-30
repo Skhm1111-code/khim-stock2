@@ -210,7 +210,16 @@ main{width:100%;padding:10px 12px 48px}
 .ch{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1.5px dashed #e6dcd0;gap:8px}
 .ctitle{font-size:17px;font-weight:800;color:var(--br)}
 .csub{font-size:11px;font-weight:600;color:var(--mut);margin-top:2px}
-.cdate{font-size:11.5px;font-weight:800;color:var(--br);background:var(--cream);border:1px solid #decbb6;padding:4px 9px;border-radius:9px;white-space:nowrap}
+
+/* INTERACTIVE DATE PICKER BADGE */
+.date-picker-badge{
+  position:relative;display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:800;color:var(--br);background:var(--cream);
+  border:1.5px solid #decbb6;padding:5px 10px;border-radius:10px;white-space:nowrap;cursor:pointer;
+}
+.date-picker-badge input[type="date"]{
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
+}
 
 .item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:10px;transition:background .15s}
 .item-row:last-child{border-bottom:none}
@@ -480,7 +489,6 @@ main{width:100%;padding:10px 12px 48px}
           <button type="button" class="grp-btn" id="grpAccBtn" onclick="setGroupFilter('acc')">គ្រឿងសារី/កាបូប</button>
         </div>
 
-        <!-- ប្រអប់ស្កែន & ស៊ើច (ចុចលើប្រអប់ ឬរូប Keyboard ដើម្បីវាយអក្សរ • ឬបាញ់ម៉ាស៊ីនស្កែនភ្លាមៗដោយមិនបាច់ចុច) -->
         <div class="sw">
           <div class="glass-search">
             <input type="text" id="liveScanInput" inputmode="text" enterkeyhint="search" placeholder="បាញ់ម៉ាស៊ីនស្កែន Auto ឬ ចុចទីនេះវាយកូដ..." autocomplete="off">
@@ -503,9 +511,13 @@ main{width:100%;padding:10px 12px 48px}
           <div class="ch">
             <div>
               <div class="ctitle">VH Shop • បញ្ជីទម្លាក់ពីឡាយ</div>
-              <div class="csub">ស្កែនចំ Barcode ណា ចូលពណ៌នោះ Auto • ស្កែន ២ ដងបូក +2</div>
+              <div class="csub">ស្កែនថ្ងៃណាលោតថ្ងៃហ្នឹង Auto • ចុចលើថ្ងៃទីដើម្បីកំណត់ថ្ងៃ</div>
             </div>
-            <div class="cdate" id="liveCardDate">—</div>
+            <label class="date-picker-badge" title="ចុចដើម្បីកំណត់ថ្ងៃទី">
+              <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="liveCardDate">—</span>
+              <input type="date" id="liveDateInput" onchange="onManualDateChange(this.value)">
+            </label>
           </div>
 
           <div id="liveReceiptList" style="padding:4px 0"></div>
@@ -808,14 +820,15 @@ let state={
   enableGroupSplit:true,
   groupFilter:'all',
   pinCode:'1111',
+  manualDateLocked:false,
   catalogUpdatedAt:0,
   dataUpdatedAt:0,
   lastSeenChatTs:0
 };
 
 let catalog=[];
-let barcodeExactMap=new Map(); // Exact barcode / P-code -> {p, v} (exact color/size!)
-let shortCodeMap=new Map();    // ShortCode -> {p, v}
+let barcodeExactMap=new Map();
+let shortCodeMap=new Map();
 let currentBatch={date:todayIso(),items:{}};
 let archivedBatches=[];
 let chatMessages=[];
@@ -823,9 +836,44 @@ let undoStack=[];
 let hlEntryKey='';
 let editingArchiveId=null;
 
-const LOCAL_STATE_KEY='vh_shop_state_v4';
+const LOCAL_STATE_KEY='vh_shop_state_v5';
 const LOCAL_CAT_KEY='vh_shop_cat_v1';
 const LOCAL_DATA_KEY='vh_shop_data_v1';
+
+/* AUTO-ROLLOVER OR SYNC DATE TO TODAY WHEN SCANNING/OPENING ON NEW DAY */
+function ensureCurrentBatchDateIsToday(forceAuto=true){
+  const tIso=todayIso();
+  if(!currentBatch || !currentBatch.items)currentBatch={date:tIso,items:{}};
+  if(!currentBatch.date)currentBatch.date=tIso;
+
+  // If user didn't manually lock a custom date and stored date is behind today
+  if(forceAuto && !state.manualDateLocked && currentBatch.date !== tIso){
+    const oldItems=Object.values(currentBatch.items||{});
+    if(oldItems.length>0){
+      // Save yesterday's leftover batch safely into Archived Folder before starting today's date!
+      archivedBatches.unshift({
+        id:'arc_auto_'+Date.now(),
+        date:currentBatch.date,
+        completedAt:Date.now(),
+        items:JSON.parse(JSON.stringify(currentBatch.items))
+      });
+      currentBatch={date:tIso,items:{}};
+      toast(`✓ រក្សាទុកបញ្ជីថ្ងៃចាស់ចូល Folder & បើកថ្ងៃថ្មី (${fmtShortDate(tIso)})`);
+    }else{
+      currentBatch.date=tIso;
+    }
+    saveLocal();
+    scheduleDataPush();
+  }
+}
+
+function onManualDateChange(newIso){
+  if(!newIso)return;
+  currentBatch.date=newIso;
+  state.manualDateLocked=(newIso !== todayIso());
+  saveLocal();scheduleDataPush();renderAll();
+  toast(`✓ បានកំណត់ថ្ងៃទី ${fmtShortDate(newIso)}`);
+}
 
 function loadLocal(){
   try{
@@ -841,7 +889,7 @@ function loadLocal(){
       if(Array.isArray(d.archivedBatches))archivedBatches=d.archivedBatches;
     }
   }catch(_){}
-  if(!currentBatch||!currentBatch.items)currentBatch={date:todayIso(),items:{}};
+  ensureCurrentBatchDateIsToday(true);
   buildCodeIndex();
 }
 
@@ -892,9 +940,7 @@ function toast(msg,type='ok'){
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2200);
 }
 
-/* =========================================================================
-   ULTRA-SMOOTH HARDWARE BARCODE SCANNER ENGINE (ANTI-COLLISION + FAST RAPID FIRE)
-   ========================================================================= */
+/* ULTRA-SMOOTH HARDWARE BARCODE SCANNER ENGINE */
 let hwScanBuf='';
 let hwScanTimer=null;
 
@@ -914,7 +960,6 @@ document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const activeEl=document.activeElement;
   const tag=(activeEl?.tagName||'').toUpperCase();
-  // បើអ្នកប្រើកំពុងចុច Select លើ Input ដោយផ្ទាល់ ទុកឱ្យ Input ទទួលតួអក្សរតាមធម្មតា
   if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT')return;
 
   if(e.key==='Enter' || e.key==='Tab'){
@@ -932,7 +977,6 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();
     hwScanBuf+=e.key;
     clearTimeout(hwScanTimer);
-    // Auto-flush ប្រសិនបើម៉ាស៊ីនស្កែនខ្លះមិនផ្ញើ Enter មកជាមួយ (140ms ក្រោយតួអក្សរចុងក្រោយ)
     hwScanTimer=setTimeout(()=>{
       if(hwScanBuf.length>=3)flushHwScannerBuffer();
       else hwScanBuf='';
@@ -1003,6 +1047,7 @@ async function syncAllFromCloud(notify=false){
         if(!currentBatch.items)currentBatch.items={};
         if(Array.isArray(dData.archivedBatches))archivedBatches=dData.archivedBatches;
         state.dataUpdatedAt=dData.updatedAt||Date.now();
+        ensureCurrentBatchDateIsToday(true);
         saveLocal();
       }
     }
@@ -1129,9 +1174,12 @@ function switchTab(tab){
   }
 }
 
-/* TAB 1: EXACT VARIANT MATCHING & +1 AUTO-ACCUMULATION */
+/* TAB 1: EXACT VARIANT MATCHING & AUTO-TODAY STAMPING */
 function addLiveDropItem(p,v,delta){
+  // Always ensure date is updated to today unless user locked a custom date
+  ensureCurrentBatchDateIsToday(true);
   if(!currentBatch.date)currentBatch.date=todayIso();
+
   const items=currentBatch.items;
   const cleanColor=(v.color&&v.color!=='-')?String(v.color).trim():'';
   const eKey=v.pCode?('p:'+normCode(v.pCode)):('c:'+normCode(p.shortCode)+'__'+(cleanColor||'-'));
@@ -1191,20 +1239,18 @@ function processScannedBarcode(raw,mode){
     return;
   }
 
-  // 1. Priority: Exact Barcode or Exact P-Code match (gets exact Color/Size!)
   let hit=barcodeExactMap.get(q);
-  // 2. Fallback: Exact ShortCode match
   if(!hit)hit=shortCodeMap.get(q);
 
   if(hit){
     const newQty=addLiveDropItem(hit.p,hit.v,1);beep(true);
     showLiveCodeVerify(hit.p.shortCode);
     const colTxt=(hit.v.color&&hit.v.color!=='-')?` [${hit.v.color}]`:'';
-    toast(`✓ ${hit.p.shortCode}${colTxt} ➔ = ${newQty}`);
+    toast(`✓ ${hit.p.shortCode}${colTxt} (${fmtShortDate(currentBatch.date)}) ➔ = ${newQty}`);
   }else{
     const newQty=addLiveDropItem({shortCode:q,name:q},{pCode:'',barcode:q,color:'-'},1);beep(true);
     showLiveCodeVerify(q);
-    toast(`✓ ${q} ➔ = ${newQty}`);
+    toast(`✓ ${q} (${fmtShortDate(currentBatch.date)}) ➔ = ${newQty}`);
   }
 }
 
@@ -1242,7 +1288,7 @@ function showLiveCodeVerify(code){
   const pastTxt=pastHits.length?pastHits.map(h=>`ថ្ងៃ ${fmtShortDate(h.date)} (${h.qty})`).join(', '):'គ្មាន';
   box.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
-      <strong style="font-size:12.5px;color:#1e3a8a">ឆែកកូដ ${esc(q)}៖ ${todayQty>0?`ថ្ងៃនេះទម្លាក់រួច (${todayQty})`:'ថ្ងៃនេះមិនទាន់ទម្លាក់'}</strong>
+      <strong style="font-size:12.5px;color:#1e3a8a">ឆែកកូដ ${esc(q)}៖ ${todayQty>0?`ថ្ងៃ ${fmtShortDate(currentBatch.date)} ទម្លាក់រួច (${todayQty})`:'មិនទាន់ទម្លាក់'}</strong>
       <button type="button" onclick="$('liveVerifyBox').classList.remove('show')" style="border:none;background:transparent;font-weight:800;color:#1e3a8a;font-size:15px">×</button>
     </div>
     <div style="font-size:11.5px;font-weight:700;color:#1d4ed8">ប្រវត្តិទម្លាក់ថ្ងៃមុនៗ៖ ${esc(pastTxt)}</div>
@@ -1389,6 +1435,7 @@ function archiveAndRestartDay(){
   });
 
   currentBatch={date:todayIso(),items:{}};
+  state.manualDateLocked=false;
   undoStack=[];hlEntryKey='';
   saveLocal();scheduleDataPush();renderAll();
   toast('✓ រក្សាទុកចូល Folder រួចរាល់ & ចាប់ផ្តើមថ្ងៃថ្មី!');
@@ -1414,7 +1461,7 @@ function renderFolderView(){
     sumBox.innerHTML=`
       <div style="font-size:12.5px;font-weight:800;color:#1e3a8a">លទ្ធផលស្វែងរក "${esc(q.toUpperCase())}"៖</div>
       <div style="font-size:12px;font-weight:700;color:#1d4ed8;margin-top:2px">
-        • កញ្ចប់ថ្ងៃនេះ: <strong>${todayQty>0?`ទម្លាក់រួច (${todayQty})`:'មិនទាន់ទម្លាក់'}</strong><br>
+        • កញ្ចប់ថ្ងៃ ${fmtShortDate(currentBatch.date)}: <strong>${todayQty>0?`ទម្លាក់រួច (${todayQty})`:'មិនទាន់ទម្លាក់'}</strong><br>
         • ថ្ងៃចាស់ៗក្នុង Folder: <strong>${matchedDays.length?matchedDays.map(d=>`${fmtShortDate(d.date)} (${d.qty})`).join(', '):'គ្មាន'}</strong>
       </div>
     `;
@@ -1557,7 +1604,10 @@ function renderLiveView(){
     entries=entries.filter(([,it])=>(it.group||detectItemGroup(it.shortCode,it.name))===state.groupFilter);
   }
 
-  $('liveCardDate').textContent=fmtShortDate(currentBatch.date||todayIso());
+  const activeIso=currentBatch.date||todayIso();
+  $('liveCardDate').textContent=fmtShortDate(activeIso);
+  if($('liveDateInput'))$('liveDateInput').value=activeIso;
+
   const totQty=entries.reduce((s,[,x])=>s+(x.qty||0),0);
   $('liveFootStats').textContent=`ចំនួនមុខទំនិញ: ${entries.length} មុខ`;
   $('liveFootTotal').textContent=`= ${totQty}`;
