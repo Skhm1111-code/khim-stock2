@@ -40,6 +40,7 @@ html,body{
   width:100%;min-height:100vh;
   background:var(--bg);
   color:var(--tx);overflow-x:hidden;
+  transition:background .2s ease,color .2s ease;
 }
 button,input,select,textarea,label{touch-action:manipulation}
 .ico{width:16px;height:16px;display:inline-block;vertical-align:-3px;flex-shrink:0}
@@ -50,17 +51,17 @@ button,input,select,textarea,label{touch-action:manipulation}
 .workspace-grid{width:100%;max-width:620px;display:flex;flex-direction:column}
 
 @media (min-width: 920px){
-  body{padding:16px;background:linear-gradient(135deg,#e7ddd2 0%,#d8cab9 100%)}
+  body{padding:16px;background:var(--bg)}
   .app-shell{
     max-width:1180px;min-height:calc(100vh - 32px);margin:0 auto;
-    background:#fbf8f4;border-radius:24px;border:1.5px solid #d6c5b3;
-    box-shadow:0 24px 60px rgba(44,24,16,.18);
+    background:var(--card);border-radius:24px;border:1.5px solid var(--bd);
+    box-shadow:0 24px 60px rgba(0,0,0,.14);
     flex-direction:row;align-items:stretch;overflow:hidden;
   }
   .mobile-only-hdr,.mobile-nav-wrap{display:none !important}
   .mac-sidebar{
-    display:flex;flex-direction:column;width:255px;flex-shrink:0;
-    background:#f8efe4;border-right:1.5px solid #e2d4c3;padding:18px 14px;
+    display:flex;flex-direction:column;width:265px;flex-shrink:0;
+    background:var(--cream);border-right:1.5px solid var(--bd);padding:18px 14px;
   }
   .mac-lights{display:flex;gap:7px;margin-bottom:18px;padding-left:4px}
   .mac-dot{width:12px;height:12px;border-radius:50%}
@@ -72,28 +73,26 @@ button,input,select,textarea,label{touch-action:manipulation}
     font-size:13.5px;font-weight:800;color:var(--mut);cursor:pointer;
     display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;text-align:left;
   }
-  .mac-nav-btn:hover{background:rgba(59,35,20,.06);color:var(--br)}
-  .mac-nav-btn.active{background:linear-gradient(180deg,var(--br2),var(--br));color:var(--cream);box-shadow:0 4px 12px rgba(59,35,20,.22)}
-  .mac-pill{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e6dcd0;color:var(--br)}
-  .mac-nav-btn.active .mac-pill{background:rgba(255,255,255,.22);color:#fef08a}
+  .mac-nav-btn:hover{background:rgba(0,0,0,.05);color:var(--br)}
+  .mac-nav-btn.active{background:var(--br);color:var(--cream);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+  .mac-pill{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--cream2);color:var(--br)}
+  .mac-nav-btn.active .mac-pill{background:rgba(255,255,255,.24);color:#fef08a}
 
-  .workspace-grid{
-    max-width:none;flex:1;display:block;overflow:hidden;
-  }
+  .workspace-grid{max-width:none;flex:1;display:block;overflow:hidden}
   .main-pane{padding:22px 28px;overflow-y:auto;max-height:calc(100vh - 32px)}
 }
 
 /* COMPACT HEADER */
 .hdr{
-  width:100%;max-width:620px;background:#ffffff;
+  width:100%;max-width:620px;background:var(--card);
   padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;
-  border-bottom:1.5px solid #e6dcd0;
+  border-bottom:1.5px solid var(--bd);
   position:sticky;top:0;z-index:60;transform:translateZ(0);
 }
 .brand{display:flex;align-items:center;gap:8px}
 .vh-badge-logo{
   width:36px;height:36px;border-radius:10px;background:var(--cream);
-  border:1.5px solid #decbb6;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;
+  border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;
 }
 .btitle{font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;font-size:16px;font-weight:800;color:var(--br);line-height:1.1}
 .bsub{display:flex;align-items:center;gap:4px;margin-top:2px;flex-wrap:wrap}
@@ -104,7 +103,7 @@ button,input,select,textarea,label{touch-action:manipulation}
 .sync-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
 .hdr-actions{display:flex;align-items:center;gap:5px}
 .icon-btn{
-  width:34px;height:34px;border-radius:10px;border:1.5px solid #e6dcd0;
+  width:34px;height:34px;border-radius:10px;border:1.5px solid var(--bd);
   background:var(--cream);color:var(--br);
   display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;
 }
@@ -116,8 +115,8 @@ button,input,select,textarea,label{touch-action:manipulation}
 .nav-wrap{width:100%;max-width:620px;padding:6px 10px 0;position:sticky;top:52px;z-index:50;background:var(--bg);transform:translateZ(0)}
 .nav-bar{
   display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
-  background:#ffffff;padding:4px;border-radius:14px;border:1.5px solid #e6dcd0;
-  box-shadow:0 3px 10px rgba(59,35,20,.05);
+  background:var(--card);padding:4px;border-radius:14px;border:1.5px solid var(--bd);
+  box-shadow:0 3px 10px rgba(0,0,0,.05);
 }
 .nav-tab{
   border:none;background:transparent;border-radius:10px;padding:7px 4px;
@@ -145,15 +144,15 @@ main{width:100%;padding:8px 10px 44px}
 .sw{position:relative;margin-bottom:8px}
 .glass-search{
   display:flex;align-items:center;height:46px;border-radius:999px;
-  background:#ffffff;border:2px solid #decbb6;
-  box-shadow:0 3px 10px rgba(59,35,20,.06);
+  background:var(--card);border:2px solid var(--bd);
+  box-shadow:0 3px 10px rgba(0,0,0,.06);
   padding:0 5px 0 13px;gap:4px;
 }
 .glass-search:focus-within{border-color:var(--br);box-shadow:0 0 0 3px rgba(59,35,20,.12)}
 .glass-search input{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:14px;font-weight:800;color:var(--tx);outline:none}
-.glass-search input::placeholder{color:#8c7a6b;font-weight:600;font-size:11.5px}
+.glass-search input::placeholder{color:var(--mut);font-weight:600;font-size:11.5px}
 .cam-scan-btn{
-  width:34px;height:34px;border-radius:999px;border:1.5px solid #decbb6;
+  width:34px;height:34px;border-radius:999px;border:1.5px solid var(--bd);
   background:var(--cream);color:var(--br);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
 }
 .glass-btn{
@@ -163,33 +162,33 @@ main{width:100%;padding:8px 10px 44px}
 
 /* MULTI-COLOR VARIANT DROPDOWN */
 .drop{
-  position:absolute;top:50px;left:0;right:0;background:#ffffff;
+  position:absolute;top:50px;left:0;right:0;background:var(--card);
   border:2px solid var(--br);border-radius:16px;
-  box-shadow:0 16px 36px rgba(59,35,20,.22);z-index:85;max-height:330px;overflow-y:auto;display:none;
+  box-shadow:0 16px 36px rgba(0,0,0,.22);z-index:85;max-height:330px;overflow-y:auto;display:none;
 }
 .drop.show{display:block}
 .drop-sticky-hdr{
-  position:sticky;top:0;background:var(--cream);padding:7px 10px;border-bottom:1.5px solid #decbb6;
+  position:sticky;top:0;background:var(--cream);padding:7px 10px;border-bottom:1.5px solid var(--bd);
   display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:5;
 }
 .drop-done-btn{
   border:none;background:var(--br);color:var(--cream);font-size:11px;font-weight:800;
   padding:4px 10px;border-radius:999px;cursor:pointer;
 }
-.it{padding:9px 12px;border-bottom:1px solid #f3ece4;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:6px}
+.it{padding:9px 12px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:6px}
 .it:active{background:var(--cream2)}
-.it.picked{background:#f0fdf4}
+.it.picked{background:rgba(21,128,61,.1)}
 
 /* LIVE VERIFY BANNER */
 .live-verify-box{
-  display:none;background:#eff6ff;border:1.5px solid #3b82f6;border-radius:12px;
+  display:none;background:var(--blues);border:1.5px solid #3b82f6;border-radius:12px;
   padding:9px 11px;margin-bottom:8px;
 }
 .live-verify-box.show{display:block}
 
 /* COMPACT NOTEBOOK / RECEIPT CARD VIEW */
-.card{background:#fffdfb;border:1.5px solid #decbb6;border-radius:16px;padding:12px 11px;box-shadow:0 4px 14px rgba(59,35,20,.04)}
-.ch{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1.5px dashed #e6dcd0;gap:6px}
+.card{background:var(--card);border:1.5px solid var(--bd);border-radius:16px;padding:12px 11px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1.5px dashed var(--bd);gap:6px}
 .ctitle{font-size:15px;font-weight:800;color:var(--br)}
 .csub{font-size:10.5px;font-weight:700;color:var(--g);margin-top:2px;display:flex;align-items:center;gap:4px}
 
@@ -197,51 +196,41 @@ main{width:100%;padding:8px 10px 44px}
 .date-picker-badge{
   position:relative;display:inline-flex;align-items:center;gap:4px;
   font-size:11.5px;font-weight:800;color:var(--br);background:var(--cream);
-  border:1.5px solid #decbb6;padding:4px 8px;border-radius:9px;white-space:nowrap;cursor:pointer;
+  border:1.5px solid var(--bd);padding:4px 8px;border-radius:9px;white-space:nowrap;cursor:pointer;
 }
 .date-picker-badge input[type="date"]{
   position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
 }
 
-/* ITEM ROW: CODE + FULL PRODUCT NAME ON TOP, COLOR/SIZE CLEARLY BELOW */
-.item-row{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid #f2ebe3;gap:8px;border-radius:10px}
+/* ITEM ROW */
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid var(--bd);gap:8px;border-radius:10px}
 .item-row:last-child{border-bottom:none}
 .item-row.hl{background:var(--cream)}
-.icode-title{
-  font-size:14.5px;font-weight:800;color:var(--br);
-  line-height:1.3;word-break:break-word;
-}
-.iname-inline{
-  font-weight:700;color:var(--tx);
-}
-.icolor-sub{
-  margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;
-  font-size:12px;font-weight:800;color:#0369a1;
-}
+.icode-title{font-size:14.5px;font-weight:800;color:var(--br);line-height:1.3;word-break:break-word}
+.iname-inline{font-weight:700;color:var(--tx)}
+.icolor-sub{margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--blue)}
 .color-pill{
   display:inline-flex;align-items:center;gap:4px;
-  background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;
+  background:var(--blues);color:var(--blue);border:1px solid rgba(3,105,161,.28);
   padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:800;
 }
-.color-pill.none{
-  background:#f5f0ea;color:#78685c;border-color:#e6dcd0;font-weight:700;
-}
+.color-pill.none{background:var(--cream);color:var(--mut);border-color:var(--bd);font-weight:700}
 .row-tools{display:flex;align-items:center;gap:5px;margin-top:5px;flex-wrap:wrap}
 .note-tag{
   display:inline-flex;align-items:center;gap:3px;
   font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;
   background:#fef3c7;color:#92400e;border:1px solid #fcd34d;cursor:pointer;
 }
-.note-tag.empty{background:#f3ece4;color:var(--mut);border-color:#e6dcd0}
+.note-tag.empty{background:var(--cream);color:var(--mut);border-color:var(--bd)}
 .edit-code-chip{
   display:inline-flex;align-items:center;gap:3px;
   font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;
-  background:var(--cream);color:var(--br);border:1px solid #decbb6;cursor:pointer;
+  background:var(--cream);color:var(--br);border:1px solid var(--bd);cursor:pointer;
 }
 
 .vr{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.qc{display:flex;align-items:center;gap:2px;background:var(--cream);padding:2px;border-radius:8px;border:1px solid #decbb6}
-.qb{width:27px;height:27px;border:none;border-radius:6px;background:#ffffff;color:var(--br);font-size:15px;font-weight:800;cursor:pointer}
+.qc{display:flex;align-items:center;gap:2px;background:var(--cream);padding:2px;border-radius:8px;border:1px solid var(--bd)}
+.qb{width:27px;height:27px;border:none;border-radius:6px;background:var(--card);color:var(--br);font-size:15px;font-weight:800;cursor:pointer}
 .qb.p{background:var(--br);color:var(--cream)}
 .qi{width:32px;border:none;background:transparent;text-align:center;font-size:14px;font-weight:800;color:var(--tx);outline:none}
 
@@ -249,9 +238,9 @@ main{width:100%;padding:8px 10px 44px}
 .foot-stats{font-size:12px;font-weight:700;color:var(--mut)}
 .foot-big{font-size:21px;font-weight:800;color:var(--br)}
 
-/* PRIMARY CONFIRM & SAVE ACTION BAR */
+/* PRIMARY STAGE SAVE BOXES */
 .save-confirm-box{
-  margin-top:10px;background:#f0fdf4;border:1.8px solid #16a34a;border-radius:14px;padding:10px;
+  margin-top:10px;background:var(--gs);border:1.8px solid #16a34a;border-radius:14px;padding:10px;
 }
 .save-confirm-btn{
   width:100%;padding:12px;border:none;border-radius:11px;
@@ -261,53 +250,59 @@ main{width:100%;padding:8px 10px 44px}
   box-shadow:0 4px 12px rgba(21,128,61,.25);
 }
 .save-confirm-btn:active{transform:scale(.98)}
+.save-confirm-btn.stage1{
+  background:linear-gradient(180deg,#0284c7,#0369a1);
+  box-shadow:0 4px 12px rgba(3,105,161,.25);
+}
 
-.bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;margin-top:9px}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
 .ab{
-  background:#ffffff;border:1.5px solid #decbb6;border-radius:11px;
+  background:var(--card);border:1.5px solid var(--bd);border-radius:11px;
   padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   cursor:pointer;font-size:10.5px;font-weight:800;color:var(--br);
 }
 .ab:active{transform:scale(.97)}
-.ab.tg{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
+.ab.tg{background:var(--blues);border-color:#7dd3fc;color:var(--blue)}
 .ab.br{background:var(--br);border-color:var(--br);color:var(--cream)}
 
-/* TAB 2: COMPACT 100% FIT WAREHOUSE CONFIRM LIST */
+/* TAB 2: WAREHOUSE CONFIRM LIST (STAGE 2 PERSISTENT) */
 .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.kpi-card{background:#ffffff;border:1.5px solid #e6dcd0;border-radius:12px;padding:7px 4px;text-align:center}
+.kpi-card{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:7px 4px;text-align:center}
 .kpi-lbl{font-size:10px;font-weight:700;color:var(--mut)}
 .kpi-val{font-size:17px;font-weight:800;margin-top:1px;color:var(--br)}
 .kpi-val.ok{color:var(--g)}
 .kpi-val.wait{color:var(--org)}
 
-.stock-list-card{background:#ffffff;border:1.5px solid #decbb6;border-radius:14px;overflow:hidden}
+.stock-list-card{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;overflow:hidden}
 .stock-list-hdr{
-  display:grid;grid-template-columns:1.6fr 0.7fr 0.9fr;gap:4px;
-  background:var(--cream);padding:8px 10px;border-bottom:1.5px solid #decbb6;
+  display:grid;grid-template-columns:1.55fr 0.7fr 0.95fr;gap:4px;
+  background:var(--cream);padding:8px 10px;border-bottom:1.5px solid var(--bd);
   font-size:11px;font-weight:800;color:var(--br);
 }
 .stock-row{
-  display:grid;grid-template-columns:1.6fr 0.7fr 0.9fr;gap:4px;align-items:center;
-  padding:9px 10px;border-bottom:1px solid #f4ece4;
+  display:grid;grid-template-columns:1.55fr 0.7fr 0.95fr;gap:4px;align-items:center;
+  padding:9px 10px;border-bottom:1px solid var(--bd);
 }
 .stock-row:last-child{border-bottom:none}
-.stock-row.row-done{background:#f0fdf4}
+.stock-row.row-done{background:rgba(21,128,61,.12)}
+.stock-row.row-partial{background:rgba(217,119,6,.1)}
 .s-code{font-size:13.5px;font-weight:800;color:var(--br);line-height:1.25}
 .s-name{font-weight:700;color:var(--tx)}
-.s-color-line{font-size:11.5px;font-weight:800;color:#0369a1;margin-top:2px}
+.s-color-line{font-size:11.5px;font-weight:800;color:var(--blue);margin-top:2px}
+.s-date-tag{font-size:10px;font-weight:700;color:var(--mut);margin-top:1px}
 .s-ratio{text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800}
 
 .cfm-btn{
-  border:none;border-radius:8px;padding:7px 8px;font-size:11px;font-weight:800;
+  border:none;border-radius:8px;padding:7px 6px;font-size:10.5px;font-weight:800;
   cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:100%;
 }
 .cfm-btn.pending{background:var(--orgs);color:#b45309;border:1px solid #fcd34d}
 .cfm-btn.done{background:var(--gs);color:var(--g);border:1px solid #86efac}
 
-/* TAB 3: SMART CODE LOOKUP & ARCHIVED FOLDER */
+/* TAB 3: SMART CODE LOOKUP & FINAL HISTORY */
 .folder-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .code-lookup-card{
-  background:#ffffff;border:2px solid #0369a1;border-radius:16px;padding:12px;margin-bottom:10px;
+  background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:12px;margin-bottom:10px;
   box-shadow:0 6px 18px rgba(3,105,161,.12);display:none;
 }
 .code-lookup-card.show{display:block}
@@ -315,17 +310,26 @@ main{width:100%;padding:8px 10px 44px}
   display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:8px;
 }
 .cb-chip{
-  background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:7px 9px;
+  background:var(--blues);border:1.5px solid #bae6fd;border-radius:10px;padding:7px 9px;
   display:flex;justify-content:space-between;align-items:center;gap:4px;
 }
-.cb-color{font-size:12px;font-weight:800;color:#0369a1}
-.cb-qty{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:var(--br);background:#fff;padding:2px 7px;border-radius:6px;border:1px solid #bae6fd}
+.cb-color{font-size:12px;font-weight:800;color:var(--blue)}
+.cb-qty{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:var(--br);background:var(--card);padding:2px 7px;border-radius:6px;border:1px solid #bae6fd}
 
-.folder-card{background:#ffffff;border:1.5px solid #decbb6;border-radius:14px;padding:11px;margin-bottom:8px}
-.folder-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:7px;border-bottom:1px dashed #e6dcd0}
+.folder-card{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:11px;margin-bottom:8px}
+.folder-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:7px;border-bottom:1px dashed var(--bd)}
 .f-act-btn{border:none;border-radius:7px;padding:5px 8px;font-size:10.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
-.f-act-btn.edit{background:var(--cream);color:var(--br);border:1px solid #decbb6}
+.f-act-btn.edit{background:var(--cream);color:var(--br);border:1px solid var(--bd)}
 .f-act-btn.del{background:#fee2e2;color:var(--red)}
+
+/* THEME PRESET SWATCHES */
+.theme-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px}
+.theme-swatch{
+  border:2px solid var(--bd);border-radius:11px;padding:7px 4px;text-align:center;
+  cursor:pointer;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.theme-swatch.active{border-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.25)}
+.swatch-circle{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(0,0,0,.2)}
 
 /* CAMERA BARCODE SCANNER */
 #qrReaderBox{width:100%;border-radius:14px;overflow:hidden;background:#000}
@@ -334,21 +338,20 @@ main{width:100%;padding:8px 10px 44px}
 .mbg{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .mbg.open{display:flex}
 @media(min-width:920px){.mbg{align-items:center}.sheet{border-radius:22px !important}}
-.sheet{width:100%;max-width:520px;background:#f7f2ec;border-radius:20px 20px 0 0;padding:0 14px 26px;max-height:90vh;overflow-y:auto}
-.sh{position:sticky;top:0;z-index:10;background:#f7f2ec;display:flex;justify-content:space-between;align-items:center;padding:12px 4px 8px}
+.sheet{width:100%;max-width:520px;background:var(--bg);border-radius:20px 20px 0 0;padding:0 14px 26px;max-height:90vh;overflow-y:auto}
+.sh{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 4px 8px}
 .sh h3{font-size:16px;font-weight:800;color:var(--br)}
 .sh-done{border:none;background:transparent;color:var(--br);font-size:14.5px;font-weight:800;cursor:pointer}
 .sec-hdr{font-size:11.5px;font-weight:700;color:var(--mut);margin:12px 0 5px 6px}
-.scard{background:#ffffff;border-radius:13px;overflow:hidden;border:1px solid #e6dcd0}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid #f4ece4}
+.scard{background:var(--card);border-radius:13px;overflow:hidden;border:1px solid var(--bd)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--bd)}
 .srow:last-child{border-bottom:none}
 .slbl{font-size:13px;font-weight:700;color:var(--tx)}
 .ssub{font-size:10.5px;color:var(--mut);margin-top:2px}
-.fbtn{display:inline-flex;align-items:center;gap:5px;background:var(--cream);color:var(--br);border:1px solid #decbb6;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}
-.inp{width:100%;padding:9px 10px;border:1.5px solid #decbb6;border-radius:10px;font-size:13.5px;font-weight:700;outline:none;background:#fff;color:var(--tx)}
+.fbtn{display:inline-flex;align-items:center;gap:5px;background:var(--cream);color:var(--br);border:1px solid var(--bd);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.inp{width:100%;padding:9px 10px;border:1.5px solid var(--bd);border-radius:10px;font-size:13.5px;font-weight:700;outline:none;background:var(--card);color:var(--tx)}
 .inp:focus{border-color:var(--br)}
 .btn{width:100%;padding:11px;background:var(--br);color:var(--cream);border:none;border-radius:11px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:8px}
-.btn.rd{background:#fee2e2;color:var(--red)}
 .dropzone-box{margin:10px 12px 12px;border:2px dashed var(--br2);background:var(--cream);border-radius:13px;padding:14px 10px;text-align:center;cursor:pointer}
 
 .unknown-alert-banner{
@@ -378,28 +381,28 @@ main{width:100%;padding:8px 10px 44px}
       </div>
       <div>
         <div class="btitle">VH Shop</div>
-        <div class="bsub"><span class="device-tag">MacBook / PC</span><span class="hw-pill">Zero-Loss Save</span></div>
+        <div class="bsub"><span class="device-tag">MacBook / PC</span><span class="hw-pill">3-Stage Safe</span></div>
       </div>
     </div>
 
     <button type="button" class="mac-nav-btn active" id="macTabLive" onclick="switchTab('live')">
-      <span>បន្ទប់ឡាយ (ស្កែនទម្លាក់)</span>
+      <span>1. បន្ទប់ឡាយ (ស្កែន)</span>
       <span class="mac-pill" id="macBadgeLive">0</span>
     </button>
     <button type="button" class="mac-nav-btn" id="macTabStock" onclick="switchTab('stock')">
-      <span>តារាងស្តុក (Confirm)</span>
+      <span>2. តារាងស្តុក (ទទួល)</span>
       <span class="mac-pill" id="macBadgeStock">0</span>
     </button>
     <button type="button" class="mac-nav-btn" id="macTabFolder" onclick="switchTab('folder')">
-      <span>ឆែកកូដ & ប្រវត្តិ (Folder)</span>
+      <span>3. ឆែកកូដ & ប្រវត្តិ</span>
       <span class="mac-pill" id="macBadgeFolder">0</span>
     </button>
 
-    <div style="margin-top:auto;padding-top:14px;border-top:1px solid #e2d4c3;display:flex;flex-direction:column;gap:7px">
+    <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:7px">
       <div style="font-size:11.5px;font-weight:700;color:var(--mut);padding:0 4px" id="macCatInfo">0 កូដមេ • Auto-Saved</div>
       <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="openAddNewCodeModal('')">+ បង្កើតកូដថ្មី (Add Code)</button>
-      <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="openM('settingsModal')">ទម្លាក់ File កូដថ្មី / Settings</button>
-      <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="shareAppOrReport()">Share Link VH Shop</button>
+      <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="openM('settingsModal')">ពណ៌ App & File កូដថ្មី</button>
+      <button type="button" class="fbtn" style="width:100%;justify-content:center" onclick="exportAllBackupJson()">Backup File ទាំងអស់</button>
     </div>
   </aside>
 
@@ -417,8 +420,8 @@ main{width:100%;padding:8px 10px 44px}
       <div>
         <div class="btitle">VH Shop</div>
         <div class="bsub">
-          <span class="device-tag" id="deviceDetectTag">Android</span>
-          <span class="hw-pill">Zero-Loss</span>
+          <span class="device-tag" id="deviceDetectTag">iOS</span>
+          <span class="hw-pill">3-Stage Safe</span>
           <span class="sync-pill" id="cloudSyncPill"><span class="sync-dot"></span><span id="cloudSyncTxt">Saved</span></span>
         </div>
       </div>
@@ -430,30 +433,30 @@ main{width:100%;padding:8px 10px 44px}
       <button class="icon-btn" onclick="shareAppOrReport()" title="Share Link">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
       </button>
-      <button class="icon-btn" id="settingsBtn" onclick="openM('settingsModal')" title="Settings">
+      <button class="icon-btn" id="settingsBtn" onclick="openM('settingsModal')" title="Settings & ពណ៌ App">
         <span class="dot-alert"></span>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- MOBILE 3 TABS (NO CHAT - ULTRA LIGHT) -->
+  <!-- MOBILE 3 TABS: 1. បន្ទប់ឡាយ -> 2. តារាងស្តុក -> 3. ឆែកកូដ & ប្រវត្តិ -->
   <div class="nav-wrap mobile-nav-wrap">
     <div class="nav-bar">
       <button type="button" class="nav-tab active" id="tabLive" onclick="switchTab('live')">
         <span class="nav-pill-cnt" id="badgeLiveQty">0</span>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-        <span>បន្ទប់ឡាយ</span>
+        <span>1. បន្ទប់ឡាយ</span>
       </button>
       <button type="button" class="nav-tab" id="tabStock" onclick="switchTab('stock')">
         <span class="nav-pill-cnt" id="badgeStockPending">0</span>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>តារាងស្តុក</span>
+        <span>2. តារាងស្តុក</span>
       </button>
       <button type="button" class="nav-tab" id="tabFolder" onclick="switchTab('folder')">
         <span class="nav-pill-cnt" id="badgeFolderCnt">0</span>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span>ឆែកកូដ & ប្រវត្តិ</span>
+        <span>3. ឆែកកូដ & ប្រវត្តិ</span>
       </button>
     </div>
   </div>
@@ -461,7 +464,9 @@ main{width:100%;padding:8px 10px 44px}
   <!-- WORKSPACE GRID -->
   <div class="workspace-grid">
     <div class="main-pane">
-      <!-- TAB 1: បន្ទប់ឡាយ -->
+      <!-- ===============================================================
+           STAGE 1: បន្ទប់ឡាយ (ស្កែន -> SAVE បញ្ជូនចូលប្រអប់ទី ២ AUTO)
+           =============================================================== -->
       <main id="secLive">
         <div class="empty-cat-banner" id="emptyCatBanner">
           <div style="font-size:11.5px;font-weight:800;color:#92400e">មិនទាន់មាន File កូដមេពីហាងពពកទេ</div>
@@ -472,7 +477,7 @@ main{width:100%;padding:8px 10px 44px}
           <div class="glass-search">
             <input type="text" id="liveScanInput" inputmode="text" enterkeyhint="search" placeholder="បាញ់ស្កែន Auto ឬ វាយកូដ (ឧ. 6V, T898)..." autocomplete="off">
             <button type="button" class="cam-scan-btn" onclick="focusInputForTyping('liveScanInput')" title="បើកក្តារចុចវាយអក្សរ">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="10" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="14" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
             </button>
             <button type="button" class="cam-scan-btn" onclick="openCameraScanner('live')" title="បើកកាមេរ៉ាស្កែន Barcode">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -489,10 +494,10 @@ main{width:100%;padding:8px 10px 44px}
         <div class="card">
           <div class="ch">
             <div>
-              <div class="ctitle">VH Shop • បញ្ជីទម្លាក់ពីឡាយ</div>
+              <div class="ctitle">ប្រអប់ទី ១ • បញ្ជីស្កែនបន្ទប់ឡាយ</div>
               <div class="csub">
                 <svg class="ico" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>រក្សាទុក Auto ១០០% (មិនលុបចោលដោយស្វ័យប្រវត្តិទេ)</span>
+                <span>ស្កែនរួច ចុច Save ➔ លោតចូលប្រអប់ទី ២ (តារាងស្តុក) Auto</span>
               </div>
             </div>
             <label class="date-picker-badge" title="ចុចដើម្បីកំណត់ថ្ងៃទី">
@@ -510,14 +515,14 @@ main{width:100%;padding:8px 10px 44px}
           </div>
         </div>
 
-        <!-- CONFIRM & SAVE WHEN FINISHED SCANNING -->
-        <div class="save-confirm-box" id="liveSaveConfirmBox" style="display:none">
-          <div style="font-size:11.5px;font-weight:700;color:#166534;margin-bottom:6px;text-align:center">
-            ពេលស្កែនរួចរាល់ & ពិនិត្យត្រឹមត្រូវហើយ ចុចប៊ូតុងខាងក្រោមដើម្បី Confirm & Save ចូលប្រវត្តិ៖
+        <!-- STAGE 1 -> STAGE 2 SAVE BUTTON -->
+        <div class="save-confirm-box" id="liveSaveConfirmBox" style="display:none;background:var(--blues);border-color:#0284c7">
+          <div style="font-size:11.5px;font-weight:700;color:#0369a1;margin-bottom:6px;text-align:center">
+            ពេលស្កែនរួចហើយ ចុច Save ខាងក្រោម ដើម្បីបញ្ជូនជាប់ចូលប្រអប់ទី ២ (តារាងស្តុក)៖
           </div>
-          <button type="button" class="save-confirm-btn" onclick="confirmAndSaveBatchToHistory(true)">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Confirm & Save រក្សាទុកចូលប្រវត្តិ</span>
+          <button type="button" class="save-confirm-btn stage1" onclick="sendStage1ToStage2Stock()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <span>Save បញ្ជូនចូលប្រអប់ទី ២ (តារាងស្តុក)</span>
           </button>
         </div>
 
@@ -526,22 +531,24 @@ main{width:100%;padding:8px 10px 44px}
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
             <span>Undo</span>
           </button>
-          <button type="button" class="ab tg" onclick="copyTelegramReport()">
+          <button type="button" class="ab tg" onclick="copyTelegramReport(currentBatch,'ប្រអប់ទី ១ • បញ្ជីទម្លាក់ពីឡាយ')">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Copy អក្សរ</span>
+            <span>Copy Telegram</span>
           </button>
-          <button type="button" class="ab br" onclick="exportBrandedReportImage(currentBatch,'បញ្ជីទម្លាក់ពីឡាយ')">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>រូបភាព Logo VH</span>
+          <button type="button" class="ab br" onclick="exportBatchExcel(currentBatch,'VH_Shop_Live_Drop')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export File</span>
           </button>
         </div>
       </main>
 
-      <!-- TAB 2: តារាងស្តុក (CONFIRM & SAVE) -->
+      <!-- ===============================================================
+           STAGE 2: តារាងស្តុក (PERSISTENT HOLD + PARTIAL CONFIRM SAVE -> STAGE 3)
+           =============================================================== -->
       <main id="secStock" style="display:none">
         <div class="sw">
           <div class="glass-search">
-            <input type="text" id="stockConfirmInput" inputmode="text" placeholder="បាញ់ស្កែន ឬ វាយកូដដើម្បី Confirm (+1)..." autocomplete="off">
+            <input type="text" id="stockConfirmInput" inputmode="text" placeholder="បាញ់ស្កែន ឬ វាយកូដដើម្បីទទួលបាន (+1)..." autocomplete="off">
             <button type="button" class="cam-scan-btn" onclick="focusInputForTyping('stockConfirmInput')" title="បើកក្តារចុចវាយអក្សរ">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
             </button>
@@ -555,57 +562,65 @@ main{width:100%;padding:8px 10px 44px}
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-lbl">ឡាយទម្លាក់មក</div><div class="kpi-val" id="kpiDropped">0</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Confirm រួច</div><div class="kpi-val ok" id="kpiConfirmed">0</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">នៅខ្វះ</div><div class="kpi-val wait" id="kpiRemaining">0</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">ទម្លាក់មកសរុប</div><div class="kpi-val" id="kpiDropped">0</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">ទទួលបានរួច</div><div class="kpi-val ok" id="kpiConfirmed">0</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">មិនទាន់ទទួល</div><div class="kpi-val wait" id="kpiRemaining">0</div></div>
         </div>
 
         <div class="stock-list-card">
           <div class="stock-list-hdr">
             <div>កូដ • ឈ្មោះទំនិញ & ពណ៌</div>
             <div style="text-align:center">ទទួល/ទម្លាក់</div>
-            <div style="text-align:right">ស្ថានភាព</div>
+            <div style="text-align:right">ចុចទទួលបាន</div>
           </div>
           <div id="stockConfirmList"></div>
         </div>
 
+        <!-- PARTIAL OR FULL SAVE FROM STAGE 2 -> STAGE 3 -->
         <div class="save-confirm-box" id="stockSaveConfirmBox" style="display:none">
           <div style="font-size:11.5px;font-weight:700;color:#166534;margin-bottom:6px;text-align:center">
-            ពិនិត្យស្តុករួចរាល់ហើយ ចុចប៊ូតុងខាងក្រោមដើម្បី Confirm ទាំងអស់ & Save ចូលប្រវត្តិ៖
+            ចុច Save ខាងក្រោម ➔ Save តែអីវ៉ាន់ដែលទទួលបានចូលប្រអប់ទី ៣ (អីវ៉ាន់នៅខ្វះនៅជាប់ក្នុងប្រអប់ទី ២ ដដែល)៖
           </div>
-          <button type="button" class="save-confirm-btn" onclick="confirmAndSaveBatchToHistory(true)">
+          <button type="button" class="save-confirm-btn" onclick="saveConfirmedItemsToStage3History()">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Confirm ទាំងអស់ & Save ចូលប្រវត្តិ</span>
+            <span id="stage2SaveBtnLabel">Save អីវ៉ាន់ទទួលបានចូលប្រអប់ទី ៣</span>
           </button>
         </div>
 
-        <div class="bar" style="grid-template-columns:1fr 1fr">
-          <button type="button" class="ab br" onclick="exportBrandedReportImage(currentBatch,'តារាង Confirm ស្តុក')">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>រូប Report Logo VH</span>
+        <div class="bar">
+          <button type="button" class="ab tg" onclick="copyTelegramReport(stockQueue,'ប្រអប់ទី ២ • តារាងស្តុកកំពុងរង់ចាំទទួល')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Telegram</span>
           </button>
-          <button type="button" class="ab" onclick="exportBatchExcel(currentBatch,'VH_Shop_Stock')">
+          <button type="button" class="ab br" onclick="exportBrandedReportImage(stockQueue,'តារាងស្តុក (ប្រអប់ទី ២)')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>រូប Report VH</span>
+          </button>
+          <button type="button" class="ab" onclick="exportBatchExcel(stockQueue,'VH_Shop_Stock_Stage2')">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>ទាញយក Excel (.xlsx)</span>
+            <span>Export File</span>
           </button>
         </div>
       </main>
 
-      <!-- TAB 3: SMART CODE LOOKUP & ARCHIVED FOLDER -->
+      <!-- ===============================================================
+           STAGE 3: ប្រអប់ទី ៣ (FINAL ARCHIVE & SMART CODE/COLOR SEARCH)
+           =============================================================== -->
       <main id="secFolder" style="display:none">
         <div class="folder-top">
           <div style="font-size:14.5px;font-weight:800;color:var(--br);display:flex;align-items:center;gap:5px">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>ឆែកកូដ Auto & Folder ប្រវត្តិ</span>
+            <span>ប្រអប់ទី ៣ • ឆែកកូដ & ប្រវត្តិទទួលបាន</span>
           </div>
-          <button type="button" class="f-act-btn del" id="deleteAllFolderBtn" onclick="deleteAllArchivedFolders()">
-            <span>លុបទាំងអស់ (PIN)</span>
-          </button>
+          <div style="display:flex;gap:4px">
+            <button type="button" class="f-act-btn edit" onclick="exportAllHistoryExcel()">Export File</button>
+            <button type="button" class="f-act-btn del" id="deleteAllFolderBtn" onclick="deleteAllArchivedFolders()">លុប (PIN)</button>
+          </div>
         </div>
 
         <div class="sw">
           <div class="glass-search" style="height:46px">
-            <input type="text" id="folderSearchInput" placeholder="វាយលេខកូដ (ឧ. 6V, T898) ដើម្បីឆែកពណ៌ & ចំនួន Auto..." oninput="renderFolderView()" autocomplete="off">
+            <input type="text" id="folderSearchInput" placeholder="វាយលេខកូដ (ឧ. 6V, T898) ដើម្បីឆែកថ្ងៃទទួលបាន & ពណ៌..." oninput="renderFolderView()" autocomplete="off">
             <button type="button" class="cam-scan-btn" onclick="$('folderSearchInput').value='';renderFolderView();" title="សម្អាត">
               <span style="font-size:15px;font-weight:800">×</span>
             </button>
@@ -703,7 +718,7 @@ main{width:100%;padding:8px 10px 44px}
       <button class="sh-done" onclick="closeCameraScanner()">បិទ</button>
     </div>
     <div id="qrReaderBox"></div>
-    <div style="text-align:center;font-size:12px;font-weight:700;color:var(--mut);margin-top:8px" id="camStatusText">ដាក់ Barcode ឱ្យចំកាមេរ៉ា ចាប់បានភ្លាមៗ…</div>
+    <div style="text-align:center;font-size:12px;font-weight:700;color:var(--mut);margin-top:8px" id="camStatusText">ដាក់ Barcode ឱ្យចំប្រអប់ ចាប់បានភ្លាមៗ…</div>
   </div>
 </div>
 
@@ -712,20 +727,46 @@ main{width:100%;padding:8px 10px 44px}
   <div class="sheet">
     <div class="sh">
       <div style="width:44px"></div>
-      <h3 id="editArcTitle">កែសម្រួលទំនិញក្នុង Folder</h3>
+      <h3 id="editArcTitle">កែសម្រួលទំនិញក្នុងប្រវត្តិ</h3>
       <button class="sh-done" onclick="closeM('editArchiveModal')">រួចរាល់</button>
     </div>
     <div class="scard" style="padding:12px 14px" id="editArcBody"></div>
   </div>
 </div>
 
-<!-- MODAL: SETTINGS -->
+<!-- MODAL: SETTINGS & THEME COLOR CUSTOMIZER -->
 <div class="mbg" id="settingsModal" onclick="if(event.target===this)closeM('settingsModal')">
   <div class="sheet">
     <div class="sh">
       <div style="width:44px"></div>
-      <h3>VH Shop • Settings</h3>
+      <h3>VH Shop • Settings & ពណ៌ App</h3>
       <button class="sh-done" onclick="closeM('settingsModal')">រួចរាល់</button>
+    </div>
+
+    <div class="sec-hdr">ដូរពណ៌ APP (ពណ៌ស្តង់ដារស៊ីមេទ្រីគ្នា & ងាយស្រួលមើល)</div>
+    <div class="scard">
+      <div class="theme-grid" id="themePresetGrid"></div>
+      <div class="srow">
+        <div>
+          <div class="slbl">ពណ៌ផ្ទៃខាងក្រោយ (Background)</div>
+          <div class="ssub">រើសពណ៌ផ្ទៃ App តាមចំណង់ចំណូលចិត្ត</div>
+        </div>
+        <input type="color" id="customBgColorInp" style="width:44px;height:32px;border:none;background:none;cursor:pointer" onchange="applyCustomSingleColor('bg',this.value)">
+      </div>
+      <div class="srow">
+        <div>
+          <div class="slbl">ពណ៌អក្សរ (Font Text Color)</div>
+          <div class="ssub">ប្តូរពណ៌អក្សរឱ្យច្បាស់ងាយស្រួលអាន</div>
+        </div>
+        <input type="color" id="customTxColorInp" style="width:44px;height:32px;border:none;background:none;cursor:pointer" onchange="applyCustomSingleColor('tx',this.value)">
+      </div>
+      <div class="srow">
+        <div>
+          <div class="slbl">ពណ៌ប៊ូតុង & ក្បាល (Brand Accent)</div>
+          <div class="ssub">ប្តូរពណ៌ប៊ូតុង និងលេខកូដសំខាន់ៗ</div>
+        </div>
+        <input type="color" id="customBrColorInp" style="width:44px;height:32px;border:none;background:none;cursor:pointer" onchange="applyCustomSingleColor('br',this.value)">
+      </div>
     </div>
 
     <div class="sec-hdr">ទម្លាក់ File កូដមេពីហាងពពក (Auto-Heal កូដ P ក្នុងបញ្ជី)</div>
@@ -746,11 +787,32 @@ main{width:100%;padding:8px 10px 44px}
       </div>
     </div>
 
+    <div class="sec-hdr">BACKUP & RESTORE FILE ការពារការបាត់បង់ ១០០%</div>
+    <div class="scard">
+      <div class="srow">
+        <div>
+          <div class="slbl">ទាញយក File Backup ទិន្នន័យទាំងអស់</div>
+          <div class="ssub">រក្សាទុកទិន្នន័យប្រអប់ ១, ២, ៣ ទុកក្នុងទូរស័ព្ទ/Telegram</div>
+        </div>
+        <button type="button" class="fbtn" onclick="exportAllBackupJson()">Download Backup</button>
+      </div>
+      <div class="srow">
+        <div>
+          <div class="slbl">ទាញទិន្នន័យពី File Backup មកវិញ</div>
+          <div class="ssub">បញ្ចូល File .json ដែលធ្លាប់ Backup ទុក</div>
+        </div>
+        <label class="fbtn">
+          <span>Restore File</span>
+          <input type="file" accept=".json" style="display:none" onchange="importAllBackupJson(event)">
+        </label>
+      </div>
+    </div>
+
     <div class="sec-hdr">សុវត្ថិភាព & ការភ្ជាប់ CLOUD</div>
     <div class="scard">
       <div class="srow">
         <div>
-          <div class="slbl">លេខកូដ PIN ការពារការលុប Folder</div>
+          <div class="slbl">លេខកូដ PIN ការពារការលុបប្រវត្តិ</div>
           <div class="ssub">លេខកូដដើម: 1111</div>
         </div>
         <input class="inp" id="pinCodeInput" style="width:95px;text-align:center;font-weight:800" maxlength="6" onchange="savePinCode(this.value)">
@@ -790,6 +852,62 @@ function focusInputForTyping(id){
   el.click();
 }
 
+/* SYMMETRICAL HARMONIOUS COLOR THEMES */
+const THEME_PRESETS=[
+  {id:'vh_classic',name:'VH ត្នោត',bg:'#f4efe9',card:'#ffffff',tx:'#2c1810',br:'#3b2314',br2:'#5c3822',cream:'#f8efe4',cream2:'#efe2d1',bd:'#e6dcd0',mut:'#78685c'},
+  {id:'ocean_blue',name:'ខៀវស្រទន់',bg:'#eef4f9',card:'#ffffff',tx:'#0f172a',br:'#0369a1',br2:'#0284c7',cream:'#e0f2fe',cream2:'#bae6fd',bd:'#cbd5e1',mut:'#64748b'},
+  {id:'rose_cream',name:'ផ្កាឈូក',bg:'#fdf2f5',card:'#ffffff',tx:'#3b0d1e',br:'#9d174d',br2:'#be185d',cream:'#fce7f3',cream2:'#fbcfe8',bd:'#f5d0fe',mut:'#835066'},
+  {id:'sage_mint',name:'បៃតងស្រស់',bg:'#eef6f1',card:'#ffffff',tx:'#143322',br:'#15803d',br2:'#16a34a',cream:'#dcfce7',cream2:'#bbf7d0',bd:'#cce3d4',mut:'#5b7a68'},
+  {id:'night_dark',name:'ងងឹត Dark',bg:'#18181b',card:'#27272a',tx:'#f4f4f5',br:'#d97706',br2:'#f59e0b',cream:'#3f3f46',cream2:'#52525b',bd:'#3f3f46',mut:'#a1a1aa'}
+];
+
+function applyThemeObject(th){
+  if(!th)return;
+  const r=document.documentElement.style;
+  r.setProperty('--bg',th.bg||'#f4efe9');
+  r.setProperty('--card',th.card||'#ffffff');
+  r.setProperty('--tx',th.tx||'#2c1810');
+  r.setProperty('--br',th.br||'#3b2314');
+  r.setProperty('--br2',th.br2||th.br||'#5c3822');
+  r.setProperty('--cream',th.cream||'#f8efe4');
+  r.setProperty('--cream2',th.cream2||'#efe2d1');
+  r.setProperty('--bd',th.bd||'#e6dcd0');
+  r.setProperty('--mut',th.mut||'#78685c');
+}
+
+function selectThemePreset(presetId){
+  const p=THEME_PRESETS.find(x=>x.id===presetId)||THEME_PRESETS[0];
+  state.theme={...p};
+  applyThemeObject(state.theme);
+  saveLocal();
+  renderThemeSettingsUI();
+  toast(`✓ បានប្តូរពណ៌ "${p.name}"`);
+}
+
+function applyCustomSingleColor(part,hex){
+  if(!state.theme)state.theme={...THEME_PRESETS[0]};
+  state.theme.id='custom';
+  state.theme[part]=hex;
+  if(part==='br')state.theme.br2=hex;
+  applyThemeObject(state.theme);
+  saveLocal();
+  renderThemeSettingsUI();
+}
+
+function renderThemeSettingsUI(){
+  const grid=$('themePresetGrid');if(!grid)return;
+  const curId=state.theme?.id||'vh_classic';
+  grid.innerHTML=THEME_PRESETS.map(p=>`
+    <div class="theme-swatch ${curId===p.id?'active':''}" style="background:${p.bg};color:${p.tx}" onclick="selectThemePreset('${p.id}')">
+      <div class="swatch-circle" style="background:${p.br}"></div>
+      <span>${esc(p.name)}</span>
+    </div>
+  `).join('');
+  if($('customBgColorInp'))$('customBgColorInp').value=state.theme?.bg||'#f4efe9';
+  if($('customTxColorInp'))$('customTxColorInp').value=state.theme?.tx||'#2c1810';
+  if($('customBrColorInp'))$('customBrColorInp').value=state.theme?.br||'#3b2314';
+}
+
 /* VH SHOP LOGO PNG */
 let vhLogoPngUrl='';
 function buildVhShopLogoAsset(){
@@ -821,7 +939,7 @@ let state={
   fbUrl:DEFAULT_FB_URL,
   activeTab:'live',
   pinCode:'1111',
-  manualDateLocked:false,
+  theme:{...THEME_PRESETS[0]},
   catalogUpdatedAt:0,
   customCatalogUpdatedAt:0,
   dataUpdatedAt:0
@@ -831,17 +949,24 @@ let catalog=[];
 let customCatalog=[];
 let barcodeExactMap=new Map();
 let shortCodeMap=new Map();
+
+// 3-STAGE DATA PIPELINE:
+// Stage 1: currentBatch (ប្រអប់ទី ១ - បន្ទប់ឡាយកំពុងស្កែន)
+// Stage 2: stockQueue (ប្រអប់ទី ២ - តារាងស្តុករង់ចាំទទួល/Confirm ជាប់រហូត)
+// Stage 3: archivedBatches (ប្រអប់ទី ៣ - ប្រវត្តិទទួលបានសម្រាប់ឆែកកូដ & ពណ៌)
 let currentBatch={date:todayIso(),items:{}};
+let stockQueue={date:todayIso(),items:{}};
 let archivedBatches=[];
+
 let undoStack=[];
 let hlEntryKey='';
 let editingArchiveId=null;
 
-const LOCAL_STATE_KEY='vh_shop_state_v6';
+const LOCAL_STATE_KEY='vh_shop_state_v7';
 const LOCAL_CAT_KEY='vh_shop_cat_v1';
 const LOCAL_CUSTOM_CAT_KEY='vh_shop_custom_cat_v1';
 const LOCAL_DATA_KEY='vh_shop_data_v1';
-const LOCAL_DATA_BACKUP_KEY='vh_shop_data_backup_v6';
+const LOCAL_DATA_BACKUP_KEY='vh_shop_data_backup_v7';
 
 function loadLocal(){
   try{
@@ -850,34 +975,34 @@ function loadLocal(){
     if(!state.fbUrl)state.fbUrl=DEFAULT_FB_URL;
     if(!state.pinCode)state.pinCode='1111';
     if(!['live','stock','folder'].includes(state.activeTab))state.activeTab='live';
+    applyThemeObject(state.theme||THEME_PRESETS[0]);
 
     const c=JSON.parse(localStorage.getItem(LOCAL_CAT_KEY)||'[]');
     if(Array.isArray(c))catalog=c;
     const cc=JSON.parse(localStorage.getItem(LOCAL_CUSTOM_CAT_KEY)||'[]');
     if(Array.isArray(cc))customCatalog=cc;
 
-    // Triple-tier local recovery so scanned items NEVER vanish
     let d=JSON.parse(localStorage.getItem(LOCAL_DATA_KEY)||'null');
     const bkp=JSON.parse(localStorage.getItem(LOCAL_DATA_BACKUP_KEY)||'null');
-    if((!d || !d.currentBatch || Object.keys(d.currentBatch.items||{}).length===0) && bkp && bkp.currentBatch && Object.keys(bkp.currentBatch.items||{}).length>0){
-      d=bkp;
-    }
+    if(!d && bkp)d=bkp;
     if(d){
       if(d.currentBatch && d.currentBatch.items)currentBatch=d.currentBatch;
+      if(d.stockQueue && d.stockQueue.items)stockQueue=d.stockQueue;
       if(Array.isArray(d.archivedBatches))archivedBatches=d.archivedBatches;
     }
   }catch(_){}
   if(!currentBatch || !currentBatch.items)currentBatch={date:todayIso(),items:{}};
   if(!currentBatch.date)currentBatch.date=todayIso();
+  if(!stockQueue || !stockQueue.items)stockQueue={date:todayIso(),items:{}};
   buildCodeIndex();
   autoHealAllListsNow(false);
 }
 
-/* ZERO-LOSS TRIPLE SAVE (NEVER AUTO-WIPES CURRENT SCANNED ITEMS) */
+/* ZERO-LOSS TRIPLE SAVE (NEVER AUTO-WIPES STAGE 1, 2, OR 3) */
 function saveLocal(){
   try{
     localStorage.setItem(LOCAL_STATE_KEY,JSON.stringify(state));
-    const payload=JSON.stringify({currentBatch,archivedBatches,savedAt:Date.now()});
+    const payload=JSON.stringify({currentBatch,stockQueue,archivedBatches,savedAt:Date.now()});
     localStorage.setItem(LOCAL_DATA_KEY,payload);
     localStorage.setItem(LOCAL_DATA_BACKUP_KEY,payload);
   }catch(_){}
@@ -892,7 +1017,6 @@ function saveCatalogLocal(){
 function onManualDateChange(newIso){
   if(!newIso)return;
   currentBatch.date=newIso;
-  state.manualDateLocked=true;
   saveLocal();scheduleDataPush();renderAll();
   toast(`✓ បានកំណត់ថ្ងៃទី ${fmtShortDate(newIso)}`);
 }
@@ -918,7 +1042,7 @@ function buildCodeIndex(){
   updateCatalogStatusUI();
 }
 
-/* AUTO-HEAL EXISTING P-CODES IN LIVE LIST WHEN NEW MASTER FILE IS UPLOADED */
+/* AUTO-HEAL EXISTING P-CODES IN STAGE 1 & STAGE 2 WHEN NEW MASTER FILE IS UPLOADED */
 function autoHealBatchObject(batchObj){
   if(!batchObj || !batchObj.items)return 0;
   let fixedCount=0;
@@ -987,28 +1111,28 @@ function autoHealBatchObject(batchObj){
     }
   });
 
-  if(fixedCount>0){
-    batchObj.items=newItemsMap;
-  }
+  if(fixedCount>0)batchObj.items=newItemsMap;
   return fixedCount;
 }
 
 function autoHealAllListsNow(notify=false){
-  const fixedCurrent=autoHealBatchObject(currentBatch);
-  if(fixedCurrent>0){
+  const f1=autoHealBatchObject(currentBatch);
+  const f2=autoHealBatchObject(stockQueue);
+  const totalFixed=f1+f2;
+  if(totalFixed>0){
     saveLocal();
     scheduleDataPush();
     renderAll();
-    if(notify)toast(`✓ បានកែប្រែកូដ P ចំនួន ${fixedCurrent} មុខឱ្យត្រូវកូដ និងឈ្មោះថ្មី Auto!`);
+    if(notify)toast(`✓ បានកែប្រែកូដ P ចំនួន ${totalFixed} មុខឱ្យត្រូវកូដ និងឈ្មោះថ្មី Auto!`);
   }else if(notify){
     toast('✓ គ្រប់កូដក្នុងបញ្ជីត្រូវតាម File កូដមេរួចរាល់ហើយ!');
   }
-  return fixedCurrent;
+  return totalFixed;
 }
 
 function updateCatalogStatusUI(){
   const cnt=catalog.length + customCatalog.length;
-  if($('macCatInfo'))$('macCatInfo').textContent=`${cnt.toLocaleString()} កូដមេ • Zero-Loss`;
+  if($('macCatInfo'))$('macCatInfo').textContent=`${cnt.toLocaleString()} កូដមេ • 3-Stage Safe`;
   if($('catStatusLbl'))$('catStatusLbl').textContent=cnt>0?`មានបញ្ជីកូដមេ ${cnt.toLocaleString()} មុខ`:'មិនទាន់មាន File កូដមេទេ';
   if($('catStatusSub'))$('catStatusSub').textContent=cnt>0?'ស្កែន Barcode ស្គាល់ឈ្មោះ & ពណ៌គ្រប់ម៉ាស៊ីន':'សូមទម្លាក់ File ហាងពពកខាងលើ';
   $('emptyCatBanner')?.classList.toggle('show',cnt===0);
@@ -1040,7 +1164,7 @@ function toast(msg,type='ok'){
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600);
 }
 
-/* HARDWARE BARCODE SCANNER ENGINE (ANTI-DROP) */
+/* HARDWARE BARCODE SCANNER ENGINE */
 let hwScanBuf='';
 let hwScanTimer=null;
 
@@ -1085,7 +1209,7 @@ document.addEventListener('keydown',e=>{
   }
 },true);
 
-/* FIREBASE REALTIME SYNC (LIGHTWEIGHT & PROTECTED AGAINST OVERWRITES) */
+/* FIREBASE REALTIME SYNC (PERSISTENT 3-STAGE PROTECTION) */
 function getFb(){return (state.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');}
 function saveFbUrl(v){state.fbUrl=(v||'').trim().replace(/\/+$/,'')||DEFAULT_FB_URL;saveLocal();syncAllFromCloud(true);}
 function savePinCode(v){const p=String(v||'').trim();if(p.length>=4){state.pinCode=p;saveLocal();toast('✓ បានប្តូរលេខកូដ PIN ថ្មី');}}
@@ -1128,19 +1252,25 @@ async function pushCustomCatalogToCloud(){
   }catch(_){}
 }
 
-async function pushDataToCloud(){
+async function pushDataToCloud(explicitResetFlag=false){
   try{
     state.dataUpdatedAt=Date.now();saveLocal();
     const res=await fetch(`${getFb()}/${NODE_ROOT}/liveStockData.json`,{
       method:'PUT',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({updatedAt:state.dataUpdatedAt,currentBatch,archivedBatches})
+      body:JSON.stringify({
+        updatedAt:state.dataUpdatedAt,
+        currentBatch,
+        stockQueue,
+        archivedBatches,
+        explicitReset:explicitResetFlag
+      })
     });
     if(!res.ok)throw new Error('HTTP');
     hasPendingPush=false;
     setSyncUI('Saved',false);
   }catch(_){
     setSyncUI('Local Safe',true);
-    setTimeout(()=>{if(hasPendingPush)pushDataToCloud();},2500);
+    setTimeout(()=>{if(hasPendingPush)pushDataToCloud(explicitResetFlag);},2500);
   }
 }
 
@@ -1180,15 +1310,20 @@ async function syncAllFromCloud(notify=false){
     if(datRes.ok && !hasPendingPush){
       const dData=await datRes.json();
       if(dData && ((dData.updatedAt||0)>(state.dataUpdatedAt||0) || notify)){
-        const localCount=Object.keys(currentBatch.items||{}).length;
-        const cloudItems=(dData.currentBatch && dData.currentBatch.items)?dData.currentBatch.items:{};
-        const cloudCount=Object.keys(cloudItems).length;
-
-        // STRICT PROTECTION: Never let empty cloud state wipe local active scanned items!
-        if(cloudCount>0 || localCount===0 || dData.explicitReset===true){
+        const local1=Object.keys(currentBatch.items||{}).length;
+        const cloud1=(dData.currentBatch && dData.currentBatch.items)?Object.keys(dData.currentBatch.items).length:0;
+        if(cloud1>0 || local1===0 || dData.explicitReset===true){
           if(dData.currentBatch)currentBatch=dData.currentBatch;
           if(!currentBatch.items)currentBatch.items={};
         }
+
+        const local2=Object.keys(stockQueue.items||{}).length;
+        const cloud2=(dData.stockQueue && dData.stockQueue.items)?Object.keys(dData.stockQueue.items).length:0;
+        if(cloud2>0 || local2===0 || dData.explicitReset===true){
+          if(dData.stockQueue)stockQueue=dData.stockQueue;
+          if(!stockQueue.items)stockQueue.items={};
+        }
+
         if(Array.isArray(dData.archivedBatches) && (dData.archivedBatches.length>=archivedBatches.length || notify)){
           archivedBatches=dData.archivedBatches;
         }
@@ -1438,7 +1573,7 @@ function saveEditedLiveItem(){
   toast(`✓ បានកែប្រែជា ${newCode} — ${newName} រួចរាល់`);
 }
 
-/* TAB 1: ADD LIVE DROP ITEM (AUTO-SAVES IMMEDIATELY) */
+/* STAGE 1: ADD LIVE DROP ITEM */
 function addLiveDropItem(p,v,delta){
   if(!currentBatch.date)currentBatch.date=todayIso();
 
@@ -1460,7 +1595,6 @@ function addLiveDropItem(p,v,delta){
   };
 
   cur.qty=Math.max(0,(cur.qty||0)+delta);
-  if((cur.confirmedQty||0)>cur.qty)cur.confirmedQty=cur.qty;
   cur.t=Date.now();
 
   undoStack.push({eKey,prev});
@@ -1528,18 +1662,16 @@ function showLiveCodeVerify(code){
   const q=normCode(code), box=$('liveVerifyBox');
   if(!q || !box){box?.classList.remove('show');return;}
 
-  const todayList=Object.values(currentBatch.items||{}).filter(it=>normCode(it.shortCode)===q || normCode(it.shortCode).includes(q));
-  const todayQty=todayList.reduce((s,x)=>s+(x.qty||0),0);
+  const s1Qty=Object.values(currentBatch.items||{}).filter(it=>normCode(it.shortCode)===q || normCode(it.shortCode).includes(q)).reduce((s,x)=>s+(x.qty||0),0);
+  const s2Qty=Object.values(stockQueue.items||{}).filter(it=>normCode(it.shortCode)===q || normCode(it.shortCode).includes(q)).reduce((s,x)=>s+(x.qty||0),0);
 
   const pastHits=[];
   archivedBatches.forEach(b=>{
     const items=Object.values(b.items||{}).filter(it=>normCode(it.shortCode)===q || normCode(it.shortCode).includes(q));
-    if(items.length){
-      pastHits.push({date:b.date,qty:items.reduce((s,x)=>s+(x.qty||0),0)});
-    }
+    if(items.length)pastHits.push({date:b.date,qty:items.reduce((s,x)=>s+(x.qty||0),0)});
   });
 
-  if(!todayQty && !pastHits.length){
+  if(!s1Qty && !s2Qty && !pastHits.length){
     box.classList.remove('show');
     return;
   }
@@ -1547,10 +1679,10 @@ function showLiveCodeVerify(code){
   const pastTxt=pastHits.length?pastHits.map(h=>`ថ្ងៃ ${fmtShortDate(h.date)} (${h.qty})`).join(', '):'គ្មាន';
   box.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px">
-      <strong style="font-size:12px;color:#1e3a8a">ឆែកកូដ ${esc(q)}៖ ${todayQty>0?`បញ្ជីបច្ចុប្បន្នទម្លាក់រួច (${todayQty})`:'មិនទាន់ទម្លាក់'}</strong>
+      <strong style="font-size:12px;color:#1e3a8a">ឆែកកូដ ${esc(q)}៖ ប្រអប់១ (${s1Qty}) • ប្រអប់២ (${s2Qty})</strong>
       <button type="button" onclick="$('liveVerifyBox').classList.remove('show')" style="border:none;background:transparent;font-weight:800;color:#1e3a8a;font-size:15px">×</button>
     </div>
-    <div style="font-size:11px;font-weight:700;color:#1d4ed8">ប្រវត្តិថ្ងៃមុនៗ៖ ${esc(pastTxt)}</div>
+    <div style="font-size:11px;font-weight:700;color:#1d4ed8">ប្រវត្តិទទួលបានក្នុងប្រអប់ទី ៣៖ ${esc(pastTxt)}</div>
   `;
   box.classList.add('show');
 }
@@ -1595,9 +1727,9 @@ function onLiveSearchTyping(){
       <div class="it ${curQty>0?'picked':''}" onclick="pickLiveVariantKeepOpen('${esc(p.shortCode)}',${idx})">
         <div>
           <div style="color:var(--br);font-size:14px;font-weight:800">${esc(p.shortCode)} — <span style="color:var(--tx);font-weight:700">${esc(p.name)}</span></div>
-          <div style="font-size:11.5px;color:#0369a1;font-weight:800;margin-top:2px">ពណ៌ / Size: ${esc(cleanColor||'គ្មានពណ៌')}</div>
+          <div style="font-size:11.5px;color:var(--blue);font-weight:800;margin-top:2px">ពណ៌ / Size: ${esc(cleanColor||'គ្មានពណ៌')}</div>
         </div>
-        <span style="background:${curQty>0?'#15803d':'var(--cream)'};color:${curQty>0?'#fff':'var(--br)'};border:1px solid #decbb6;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px">
+        <span style="background:${curQty>0?'#15803d':'var(--cream)'};color:${curQty>0?'#fff':'var(--br)'};border:1px solid var(--bd);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px">
           ${curQty>0?`✓ បាន ${curQty} (+1)`:'+ ទម្លាក់'}
         </span>
       </div>
@@ -1650,89 +1782,154 @@ async function closeCameraScanner(){
   closeM('cameraModal');
 }
 
-/* MANUAL CONFIRM & SAVE BATCH TO HISTORY (ONLY HAPPENS WHEN USER CLICKS!) */
-async function confirmAndSaveBatchToHistory(askConfirm=true){
-  const entries=Object.values(currentBatch.items||{});
-  if(!entries.length)return toast('មិនទាន់មានទំនិញត្រូវ Confirm & Save ទេ','warn');
+/* =========================================================================
+   STAGE 1 -> STAGE 2: SAVE SCANNED ITEMS INTO PERSISTENT STOCK QUEUE (ប្រអប់ទី ២)
+   ========================================================================= */
+async function sendStage1ToStage2Stock(){
+  const entries=Object.entries(currentBatch.items||{});
+  if(!entries.length)return toast('មិនទាន់មានទំនិញត្រូវ Save ទេ','warn');
 
-  const totQty=entries.reduce((s,x)=>s+(x.qty||0),0);
-  if(askConfirm && !confirm(`Confirm & Save កញ្ចប់ថ្ងៃ ${fmtShortDate(currentBatch.date||todayIso())} (${entries.length} មុខ / សរុប ${totQty}) ចូលប្រវត្តិមែនទេ?`))return;
+  const batchDate=currentBatch.date||todayIso();
+  if(!stockQueue || !stockQueue.items)stockQueue={date:batchDate,items:{}};
+  stockQueue.date=batchDate;
 
-  // Mark all items confirmed upon final save
-  const savedItemsCopy=JSON.parse(JSON.stringify(currentBatch.items));
-  Object.values(savedItemsCopy).forEach(it=>{
-    it.confirmedQty=it.qty;
+  let movedQty=0;
+  entries.forEach(([eKey,it])=>{
+    movedQty+=(it.qty||0);
+    // Merge into Stage 2 persistent stockQueue (never lost on close/clear)
+    const s2Key=eKey+'__'+batchDate;
+    if(stockQueue.items[s2Key]){
+      stockQueue.items[s2Key].qty=(stockQueue.items[s2Key].qty||0)+(it.qty||0);
+      stockQueue.items[s2Key].t=Date.now();
+    }else{
+      stockQueue.items[s2Key]={
+        ...it,
+        dropDate:batchDate,
+        confirmedQty:0,
+        t:Date.now()
+      };
+    }
   });
 
-  archivedBatches.unshift({
-    id:'arc_'+Date.now(),
-    date:currentBatch.date||todayIso(),
-    completedAt:Date.now(),
-    items:savedItemsCopy
-  });
-
+  // Clear Stage 1 only after securely moved into Stage 2
   currentBatch={date:todayIso(),items:{}};
-  state.manualDateLocked=false;
   undoStack=[];hlEntryKey='';
   saveLocal();
-
-  try{
-    state.dataUpdatedAt=Date.now();saveLocal();
-    await fetch(`${getFb()}/${NODE_ROOT}/liveStockData.json`,{
-      method:'PUT',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({updatedAt:state.dataUpdatedAt,currentBatch,archivedBatches,explicitReset:true})
-    });
-    hasPendingPush=false;
-    setSyncUI('Saved',false);
-  }catch(_){
-    scheduleDataPush();
-  }
-
+  await pushDataToCloud(true);
   renderAll();beep(true);
-  toast('✓ Confirm & Save រក្សាទុកចូលប្រវត្តិរួចរាល់ ១០០%!');
+  toast(`✓ បាន Save បញ្ជូន ${entries.length} មុខ (${movedQty}) ចូលប្រអប់ទី ២ (តារាងស្តុក) រួចរាល់!`);
 }
 
-/* TAB 2: WAREHOUSE CONFIRM */
+/* =========================================================================
+   STAGE 2: WAREHOUSE CONFIRM & PARTIAL SAVE INTO STAGE 3 (ប្រអប់ទី ៣)
+   ========================================================================= */
 function onStockConfirmScan(){
   const inp=$('stockConfirmInput'), raw=(inp?.value||'').trim();
   if(!raw)return;
   inp.value='';
   const q=normCode(raw);
 
-  const entries=Object.entries(currentBatch.items||{});
-  let found=entries.find(([,it])=>normCode(it.barcode||'')===q || normCode(it.pCode||'')===q);
-  if(!found)found=entries.find(([,it])=>normCode(it.shortCode)===q);
+  const entries=Object.entries(stockQueue.items||{});
+  let found=entries.find(([,it])=>(normCode(it.barcode||'')===q || normCode(it.pCode||'')===q) && (it.confirmedQty||0)<(it.qty||0));
+  if(!found)found=entries.find(([,it])=>normCode(it.shortCode)===q && (it.confirmedQty||0)<(it.qty||0));
   if(!found){
     const catHit=findCodeInCatalog(q);
     if(catHit){
-      found=entries.find(([,it])=>normCode(it.shortCode)===normCode(catHit.p.shortCode));
+      found=entries.find(([,it])=>normCode(it.shortCode)===normCode(catHit.p.shortCode) && (it.confirmedQty||0)<(it.qty||0));
     }
   }
 
   if(!found){
     beep(false);
-    return toast(`រកមិនឃើញកូដ "${q}" ក្នុងបញ្ជីទម្លាក់នេះទេ!`,'err');
+    return toast(`រកមិនឃើញកូដ "${q}" ដែលនៅខ្វះក្នុងប្រអប់ទី ២ ទេ!`,'err');
   }
 
   const [eKey,it]=found;
-  if((it.confirmedQty||0)>=(it.qty||0)){
-    beep(false);
-    return toast(`កូដ ${it.shortCode} បាន Confirm គ្រប់ ${it.qty} រួចហើយ!`,'warn');
-  }
-
   it.confirmedQty=(it.confirmedQty||0)+1;
   saveLocal();scheduleDataPush();renderAll();beep(true);
-  toast(`✓ Confirm ${it.shortCode}${it.color?' ['+it.color+']':''} (${it.confirmedQty}/${it.qty})`);
+  toast(`✓ ទទួលបាន ${it.shortCode}${it.color?' ['+it.color+']':''} (${it.confirmedQty}/${it.qty})`);
 }
 
-function confirmItemStep(eKey){
-  const it=currentBatch.items?.[eKey];if(!it)return;
+function toggleConfirmStage2Item(eKey){
+  const it=stockQueue.items?.[eKey];if(!it)return;
   it.confirmedQty=(it.confirmedQty||0)>=(it.qty||0)?0:(it.qty||0);
   saveLocal();scheduleDataPush();renderAll();beep(true);
 }
 
+function stepConfirmStage2Item(eKey,delta){
+  const it=stockQueue.items?.[eKey];if(!it)return;
+  it.confirmedQty=Math.max(0,Math.min(it.qty||0,(it.confirmedQty||0)+delta));
+  saveLocal();scheduleDataPush();renderAll();beep(true);
+}
+
+/* PARTIAL OR FULL SAVE FROM STAGE 2 -> STAGE 3:
+   - Only confirmed quantities move to Stage 3 (History)
+   - Any unconfirmed / remaining quantities stay locked in Stage 2 automatically! */
+async function saveConfirmedItemsToStage3History(){
+  const entries=Object.entries(stockQueue.items||{});
+  if(!entries.length)return toast('មិនទាន់មានទំនិញក្នុងប្រអប់ទី ២ ទេ','warn');
+
+  const confirmedBatchMap={};
+  let totalConfirmedMoved=0;
+  let remainingItemsCount=0;
+
+  entries.forEach(([s2Key,it])=>{
+    const totalDropped=it.qty||0;
+    const cfm=Math.min(totalDropped,it.confirmedQty||0);
+    const rem=totalDropped-cfm;
+
+    if(cfm>0){
+      totalConfirmedMoved+=cfm;
+      const arcKey=it.pCode?('p:'+normCode(it.pCode)):('c:'+normCode(it.shortCode)+'__'+(it.color||'-'));
+      if(confirmedBatchMap[arcKey]){
+        confirmedBatchMap[arcKey].qty+=cfm;
+        confirmedBatchMap[arcKey].confirmedQty+=cfm;
+      }else{
+        confirmedBatchMap[arcKey]={
+          ...it,
+          qty:cfm,
+          confirmedQty:cfm,
+          receivedAt:Date.now()
+        };
+      }
+    }
+
+    if(rem>0){
+      // Keep unconfirmed remainder locked inside Stage 2!
+      it.qty=rem;
+      it.confirmedQty=0;
+      remainingItemsCount++;
+    }else{
+      // Fully received -> remove from Stage 2 column
+      delete stockQueue.items[s2Key];
+    }
+  });
+
+  if(totalConfirmedMoved===0){
+    beep(false);
+    return toast('សូមចុច "ទទួលបាន" លើអីវ៉ាន់យ៉ាងតិច ១ មុខសិន មុននឹងចុច Save!','warn');
+  }
+
+  archivedBatches.unshift({
+    id:'arc_'+Date.now(),
+    date:todayIso(),
+    completedAt:Date.now(),
+    items:confirmedBatchMap
+  });
+
+  saveLocal();
+  await pushDataToCloud(true);
+  renderAll();beep(true);
+
+  if(remainingItemsCount>0){
+    toast(`✓ បាន Save អីវ៉ាន់ទទួលបាន (${totalConfirmedMoved}) ចូលប្រអប់ទី ៣! (នៅសល់ ${remainingItemsCount} មុខរក្សាទុកក្នុងប្រអប់ទី ២)`);
+  }else{
+    toast(`✓ បាន Save អីវ៉ាន់ទទួលបានគ្រប់ទាំងអស់ (${totalConfirmedMoved}) ចូលប្រអប់ទី ៣ រួចរាល់!`);
+  }
+}
+
 /* =========================================================================
-   TAB 3: SMART CODE LOOKUP (AUTO COLOR & QUANTITY BREAKDOWN) + ARCHIVED FOLDER
+   STAGE 3: SMART CODE LOOKUP (AUTO COLOR & QUANTITY BREAKDOWN) + FINAL HISTORY
    ========================================================================= */
 function renderFolderView(){
   const rawQ=($('folderSearchInput')?.value||'').trim();
@@ -1743,19 +1940,14 @@ function renderFolderView(){
 
   const lookupCard=$('codeLookupResultCard');
   if(q && lookupCard){
-    // Search across BOTH current active list AND all saved history batches!
-    const allSources=[
-      {label:`បញ្ជីកំពុងស្កែន (${fmtShortDate(currentBatch.date||todayIso())})`,date:currentBatch.date||todayIso(),items:Object.values(currentBatch.items||{}),isCurrent:true},
-      ...archivedBatches.map(b=>({label:`ថ្ងៃ ${fmtShortDate(b.date)}`,date:b.date,items:Object.values(b.items||{}),isCurrent:false}))
-    ];
-
-    let grandTotal=0;
+    // Search Stage 3 (Received History) primarily + show pending status in Stage 1 & 2
+    let receivedTotal=0;
     const colorMap=new Map();
     const matchedProductNames=new Set();
     const dateTimeline=[];
 
-    allSources.forEach(src=>{
-      const hits=src.items.filter(it=>
+    archivedBatches.forEach(b=>{
+      const hits=Object.values(b.items||{}).filter(it=>
         normCode(it.shortCode).toLowerCase()===q ||
         normCode(it.shortCode).toLowerCase().includes(q) ||
         normCode(it.barcode||'').toLowerCase()===q ||
@@ -1766,18 +1958,20 @@ function renderFolderView(){
         const dayColors=[];
         hits.forEach(it=>{
           const qty=it.qty||0;
-          grandTotal+=qty;
+          receivedTotal+=qty;
           daySum+=qty;
           if(it.name)matchedProductNames.add(`${it.shortCode} — ${it.name}`);
           const colLabel=(it.color && it.color!=='-')?String(it.color).trim():'គ្មានពណ៌';
           colorMap.set(colLabel,(colorMap.get(colLabel)||0)+qty);
           dayColors.push(`${colLabel}: ${qty}`);
         });
-        dateTimeline.push({label:src.label,daySum,dayColors:dayColors.join(', '),isCurrent:src.isCurrent});
+        dateTimeline.push({label:`ថ្ងៃ ${fmtShortDate(b.date)} (${fmtTime(b.completedAt)})`,daySum,dayColors:dayColors.join(', ')});
       }
     });
 
-    if(grandTotal>0){
+    const pendingS2=Object.values(stockQueue.items||{}).filter(it=>normCode(it.shortCode).toLowerCase().includes(q)).reduce((s,x)=>s+(x.qty||0),0);
+
+    if(receivedTotal>0 || pendingS2>0){
       const colorChips=[...colorMap.entries()].map(([col,cnt])=>`
         <div class="cb-chip">
           <span class="cb-color">${esc(col)}</span>
@@ -1789,35 +1983,40 @@ function renderFolderView(){
       lookupCard.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:8px;border-bottom:1.5px dashed #bae6fd">
           <div>
-            <div style="font-size:11px;font-weight:800;color:#0369a1">លទ្ធផលឆែកកូដ Auto ពីបន្ទប់ឡាយ</div>
+            <div style="font-size:11px;font-weight:800;color:var(--blue)">លទ្ធផលឆែកកូដ Auto ក្នុងប្រអប់ទី ៣</div>
             <div style="font-size:15.5px;font-weight:800;color:var(--br);margin-top:2px">${esc(titleNames)}</div>
+            ${pendingS2>0?`<div style="font-size:11px;font-weight:800;color:var(--org);margin-top:2px">• កំពុងរង់ចាំទទួលក្នុងប្រអប់ទី ២៖ ${pendingS2}</div>`:''}
           </div>
-          <div style="text-align:right;background:#e0f2fe;padding:5px 10px;border-radius:10px;border:1px solid #7dd3fc">
-            <div style="font-size:10px;font-weight:800;color:#0369a1">សរុបទាំងអស់</div>
-            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:var(--br)">${grandTotal}</div>
+          <div style="text-align:right;background:var(--blues);padding:5px 10px;border-radius:10px;border:1px solid #7dd3fc">
+            <div style="font-size:10px;font-weight:800;color:var(--blue)">ទទួលបានសរុប</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:var(--br)">${receivedTotal}</div>
           </div>
         </div>
 
-        <div style="font-size:12px;font-weight:800;color:var(--br);margin-top:8px">
-          មាន ${colorMap.size} ពណ៌ / Size (ចាប់ Auto)៖
-        </div>
-        <div class="color-breakdown-grid">${colorChips}</div>
+        ${colorMap.size>0?`
+          <div style="font-size:12px;font-weight:800;color:var(--br);margin-top:8px">
+            មាន ${colorMap.size} ពណ៌ / Size (ចាប់ Auto)៖
+          </div>
+          <div class="color-breakdown-grid">${colorChips}</div>
+        `:''}
 
-        <div style="margin-top:9px;padding-top:7px;border-top:1px solid #e0f2fe;font-size:11.5px;color:var(--tx)">
-          <div style="font-weight:800;color:#0369a1;margin-bottom:3px">ប្រវត្តិថ្ងៃដែលបានទម្លាក់៖</div>
-          ${dateTimeline.map(d=>`
-            <div style="padding:3px 0;display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed #f1f5f9">
-              <span><strong>${esc(d.label)}</strong> <span style="color:var(--mut)">(${esc(d.dayColors)})</span></span>
-              <strong style="color:var(--g)">= ${d.daySum}</strong>
-            </div>
-          `).join('')}
-        </div>
+        ${dateTimeline.length>0?`
+          <div style="margin-top:9px;padding-top:7px;border-top:1px solid #e0f2fe;font-size:11.5px;color:var(--tx)">
+            <div style="font-weight:800;color:var(--blue);margin-bottom:3px">ថ្ងៃដែលខាងស្តុកបានទទួល៖</div>
+            ${dateTimeline.map(d=>`
+              <div style="padding:3px 0;display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed rgba(0,0,0,.07)">
+                <span><strong>${esc(d.label)}</strong> <span style="color:var(--mut)">(${esc(d.dayColors)})</span></span>
+                <strong style="color:var(--g)">= ${d.daySum}</strong>
+              </div>
+            `).join('')}
+          </div>
+        `:''}
       `;
       lookupCard.classList.add('show');
     }else{
       lookupCard.innerHTML=`
         <div style="font-size:12.5px;font-weight:800;color:#b91c1c">
-          មិនទាន់មានប្រវត្តិកូដ "${esc(rawQ.toUpperCase())}" ធ្លាប់ទម្លាក់ពីបន្ទប់ឡាយទេ
+          មិនទាន់មានកូដ "${esc(rawQ.toUpperCase())}" ក្នុងប្រវត្តិទទួលបានទេ
         </div>
       `;
       lookupCard.classList.add('show');
@@ -1833,7 +2032,7 @@ function renderFolderView(){
   });
 
   if(!list.length){
-    box.innerHTML=`<div style="background:#fff;border:1.5px dashed #decbb6;border-radius:14px;padding:22px 12px;text-align:center;color:var(--mut);font-size:12px;font-weight:600">មិនទាន់មានកញ្ចប់ទំនិញក្នុងប្រវត្តិទេ (ចុច "Confirm & Save" ពេលស្កែនរួច)</div>`;
+    box.innerHTML=`<div style="background:var(--card);border:1.5px dashed var(--bd);border-radius:14px;padding:22px 12px;text-align:center;color:var(--mut);font-size:12px;font-weight:600">មិនទាន់មានទិន្នន័យក្នុងប្រអប់ទី ៣ ទេ (ចុច Save ក្នុងប្រអប់ទី ២ ពេលខាងស្តុកទទួលបានអីវ៉ាន់)</div>`;
     return;
   }
 
@@ -1841,10 +2040,10 @@ function renderFolderView(){
     const items=Object.values(b.items||{});
     const totQty=items.reduce((s,x)=>s+(x.qty||0),0);
     const previewRows=items.map(it=>`
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f4ece4;font-size:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd);font-size:12px">
         <div>
           <div><strong style="color:var(--br)">${esc(it.shortCode)}</strong> — <span>${esc(it.name)}</span></div>
-          ${it.color?`<div style="font-size:11px;font-weight:800;color:#0369a1">ពណ៌ / Size: ${esc(it.color)}</div>`:''}
+          ${it.color?`<div style="font-size:11px;font-weight:800;color:var(--blue)">ពណ៌ / Size: ${esc(it.color)}</div>`:''}
         </div>
         <div style="font-weight:800;color:var(--g)">✓ ${it.qty}</div>
       </div>
@@ -1853,10 +2052,11 @@ function renderFolderView(){
     return `<div class="folder-card">
       <div class="folder-hdr">
         <div>
-          <div style="font-size:14px;font-weight:800;color:var(--br)">ថ្ងៃ ${fmtShortDate(b.date)} <span style="font-size:10.5px;color:var(--mut)">(${fmtTime(b.completedAt)})</span></div>
-          <div style="font-size:11px;font-weight:700;color:var(--g)">✓ Saved សរុប ${totQty} (${items.length} មុខ)</div>
+          <div style="font-size:14px;font-weight:800;color:var(--br)">ទទួលថ្ងៃ ${fmtShortDate(b.date)} <span style="font-size:10.5px;color:var(--mut)">(${fmtTime(b.completedAt)})</span></div>
+          <div style="font-size:11px;font-weight:700;color:var(--g)">✓ ទទួលបានសរុប ${totQty} (${items.length} មុខ)</div>
         </div>
         <div style="display:flex;gap:4px">
+          <button type="button" class="f-act-btn edit" onclick="copyTelegramReportById('${b.id}')">Copy TG</button>
           <button type="button" class="f-act-btn edit" onclick="exportBrandedReportImageById('${b.id}')">រូប VH</button>
           <button type="button" class="f-act-btn edit" onclick="openEditArchive('${b.id}')">កែ</button>
           <button type="button" class="f-act-btn del" onclick="deleteArchivedBatch('${b.id}')">លុប</button>
@@ -1911,19 +2111,19 @@ function deleteArcItem(eKey){
 }
 
 function deleteArchivedBatch(id,silent=false){
-  if(!silent && !confirm('លុបកញ្ចប់ចាស់នេះចេញពី Folder មែនទេ?'))return;
+  if(!silent && !confirm('លុបកញ្ចប់នេះចេញពីប្រអប់ទី ៣ មែនទេ?'))return;
   archivedBatches=archivedBatches.filter(x=>x.id!==id);
   saveLocal();scheduleDataPush();renderAll();
-  if(!silent)toast('បានលុបចេញពី Folder');
+  if(!silent)toast('បានលុបចេញពីប្រអប់ទី ៣');
 }
 
 function deleteAllArchivedFolders(){
   if(!archivedBatches.length)return;
-  const entered=prompt(`បញ្ចូលលេខកូដ PIN ដើម្បីលុប Folder ចាស់ៗទាំង ${archivedBatches.length} កញ្ចប់៖`);
+  const entered=prompt(`បញ្ចូលលេខកូដ PIN ដើម្បីលុបប្រវត្តិទាំង ${archivedBatches.length} កញ្ចប់៖`);
   if(entered===null)return;
   if(entered.trim()!==state.pinCode){beep(false);return toast('លេខកូដ PIN មិនត្រឹមត្រូវទេ!','err');}
   archivedBatches=[];saveLocal();scheduleDataPush();renderAll();beep(true);
-  toast('✓ បានលុប Folder ចាស់ៗទាំងអស់រួចរាល់');
+  toast('✓ បានលុបប្រវត្តិទាំងអស់រួចរាល់');
 }
 
 /* RENDER ALL VIEWS */
@@ -1935,17 +2135,16 @@ function renderAll(){
 }
 
 function updateBadges(){
-  const entries=Object.values(currentBatch.items||{});
-  const totDrop=entries.reduce((s,x)=>s+(x.qty||0),0);
-  const totCfm=entries.reduce((s,x)=>s+(x.confirmedQty||0),0);
-  const rem=Math.max(0,totDrop-totCfm);
+  const s1Tot=Object.values(currentBatch.items||{}).reduce((s,x)=>s+(x.qty||0),0);
+  const s2Entries=Object.values(stockQueue.items||{});
+  const s2Rem=s2Entries.reduce((s,x)=>s+Math.max(0,(x.qty||0)-(x.confirmedQty||0)),0);
 
-  ['badgeLiveQty','macBadgeLive'].forEach(id=>{if($(id))$(id).textContent=String(totDrop);});
-  ['badgeStockPending','macBadgeStock'].forEach(id=>{if($(id))$(id).textContent=String(rem);});
+  ['badgeLiveQty','macBadgeLive'].forEach(id=>{if($(id))$(id).textContent=String(s1Tot);});
+  ['badgeStockPending','macBadgeStock'].forEach(id=>{if($(id))$(id).textContent=String(s2Rem>0?s2Rem:s2Entries.length);});
   ['badgeFolderCnt','macBadgeFolder'].forEach(id=>{if($(id))$(id).textContent=String(archivedBatches.length);});
 }
 
-/* TAB 1 RENDER: FULL PRODUCT NAME ON TOP WITH CODE, COLOR CLEARLY BELOW */
+/* STAGE 1 RENDER */
 function renderLiveView(){
   const entries=Object.entries(currentBatch.items||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
 
@@ -1963,7 +2162,7 @@ function renderLiveView(){
 
   const box=$('liveReceiptList');
   if(!entries.length){
-    box.innerHTML=`<div style="padding:20px 8px;text-align:center;color:var(--mut);font-size:12.5px;font-weight:600">មិនទាន់មានទំនិញស្កែនទម្លាក់ទេ</div>`;
+    box.innerHTML=`<div style="padding:20px 8px;text-align:center;color:var(--mut);font-size:12.5px;font-weight:600">ប្រអប់ទី ១ ទំនេរ — ត្រៀមស្កែនទំនិញថ្មី</div>`;
     return;
   }
 
@@ -2008,9 +2207,9 @@ function adjustLiveEntry(eKey,delta){
   addLiveDropItem({shortCode:it.shortCode,name:it.name},{pCode:it.pCode,barcode:it.barcode,color:it.color||'-'},delta);
 }
 
-/* TAB 2 RENDER: COMPACT WAREHOUSE CONFIRM LIST */
+/* STAGE 2 RENDER: PERSISTENT STOCK QUEUE */
 function renderStockConfirmView(){
-  const entries=Object.entries(currentBatch.items||{}).sort((a,b)=>(a[1].shortCode||'').localeCompare(b[1].shortCode||'',undefined,{numeric:true}));
+  const entries=Object.entries(stockQueue.items||{}).sort((a,b)=>(a[1].shortCode||'').localeCompare(b[1].shortCode||'',undefined,{numeric:true}));
 
   let totDrop=0, totCfm=0;
   entries.forEach(([,it])=>{totDrop+=(it.qty||0);totCfm+=(it.confirmedQty||0);});
@@ -2022,33 +2221,74 @@ function renderStockConfirmView(){
 
   if($('stockSaveConfirmBox')){
     $('stockSaveConfirmBox').style.display=entries.length>0?'block':'none';
+    if($('stage2SaveBtnLabel')){
+      $('stage2SaveBtnLabel').textContent=totCfm>0
+        ? `Save អីវ៉ាន់ទទួលបាន (${totCfm}) ចូលប្រអប់ទី ៣`
+        : 'Save អីវ៉ាន់ទទួលបានចូលប្រអប់ទី ៣';
+    }
   }
 
   const listBox=$('stockConfirmList');
   if(!entries.length){
-    listBox.innerHTML=`<div style="text-align:center;padding:20px;color:var(--mut);font-size:12.5px;font-weight:600">មិនទាន់មានទំនិញទម្លាក់ពីបន្ទប់ឡាយទេ</div>`;
+    listBox.innerHTML=`<div style="text-align:center;padding:20px;color:var(--mut);font-size:12.5px;font-weight:600">មិនមានអីវ៉ាន់រង់ចាំទទួលក្នុងប្រអប់ទី ២ ទេ</div>`;
     return;
   }
 
   listBox.innerHTML=entries.map(([eKey,it])=>{
-    const done=(it.confirmedQty||0)>=(it.qty||0);
+    const cfm=it.confirmedQty||0;
+    const qty=it.qty||0;
+    const done=cfm>=qty;
+    const partial=cfm>0 && cfm<qty;
     const hasName=it.name && normCode(it.name)!==normCode(it.shortCode);
-    return `<div class="stock-row ${done?'row-done':''}">
+
+    return `<div class="stock-row ${done?'row-done':(partial?'row-partial':'')}">
       <div style="min-width:0">
         <div class="s-code">${esc(it.shortCode)}${hasName?` <span class="s-name">— ${esc(it.name)}</span>`:''}</div>
         <div class="s-color-line">ពណ៌ / Size: ${esc(it.color||'គ្មាន')} ${it.note?`<span style="color:#b45309">[${esc(it.note)}]</span>`:''}</div>
+        ${it.dropDate?`<div class="s-date-tag">ថ្ងៃទម្លាក់: ${fmtShortDate(it.dropDate)}</div>`:''}
       </div>
-      <div class="s-ratio" style="color:${done?'var(--g)':'var(--org)'}">${it.confirmedQty||0} / ${it.qty}</div>
+      <div style="text-align:center">
+        <div class="s-ratio" style="color:${done?'var(--g)':'var(--org)'}">${cfm} / ${qty}</div>
+        ${qty>1?`
+          <div style="display:inline-flex;gap:3px;margin-top:3px">
+            <button type="button" class="qb" style="width:22px;height:22px;font-size:13px" onclick="stepConfirmStage2Item('${esc(eKey)}',-1)">−</button>
+            <button type="button" class="qb p" style="width:22px;height:22px;font-size:13px" onclick="stepConfirmStage2Item('${esc(eKey)}',1)">+</button>
+          </div>
+        `:''}
+      </div>
       <div>
-        <button type="button" class="cfm-btn ${done?'done':'pending'}" onclick="confirmItemStep('${esc(eKey)}')">
-          ${done?'✓ គ្រប់ហើយ':'Confirm'}
+        <button type="button" class="cfm-btn ${done?'done':'pending'}" onclick="toggleConfirmStage2Item('${esc(eKey)}')">
+          ${done?'✓ ទទួលគ្រប់':'ទទួលបាន'}
         </button>
       </div>
     </div>`;
   }).join('');
 }
 
-/* BRANDED REPORT IMAGE & SHARE LINK */
+/* EXPORT FUNCTIONS: TELEGRAM COPY, VH LOGO IMAGE, EXCEL, & FULL BACKUP JSON */
+function copyTelegramReportById(id){
+  const b=archivedBatches.find(x=>x.id===id);
+  if(b)copyTelegramReport(b,`ប្រអប់ទី ៣ • បញ្ជីទទួលបានស្តុក (${fmtShortDate(b.date)})`);
+}
+
+function copyTelegramReport(batchObj,headerTitle){
+  const entries=Object.values(batchObj?.items||{});
+  if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Copy ទេ','warn');
+  let tot=0;
+  let out=`VH Shop • ${headerTitle}\nថ្ងៃទី: ${fmtShortDate(batchObj.date||todayIso())}\n====================\n`;
+  entries.forEach((it,i)=>{
+    tot+=(it.qty||0);
+    out+=`${i+1}. ${it.shortCode} — ${it.name}${it.color?' ['+it.color+']':''}${it.note?' ('+it.note+')':''} ➔ = ${it.qty}\n`;
+  });
+  out+=`====================\nសរុបរួម: = ${tot}`;
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(out).then(()=>toast('✓ Copy រួចរាល់! អាច Paste ចូល Telegram បានភ្លាម'));
+  }else{
+    const ta=document.createElement('textarea');ta.value=out;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+    toast('✓ Copy រួចរាល់! អាច Paste ចូល Telegram បានភ្លាម');
+  }
+}
+
 function exportBrandedReportImageById(id){
   const b=archivedBatches.find(x=>x.id===id);
   if(b)exportBrandedReportImage(b,'បញ្ជីទទួលស្តុករួចរាល់');
@@ -2120,6 +2360,74 @@ async function exportBrandedReportImage(batchObj,subtitle){
   },'image/png');
 }
 
+function exportBatchExcel(batchObj,prefix){
+  const entries=Object.values(batchObj?.items||{});
+  if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Export ទេ','warn');
+  const rows=[['Shop','Date','Short Code','Product Name','Color/Size','Note','Barcode','Dropped Qty','Received Qty']];
+  entries.forEach(it=>rows.push(['VH Shop',it.dropDate||batchObj.date||todayIso(),it.shortCode,it.name,it.color||'-',it.note||'',it.barcode||'',it.qty||0,it.confirmedQty||0]));
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'VH_Shop');
+  XLSX.writeFile(wb,`${prefix}_${batchObj.date||todayIso()}.xlsx`);
+  toast('✓ Export File Excel (.xlsx) រួចរាល់!');
+}
+
+function exportAllHistoryExcel(){
+  if(!archivedBatches.length)return toast('មិនទាន់មានប្រវត្តិត្រូវ Export ទេ','warn');
+  const rows=[['Shop','Received Date','Short Code','Product Name','Color/Size','Note','Barcode','Received Qty']];
+  archivedBatches.forEach(b=>{
+    Object.values(b.items||{}).forEach(it=>{
+      rows.push(['VH Shop',b.date,it.shortCode,it.name,it.color||'-',it.note||'',it.barcode||'',it.qty||0]);
+    });
+  });
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'VH_Shop_History');
+  XLSX.writeFile(wb,`VH_Shop_All_History_${todayIso()}.xlsx`);
+  toast('✓ Export File ប្រវត្តិទាំងអស់ (.xlsx) រួចរាល់!');
+}
+
+function exportAllBackupJson(){
+  const backupObj={
+    app:'VH Shop Backup',
+    exportedAt:new Date().toISOString(),
+    currentBatch,
+    stockQueue,
+    archivedBatches,
+    customCatalog
+  };
+  const blob=new Blob([JSON.stringify(backupObj,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`VH_Shop_Backup_${todayIso()}.json`;
+  a.click();
+  toast('✓ Download File Backup (.json) រួចរាល់! អាចផ្ញើទុកក្នុង Telegram បាន');
+}
+
+function importAllBackupJson(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=async()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(d.currentBatch && d.currentBatch.items)currentBatch=d.currentBatch;
+      if(d.stockQueue && d.stockQueue.items)stockQueue=d.stockQueue;
+      if(Array.isArray(d.archivedBatches))archivedBatches=d.archivedBatches;
+      if(Array.isArray(d.customCatalog)){
+        customCatalog=d.customCatalog;
+        saveCatalogLocal();
+        buildCodeIndex();
+      }
+      saveLocal();
+      await pushDataToCloud(true);
+      renderAll();
+      toast('✓ Restore ទិន្នន័យពី File Backup រួចរាល់ ១០០%!');
+    }catch(_){
+      toast('File Backup មិនត្រឹមត្រូវទេ!','err');
+    }
+    ev.target.value='';
+  };
+  r.readAsText(file);
+}
+
 async function shareAppOrReport(){
   const url=window.location.href;
   if(navigator.share){
@@ -2129,35 +2437,13 @@ async function shareAppOrReport(){
   toast('✓ បាន Copy Link VH Shop រួចរាល់');
 }
 
-function copyTelegramReport(){
-  const entries=Object.values(currentBatch.items||{});
-  if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Copy ទេ','warn');
-  let tot=0;
-  let out=`VH Shop • បញ្ជីទម្លាក់ពីឡាយ\nថ្ងៃទី: ${fmtShortDate(currentBatch.date||todayIso())}\n====================\n`;
-  entries.forEach((it,i)=>{
-    tot+=(it.qty||0);
-    out+=`${i+1}. ${it.shortCode} — ${it.name}${it.color?' ['+it.color+']':''}${it.note?' ('+it.note+')':''} ➔ = ${it.qty}\n`;
-  });
-  out+=`====================\nសរុបរួម: = ${tot}`;
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(out).then(()=>toast('✓ Copy សម្រាប់ Telegram រួចរាល់'));
-}
-
-function exportBatchExcel(batchObj,prefix){
-  const entries=Object.values(batchObj?.items||{});
-  if(!entries.length)return toast('មិនទាន់មានទិន្នន័យត្រូវ Export ទេ','warn');
-  const rows=[['Shop','Date','Short Code','Product Name','Color/Size','Note','Barcode','Dropped Qty','Confirmed Qty']];
-  entries.forEach(it=>rows.push(['VH Shop',batchObj.date||todayIso(),it.shortCode,it.name,it.color||'-',it.note||'',it.barcode||'',it.qty||0,it.confirmedQty||0]));
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'VH_Shop');
-  XLSX.writeFile(wb,`${prefix}_${batchObj.date||todayIso()}.xlsx`);
-}
-
 /* MODALS & LISTENERS */
 function openM(id){
   if(id==='settingsModal'){
     if($('fbUrlInput'))$('fbUrlInput').value=getFb();
     if($('pinCodeInput'))$('pinCodeInput').value=state.pinCode||'1111';
     updateCatalogStatusUI();
+    renderThemeSettingsUI();
   }
   $(id)?.classList.add('open');
 }
